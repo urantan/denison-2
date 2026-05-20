@@ -230,6 +230,14 @@
   }
   .btn-primary:hover { background: var(--orange-2); border-color: var(--orange-2); transform: translateY(-1px); }
   .btn-primary:active { transform: translateY(1px); box-shadow: none; }
+  .btn-danger {
+    background: #c73e1d;
+    color: white;
+    border-color: #c73e1d;
+    box-shadow: 0 2px 0 #8f2c14;
+  }
+  .btn-danger:hover { background: #b0341a; border-color: #b0341a; transform: translateY(-1px); }
+  .btn-danger:active { transform: translateY(1px); box-shadow: none; }
   .btn-secondary {
     background: var(--surface);
     color: var(--ink);
@@ -1638,7 +1646,6 @@
           <option value="">All well types</option>
           <option value="Freeze">Freeze</option>
           <option value="Monitoring">Monitoring</option>
-          <option value="Production">Production</option>
         </select>
         <select id="well-status-filter">
           <option value="">All statuses</option>
@@ -1671,6 +1678,7 @@
           <div class="page-subtitle" id="wd-meta">—</div>
         </div>
         <div class="page-actions">
+          <button class="btn btn-primary" id="wd-mark-complete-btn" onclick="markWellComplete(currentWellId)">Mark complete</button>
           <button class="btn btn-secondary" onclick="quickExportSignoffPdf()">Export sign-off PDF</button>
           <button class="btn btn-secondary" onclick="openWellModal(currentWellId)">Edit well</button>
           <button class="btn btn-secondary" onclick="deleteWell(currentWellId)" style="color:#c73e1d;border-color:#fde8de;">Delete well</button>
@@ -2085,15 +2093,18 @@
 
       <!-- DRILL METRICS tab -->
       <div class="entry-pane" data-pane="metrics" style="display:none;">
-        <div class="filters">
-          <select id="metric-drill-filter"><option value="">All drills</option></select>
-          <select id="metric-well-filter"><option value="">All wells</option></select>
-          <select id="metric-range-filter">
-            <option value="7">Last 7 days</option>
-            <option value="30" selected>Last 30 days</option>
-            <option value="90">Last 90 days</option>
-            <option value="365">Last 365 days</option>
-          </select>
+        <div class="filters" style="justify-content:space-between;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <select id="metric-drill-filter"><option value="">All drills</option></select>
+            <select id="metric-well-filter"><option value="">All wells</option></select>
+            <select id="metric-range-filter">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="365">Last 365 days</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" onclick="openCsvImport()">⬆ Import CSV</button>
         </div>
         <div class="tbl-wrap">
           <table class="tbl" id="metrics-table">
@@ -2103,6 +2114,8 @@
                 <th class="text-right">Depth (m)</th>
                 <th class="text-right">Dev (°)</th>
                 <th class="text-right">Azi (°)</th>
+                <th class="text-right">Northing</th>
+                <th class="text-right">Easting</th>
                 <th>Geology</th><th>By</th>
                 <th style="width:120px;">Actions</th>
               </tr>
@@ -2518,6 +2531,24 @@
       <div style="margin-top:18px;padding:14px 18px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:13px;color:var(--ink-2);">
         <strong>Note:</strong> these expectations flow into the Construction page per-task charts (work duration per campaign, program window). In production these are persisted in a config table and audit-logged on every change.
       </div>
+
+      <!-- Geologist roster -->
+      <div class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">authorization</span>
+            <div class="panel-title">Geologist roster</div>
+            <div class="panel-sub">Only geologists on this list can sign off a well completion</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div style="display:flex;gap:10px;margin-bottom:16px;">
+            <input type="text" id="new-geologist" placeholder="First and last name" style="flex:1;" onkeydown="if(event.key==='Enter')addGeologist()" />
+            <button class="btn btn-primary" onclick="addGeologist()">+ Add geologist</button>
+          </div>
+          <div id="geologist-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
     </div>
 
 
@@ -2554,9 +2585,8 @@
         <div class="field">
           <label>Well type</label>
           <select id="new-type">
-            <option value="Freeze">Freeze</option>
+            <option value="Freeze" selected>Freeze</option>
             <option value="Monitoring">Monitoring</option>
-            <option value="Production" selected>Production</option>
           </select>
         </div>
         <div class="field">
@@ -2666,6 +2696,9 @@
         <div class="field"><label>Depth (m)</label><input type="number" id="m-depth" placeholder="0.0" step="0.1" /></div>
         <div class="field"><label>Deviation (°)</label><input type="number" id="m-dev" placeholder="0.0" step="0.01" /></div>
         <div class="field"><label>Azimuth (°)</label><input type="number" id="m-azi" placeholder="0.0" step="0.1" /></div>
+        <div class="field"><label>Northing (longitude)</label><input type="number" id="m-northing" placeholder="0.000000" step="0.000001" /></div>
+        <div class="field"><label>Easting (latitude)</label><input type="number" id="m-easting" placeholder="0.000000" step="0.000001" /></div>
+        <div class="field"><label>Collar</label><input type="number" id="m-collar" placeholder="0.0" step="0.1" /></div>
         <div class="field full"><label>Geology comment (optional)</label><textarea id="m-geo" rows="2" placeholder="Lithology change, alteration, anything notable..."></textarea></div>
         <div class="field"><label>First name *</label><input type="text" id="m-first" placeholder="e.g. Maya" required /></div>
         <div class="field"><label>Last name *</label><input type="text" id="m-last" placeholder="e.g. Lambert" required /></div>
@@ -2674,6 +2707,48 @@
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeModal('modal-metric')">Cancel</button>
       <button class="btn btn-primary" onclick="saveMetric()">Submit metric</button>
+    </div>
+  </div>
+</div>
+
+<!-- CSV IMPORT modal for drill metrics -->
+<div class="modal-overlay" id="modal-csv">
+  <div class="modal" style="max-width:880px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">bulk import</span>
+        <div class="modal-title">Import drill metrics from CSV</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-csv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px;">
+        Upload a CSV with one row per drill metric. Expected columns:
+        <code style="font-family:var(--font-mono);font-size:11px;background:var(--surface);padding:2px 6px;border-radius:4px;">well_id, drill_id, date, depth, deviation, azimuth, northing, easting, collar, geology</code>.
+        Column names are matched loosely (case-insensitive). You can remap any column below after selecting a file.
+      </p>
+
+      <div class="field">
+        <label>CSV file</label>
+        <input type="file" id="csv-file" accept=".csv,text/csv" onchange="handleCsvFile(event)" />
+      </div>
+
+      <div id="csv-mapping" style="display:none;margin-top:16px;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-dim);font-weight:700;margin-bottom:10px;">Map columns</div>
+        <div id="csv-mapping-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+      </div>
+
+      <div id="csv-preview" style="display:none;margin-top:18px;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-dim);font-weight:700;margin-bottom:10px;">Preview <span id="csv-preview-count"></span></div>
+        <div class="tbl-wrap" style="max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:var(--r-sm);">
+          <table class="tbl" id="csv-preview-table" style="font-size:12px;"><thead></thead><tbody></tbody></table>
+        </div>
+        <div id="csv-warnings" style="margin-top:10px;font-size:12px;color:#c73e1d;"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-csv')">Cancel</button>
+      <button class="btn btn-primary" id="csv-commit-btn" onclick="commitCsvImport()" disabled>Import rows</button>
     </div>
   </div>
 </div>
@@ -2901,7 +2976,7 @@ window.TASK_EXPECTED_VALUE = {
   'Cellar':         8,
   'Surface Casing': 8,
   'Cement Surface': 6,
-  'Drill PQ':       5001,
+  'Drill PQ':       3000,
   'Cement PQ':      4,
   'RIH LD-80':      8,
   'Cement LD-80':   4,
@@ -2994,25 +3069,26 @@ let state = {
   role: 'supervisor',
   user: { id: 'DML-0001', name: 'M. Lambert' },
   wells: [
-    // Distribution: 3 Freeze, 3 Monitoring, 3 Production — and balanced statuses
-    // Freeze wells (used for ground freezing prior to ISR; structural role)
+    // Two well types only: Freeze and Monitoring. Balanced statuses.
+    // Freeze wells (ground freezing prior to ISR; structural role)
     { id: 'WR-A-047', work: 'WR', zone: 'A', loc: '047', type: 'Freeze',     status: 'Active',   dateCreated: '2026-02-04' },
     { id: 'WR-A-052', work: 'WR', zone: 'A', loc: '052', type: 'Freeze',     status: 'Pending',  dateCreated: '2026-04-10' },
     { id: 'WR-A-051', work: 'WR', zone: 'A', loc: '051', type: 'Freeze',     status: 'Complete', dateCreated: '2025-11-14' },
-    // Monitoring wells (track groundwater, integrity, pressure)
+    { id: 'WR-B-103', work: 'WR', zone: 'B', loc: '103', type: 'Freeze',     status: 'Active',   dateCreated: '2026-03-02' },
+    // Monitoring wells (groundwater, integrity, pressure)
     { id: 'WR-A-048', work: 'WR', zone: 'A', loc: '048', type: 'Monitoring', status: 'Active',   dateCreated: '2026-02-19' },
     { id: 'WR-B-107', work: 'WR', zone: 'B', loc: '107', type: 'Monitoring', status: 'Pending',  dateCreated: '2026-04-22' },
     { id: 'WR-B-101', work: 'WR', zone: 'B', loc: '101', type: 'Monitoring', status: 'Complete', dateCreated: '2025-10-22' },
-    // Production wells (the ISR injection/recovery wells)
-    { id: 'WR-B-103', work: 'WR', zone: 'B', loc: '103', type: 'Production', status: 'Active',   dateCreated: '2026-03-02' },
-    { id: 'WR-B-108', work: 'WR', zone: 'B', loc: '108', type: 'Production', status: 'Pending',  dateCreated: '2026-05-03' },
-    { id: 'WR-B-102', work: 'WR', zone: 'B', loc: '102', type: 'Production', status: 'Complete', dateCreated: '2025-12-08' },
+    { id: 'WR-B-108', work: 'WR', zone: 'B', loc: '108', type: 'Monitoring', status: 'Pending',  dateCreated: '2026-05-03' },
+    { id: 'WR-B-102', work: 'WR', zone: 'B', loc: '102', type: 'Monitoring', status: 'Complete', dateCreated: '2025-12-08' },
   ],
   tasks: [],
   readings: [],
   drillMetrics: [],
   shiftSummaries: [],
   reports: [],
+  // Roster of geologists authorized to sign off well completions.
+  geologists: ['Sara Whitebear', 'Daniel Cardinal', 'Priya Mehta'],
 };
 
 // === seed tasks: one Complete entry per (well × task category) = 9 × 10 = 90 ===
@@ -3096,13 +3172,16 @@ const STORAGE_VERSION = 1; // bump if the shape changes incompatibly
     // Replace state arrays/objects
     if (saved.state) {
       state.wells          = saved.state.wells          || state.wells;
-      // Backfill `type` on any wells saved before well types existed.
-      state.wells.forEach(w => { if (!w.type) w.type = 'Production'; });
+      // Backfill / migrate well types. Production was removed; convert to Monitoring.
+      state.wells.forEach(w => {
+        if (!w.type || w.type === 'Production') w.type = 'Monitoring';
+      });
       state.tasks          = saved.state.tasks          || state.tasks;
       state.readings       = saved.state.readings       || state.readings;
       state.drillMetrics   = saved.state.drillMetrics   || state.drillMetrics;
       state.shiftSummaries = saved.state.shiftSummaries || state.shiftSummaries;
       state.reports        = saved.state.reports        || state.reports;
+      state.geologists     = saved.state.geologists     || state.geologists;
     }
     // Overlay admin config
     if (saved.config) {
@@ -3129,6 +3208,7 @@ function persistState() {
         drillMetrics: state.drillMetrics,
         shiftSummaries: state.shiftSummaries,
         reports: state.reports,
+        geologists: state.geologists,
       },
       config: {
         TASK_DURATIONS:       window.TASK_DURATIONS,
@@ -3144,8 +3224,13 @@ function persistState() {
   }
 }
 
-function resetDemoData() {
-  if (!confirm('Reset all demo data? This wipes saved wells, tasks, readings, and admin tweaks for this browser. The page will reload with the original seed.')) return;
+async function resetDemoData() {
+  if (!(await uiConfirm({
+    title: 'Reset demo data?',
+    message: 'This wipes saved wells, tasks, readings, and admin tweaks for this browser. The page reloads with the original seed.',
+    okLabel: 'Reset everything',
+    danger: true,
+  }))) return;
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch (e) {}
@@ -3199,8 +3284,8 @@ function doViewOnlyLogin() {
   goto('dashboard', 'A-P1');
 }
 
-function doLogout() {
-  if (!confirm('Sign out?')) return;
+async function doLogout() {
+  if (!(await uiConfirm({ title: 'Sign out?', message: 'You will be returned to the login screen. Your saved demo data stays on this device.', okLabel: 'Sign out' }))) return;
   document.getElementById('app-screen').classList.remove('active');
   document.getElementById('login-screen').classList.add('active');
   document.body.dataset.role = '';
@@ -3282,6 +3367,64 @@ function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
 /* ============================================================
+   STYLED CONFIRM DIALOG
+   Drop-in replacement for window.confirm(). Returns a Promise<boolean>.
+   Usage:  if (!(await uiConfirm({ title, message, danger:true }))) return;
+============================================================ */
+function uiConfirm(opts) {
+  // Accept a plain string for convenience
+  if (typeof opts === 'string') opts = { message: opts };
+  const {
+    title = 'Are you sure?',
+    message = '',
+    eyebrow = 'confirm',
+    okLabel = 'Confirm',
+    cancelLabel = 'Cancel',
+    danger = false,
+  } = opts || {};
+
+  return new Promise(resolve => {
+    const overlay = document.getElementById('modal-confirm');
+    const okBtn   = document.getElementById('confirm-ok-btn');
+    const cancel  = document.getElementById('confirm-cancel-btn');
+
+    document.getElementById('confirm-eyebrow').textContent = eyebrow;
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-message').textContent = message;
+    okBtn.textContent = okLabel;
+    cancel.textContent = cancelLabel;
+
+    // Danger styling for destructive actions
+    okBtn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
+
+    const cleanup = (result) => {
+      overlay.classList.remove('active');
+      okBtn.removeEventListener('click', onOk);
+      cancel.removeEventListener('click', onCancel);
+      overlay.removeEventListener('click', onBackdrop);
+      document.removeEventListener('keydown', onKey);
+      resolve(result);
+    };
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    const onBackdrop = (e) => { if (e.target === overlay) cleanup(false); };
+    const onKey = (e) => {
+      if (e.key === 'Escape') cleanup(false);
+      if (e.key === 'Enter') cleanup(true);
+    };
+
+    okBtn.addEventListener('click', onOk);
+    cancel.addEventListener('click', onCancel);
+    overlay.addEventListener('click', onBackdrop);
+    document.addEventListener('keydown', onKey);
+
+    overlay.classList.add('active');
+    setTimeout(() => okBtn.focus(), 30);
+  });
+}
+
+
+/* ============================================================
    WELLS
 ============================================================ */
 let editingWellId = null;
@@ -3295,7 +3438,7 @@ function openWellModal(wellId) {
     document.getElementById('new-zone').value   = w.zone;
     document.getElementById('new-loc').value    = w.loc;
     document.getElementById('new-wellid').value = w.id;
-    document.getElementById('new-type').value   = w.type || 'Production';
+    document.getElementById('new-type').value   = w.type || 'Monitoring';
     document.getElementById('new-status').value = w.status;
     document.getElementById('new-notes').value  = w.notes || '';
     // Disable the ID-component fields when editing so we don't accidentally rename the well
@@ -3305,7 +3448,7 @@ function openWellModal(wellId) {
     document.getElementById('new-zone').value   = 'A';
     document.getElementById('new-loc').value    = '';
     document.getElementById('new-wellid').value = '';
-    document.getElementById('new-type').value   = 'Production';
+    document.getElementById('new-type').value   = 'Freeze';
     document.getElementById('new-status').value = 'Pending';
     document.getElementById('new-notes').value  = '';
     ['new-work','new-zone','new-loc'].forEach(id => { document.getElementById(id).disabled = false; });
@@ -3378,14 +3521,102 @@ function saveWell() {
   persistState();
 }
 
-function deleteWell(wellId) {
+// Tracks which well the sign-off modal is acting on
+let signoffWellId = null;
+
+async function markWellComplete(wellId) {
+  const w = state.wells.find(x => x.id === wellId);
+  if (!w) return;
+
+  if (w.status === 'Complete') {
+    // Re-opening doesn't need a sign-off — just confirm
+    if (!(await uiConfirm({ title: 'Re-open well?', message: `${wellId} is currently marked Complete. Re-open it as Active? The recorded geologist sign-off will be cleared.`, okLabel: 'Re-open' }))) return;
+    w.status = 'Active';
+    delete w.signoff;
+    w.updatedAt = new Date().toISOString();
+    renderWells();
+    renderWorkArea();
+    renderDashboard();
+    renderWellDetail();
+    persistState();
+    return;
+  }
+
+  // Completing requires a geologist sign-off — open the dedicated modal
+  signoffWellId = wellId;
+  // Populate the geologist dropdown from the roster
+  const sel = document.getElementById('signoff-geologist');
+  sel.innerHTML = '<option value="">— select geologist —</option>'
+    + (state.geologists || []).map(g => `<option value="${g.replace(/"/g,'&quot;')}">${g}</option>`).join('')
+    + '<option value="__add__">+ Add new geologist…</option>';
+  sel.value = '';
+  document.getElementById('signoff-newname-wrap').style.display = 'none';
+  document.getElementById('signoff-newname').value = '';
+  document.getElementById('signoff-note').value  = '';
+  document.getElementById('signoff-intro').textContent =
+    `Marking ${wellId} Complete requires a geologist's sign-off. Select the authorizing geologist.`;
+  openModal('modal-signoff');
+  setTimeout(() => document.getElementById('signoff-geologist').focus(), 40);
+}
+
+// Toggle the "new geologist" text field when "+ Add new" is picked
+function handleSignoffGeologistChange() {
+  const sel = document.getElementById('signoff-geologist');
+  const wrap = document.getElementById('signoff-newname-wrap');
+  wrap.style.display = sel.value === '__add__' ? 'block' : 'none';
+  if (sel.value === '__add__') setTimeout(() => document.getElementById('signoff-newname').focus(), 30);
+}
+
+// Called by the sign-off modal's confirm button
+function confirmWellSignoff() {
+  const sel = document.getElementById('signoff-geologist');
+  let geologist = sel.value;
+
+  if (!geologist) { alert('Select the authorizing geologist.'); return; }
+
+  if (geologist === '__add__') {
+    const newName = (document.getElementById('signoff-newname').value || '').trim();
+    // Require at least two name parts so it reads like a real first + last name
+    if (!newName || newName.split(/\s+/).length < 2) { alert('Enter the new geologist\'s full name (first and last).'); return; }
+    geologist = newName;
+    // Add to roster if not already present
+    if (!state.geologists.includes(geologist)) state.geologists.push(geologist);
+  } else if (!state.geologists.includes(geologist)) {
+    // Defensive: selected name must be a known geologist
+    alert('That geologist is not on the roster. Pick a listed name or add a new one.');
+    return;
+  }
+
+  const note = (document.getElementById('signoff-note').value || '').trim();
+  const w = state.wells.find(x => x.id === signoffWellId);
+  if (!w) { closeModal('modal-signoff'); return; }
+
+  w.status = 'Complete';
+  w.signoff = {
+    geologist,
+    note,
+    signedAt: new Date().toISOString(),
+  };
+  w.updatedAt = new Date().toISOString();
+  signoffWellId = null;
+
+  closeModal('modal-signoff');
+  renderWells();
+  renderWorkArea();
+  renderDashboard();
+  renderWellDetail();
+  renderAdmin(); // roster may have a new entry
+  persistState();
+}
+
+async function deleteWell(wellId) {
   const w = state.wells.find(x => x.id === wellId);
   if (!w) return;
   const taskCount = state.tasks.filter(t => t.wellId === wellId).length;
   const msg = taskCount > 0
-    ? `Delete well ${wellId}? This will also remove ${taskCount} task ${taskCount === 1 ? 'entry' : 'entries'} associated with it. This cannot be undone.`
-    : `Delete well ${wellId}? This cannot be undone.`;
-  if (!confirm(msg)) return;
+    ? `Deleting ${wellId} also removes ${taskCount} task ${taskCount === 1 ? 'entry' : 'entries'} (plus any readings, metrics, and shifts) tied to it. This cannot be undone.`
+    : `This permanently removes well ${wellId}. This cannot be undone.`;
+  if (!(await uiConfirm({ title: `Delete ${wellId}?`, message: msg, okLabel: 'Delete well', danger: true }))) return;
   state.wells       = state.wells.filter(x => x.id !== wellId);
   state.tasks       = state.tasks.filter(t => t.wellId !== wellId);
   state.readings    = state.readings.filter(r => r.wellId !== wellId);
@@ -3395,6 +3626,8 @@ function deleteWell(wellId) {
   renderWorkArea();
   renderTaskWellSelect();
   renderDashboard();
+  // If we were viewing this well's detail, go back to the list
+  if (currentWellId === wellId) goto('wells');
   persistState();
 }
 
@@ -3406,17 +3639,15 @@ function renderWells() {
   const statusF  = document.getElementById('well-status-filter')?.value || '';
   const filtered = state.wells.filter(w => {
     if (search && !w.id.includes(search)) return false;
-    if (typeF && (w.type || 'Production') !== typeF) return false;
+    if (typeF && (w.type || 'Monitoring') !== typeF) return false;
     if (statusF && w.status !== statusF) return false;
     return true;
   });
   tbody.innerHTML = filtered.map(w => {
     const pill = w.status === 'Active' ? 'pill-green' : w.status === 'Pending' ? 'pill-orange' : 'pill-blue';
-    const wellType = w.type || 'Production';
+    const wellType = w.type || 'Monitoring';
     // Distinct pill colour per well-type so they're visually separable at a glance
-    const typePill = wellType === 'Freeze'     ? 'pill-blue'
-                   : wellType === 'Monitoring' ? 'pill-yellow'
-                   : 'pill-green';
+    const typePill = wellType === 'Freeze' ? 'pill-blue' : 'pill-yellow';
     const pct  = wellProgress(w.id);
     return `
       <tr style="cursor:pointer;" onclick="openWellDetail('${w.id}')">
@@ -3565,7 +3796,12 @@ function renderWellDetail() {
   const w = state.wells.find(x => x.id === currentWellId);
   if (!w) return;
   document.getElementById('wd-id').textContent = w.id;
-  document.getElementById('wd-meta').textContent = `${w.type || 'Production'} well · Work ${w.work} · Zone ${w.zone || '—'} · Location ${w.loc}${w.dateCreated ? ' · Created ' + w.dateCreated : ''}`;
+  const signoffStr = w.signoff
+    ? ` · ✓ Signed off by ${w.signoff.geologist} (${w.signoff.signedAt.slice(0,10)})`
+    : '';
+  document.getElementById('wd-meta').textContent = `${w.type || 'Monitoring'} well · Work ${w.work} · Zone ${w.zone || '—'} · Location ${w.loc}${w.dateCreated ? ' · Created ' + w.dateCreated : ''}${signoffStr}`;
+  const mcBtn = document.getElementById('wd-mark-complete-btn');
+  if (mcBtn) mcBtn.textContent = w.status === 'Complete' ? 'Re-open well' : 'Mark complete';
 
   const tF = document.getElementById('wd-task-filter')?.value || '';
   const wellTasks = state.tasks.filter(t => t.wellId === w.id);
@@ -4010,10 +4246,10 @@ function openTaskModal(taskId) {
   openModal('modal-task');
 }
 
-function deleteTask(taskId) {
+async function deleteTask(taskId) {
   const t = state.tasks.find(x => x.id === taskId);
   if (!t) return;
-  if (!confirm(`Delete this ${t.task} entry on ${t.wellId} from ${t.date}? This cannot be undone.`)) return;
+  if (!(await uiConfirm({ title: 'Delete task entry?', message: `This removes the ${t.task} entry on ${t.wellId} from ${t.date}. This cannot be undone.`, okLabel: 'Delete entry', danger: true }))) return;
   state.tasks = state.tasks.filter(x => x.id !== taskId);
   renderTasks();
   renderProduction();
@@ -4142,7 +4378,7 @@ function taskRow(t, showWell) {
     ? `<span class="pill pill-yellow">Draft</span> <span class="pill ${pillCls}" style="opacity:0.7;">${t.status}</span>`
     : `<span class="pill ${pillCls}">${t.status}</span>`;
   return `
-    <tr${isDraft ? ' style="background:var(--gold-soft);"' : ''}>
+    <tr style="cursor:pointer;${isDraft ? 'background:var(--gold-soft);' : ''}" onclick="openTaskModal('${t.id}')" title="Click to edit this entry">
       <td class="mono">${t.date}</td>
       ${showWell ? `<td class="mono" style="color:var(--orange);">${t.wellId}</td>` : ''}
       <td><strong>${t.task}</strong></td>
@@ -4153,8 +4389,8 @@ function taskRow(t, showWell) {
       <td class="text-dim">${t.logger}</td>
       <td>${statusCell}</td>
       <td>
-        <button class="btn btn-ghost btn-sm" onclick="openTaskModal('${t.id}')" title="Edit">Edit</button>
-        <button class="btn btn-ghost btn-sm" onclick="deleteTask('${t.id}')" title="Delete" style="color:#c73e1d;">Delete</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openTaskModal('${t.id}')" title="Edit">Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteTask('${t.id}')" title="Delete" style="color:#c73e1d;">Delete</button>
       </td>
     </tr>
   `;
@@ -4939,8 +5175,8 @@ function rePrintReport(reportId) {
   printReport(r.type, r.scope, r.customization || null);
 }
 
-function deleteReport(reportId) {
-  if (!confirm('Delete this report from the library? The data will remain in the system; only the library entry is removed.')) return;
+async function deleteReport(reportId) {
+  if (!(await uiConfirm({ title: 'Delete report?', message: 'This removes the library entry. The underlying data stays in the system — only this saved report is deleted.', okLabel: 'Delete report', danger: true }))) return;
   state.reports = state.reports.filter(x => x.id !== reportId);
   persistState();
   renderReports();
@@ -5206,23 +5442,24 @@ function buildSignoffReport(wellId, cz) {
     </div>
   `;
 
+  const sg = well.signoff;
   const signaturesBlock = sec.signatures === false ? '' : `
     <div class="print-section">
       <h3>Authorization signatures</h3>
       <table>
         <thead><tr><th style="width:35%;">Role</th><th>Name (printed)</th><th>Signature</th><th>Date</th></tr></thead>
         <tbody>
-          <tr><td>Drilling supervisor</td><td style="height:30px;"></td><td></td><td></td></tr>
-          <tr><td>Wellsite geologist</td><td style="height:30px;"></td><td></td><td></td></tr>
-          <tr><td>Project engineer</td><td style="height:30px;"></td><td></td><td></td></tr>
-          <tr><td>Construction manager</td><td style="height:30px;"></td><td></td><td></td></tr>
+          <tr><td>Asset geologist</td><td style="height:30px;">${sg ? escapeHtml(sg.geologist) : ''}</td><td></td><td>${sg ? sg.signedAt.slice(0,10) : ''}</td></tr>
+          <tr><td>Wellsite supervisor</td><td style="height:30px;"></td><td></td><td></td></tr>
+          <tr><td>Wellsite manager</td><td style="height:30px;"></td><td></td><td></td></tr>
         </tbody>
       </table>
+      ${sg && sg.note ? `<p style="font-size:11px;color:#555;margin-top:8px;"><strong>Geologist note:</strong> ${escapeHtml(sg.note)}</p>` : ''}
     </div>
   `;
 
   return `
-    ${reportHeader('Well construction sign-off sheet', `Well ${well.id} · ${well.type || 'Production'} well · Zone ${well.zone} · Status ${well.status} · Created ${well.dateCreated}`, cz)}
+    ${reportHeader('Well construction sign-off sheet', `Well ${well.id} · ${well.type || 'Monitoring'} well · Zone ${well.zone} · Status ${well.status} · Created ${well.dateCreated}`, cz)}
     ${stagesBlock}
     ${signaturesBlock}
     ${reportFooter()}
@@ -5372,7 +5609,41 @@ function renderReports() {
   }).join('');
 }
 
+function renderGeologists() {
+  const host = document.getElementById('geologist-list');
+  if (!host) return;
+  if (!state.geologists || state.geologists.length === 0) {
+    host.innerHTML = `<div style="font-size:13px;color:var(--ink-dim);">No geologists on the roster yet. Add one above.</div>`;
+    return;
+  }
+  host.innerHTML = state.geologists.map(g => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:white;border:1px solid var(--border);border-radius:var(--r-sm);">
+      <span style="font-weight:600;font-size:13px;">${g}</span>
+      <button class="btn btn-ghost btn-sm" onclick="removeGeologist('${g.replace(/'/g, "\\'")}')" style="color:#c73e1d;">Remove</button>
+    </div>
+  `).join('');
+}
+
+function addGeologist() {
+  const input = document.getElementById('new-geologist');
+  const name = (input.value || '').trim();
+  if (!name || name.split(/\s+/).length < 2) { alert('Enter a full name (first and last).'); return; }
+  if (state.geologists.includes(name)) { alert('That geologist is already on the roster.'); return; }
+  state.geologists.push(name);
+  input.value = '';
+  renderGeologists();
+  persistState();
+}
+
+async function removeGeologist(name) {
+  if (!(await uiConfirm({ title: 'Remove geologist?', message: `Remove ${name} from the roster? Wells they've already signed off keep their sign-off record.`, okLabel: 'Remove', danger: true }))) return;
+  state.geologists = state.geologists.filter(g => g !== name);
+  renderGeologists();
+  persistState();
+}
+
 function renderAdmin() {
+  renderGeologists();
   const tbody = document.getElementById('admin-expectations-tbody');
   if (!tbody) return;
   tbody.innerHTML = TASK_NAMES.map(taskName => {
@@ -6053,10 +6324,10 @@ function saveReading() {
   persistState();
 }
 
-function deleteReading(readingId) {
+async function deleteReading(readingId) {
   const r = state.readings.find(x => x.id === readingId);
   if (!r) return;
-  if (!confirm(`Delete reading on ${r.wellId} from ${r.date}?`)) return;
+  if (!(await uiConfirm({ title: 'Delete reading?', message: `This removes the reading on ${r.wellId} from ${r.date}. This cannot be undone.`, okLabel: 'Delete reading', danger: true }))) return;
   state.readings = state.readings.filter(x => x.id !== readingId);
   renderReadings();
   renderDrillMetrics();
@@ -6140,13 +6411,16 @@ function openMetricModal(metricId) {
     document.getElementById('m-depth').value = m.depth;
     document.getElementById('m-dev').value   = m.deviation;
     document.getElementById('m-azi').value   = m.azimuth;
+    document.getElementById('m-northing').value = m.northing ?? '';
+    document.getElementById('m-easting').value  = m.easting ?? '';
+    document.getElementById('m-collar').value   = m.collar ?? '';
     document.getElementById('m-geo').value   = m.geology || '';
     const parts = (m.by || '').split(' ');
     document.getElementById('m-first').value = parts[0] || '';
     document.getElementById('m-last').value  = parts.slice(1).join(' ') || '';
   } else {
     document.getElementById('m-date').value = new Date().toISOString().slice(0,10);
-    ['m-depth','m-dev','m-azi','m-geo'].forEach(id => { document.getElementById(id).value = ''; });
+    ['m-depth','m-dev','m-azi','m-northing','m-easting','m-collar','m-geo'].forEach(id => { document.getElementById(id).value = ''; });
     document.getElementById('m-first').value = state.user?.firstName || '';
     document.getElementById('m-last').value  = state.user?.lastName  || '';
   }
@@ -6169,6 +6443,9 @@ function saveMetric() {
     depth:     +document.getElementById('m-depth').value || 0,
     deviation: +document.getElementById('m-dev').value || 0,
     azimuth:   +document.getElementById('m-azi').value || 0,
+    northing:  +document.getElementById('m-northing').value || 0,
+    easting:   +document.getElementById('m-easting').value || 0,
+    collar:    +document.getElementById('m-collar').value || 0,
     geology:   document.getElementById('m-geo').value || '',
     by,
   };
@@ -6192,14 +6469,175 @@ function saveMetric() {
   alert('Drill metric submitted. Supervisors will see it in the Drill Metrics rollup.');
 }
 
-function deleteMetric(metricId) {
+async function deleteMetric(metricId) {
   const m = state.drillMetrics.find(x => x.id === metricId);
   if (!m) return;
-  if (!confirm(`Delete drill metric on ${m.wellId} from ${m.date}?`)) return;
+  if (!(await uiConfirm({ title: 'Delete drill metric?', message: `This removes the drill metric on ${m.wellId} from ${m.date}. This cannot be undone.`, okLabel: 'Delete metric', danger: true }))) return;
   state.drillMetrics = state.drillMetrics.filter(x => x.id !== metricId);
   renderMetrics();
   renderDrillMetrics();
   persistState();
+}
+
+/* ============================================================
+   CSV IMPORT — bulk drill metrics
+   Target fields and the loose header aliases we accept for each.
+============================================================ */
+const CSV_FIELDS = [
+  { key: 'wellId',    label: 'Well ID',        required: true,  aliases: ['well_id','well','wellid','hole','hole_id'] },
+  { key: 'drill',     label: 'Drill / rig',    required: true,  aliases: ['drill_id','drill','rig','rig_id','drillid'] },
+  { key: 'date',      label: 'Date',           required: true,  aliases: ['date','log_date','reading_date'] },
+  { key: 'depth',     label: 'Depth (m)',      required: false, aliases: ['depth','depth_m','md','measured_depth'] },
+  { key: 'deviation', label: 'Deviation (°)',  required: false, aliases: ['deviation','dev','inclination','incl'] },
+  { key: 'azimuth',   label: 'Azimuth (°)',    required: false, aliases: ['azimuth','azi','az'] },
+  { key: 'northing',  label: 'Northing (longitude)', required: false, aliases: ['northing','north','longitude','long','lon','lng'] },
+  { key: 'easting',   label: 'Easting (latitude)',   required: false, aliases: ['easting','east','latitude','lat'] },
+  { key: 'collar',    label: 'Collar',         required: false, aliases: ['collar','collar_elev','elevation','rl'] },
+  { key: 'geology',   label: 'Geology',        required: false, aliases: ['geology','lithology','litho','comment','notes','remarks'] },
+];
+
+let csvParsed = null;   // { headers: [...], rows: [{...}] }
+let csvMapping = {};    // { fieldKey: headerName | '' }
+
+function openCsvImport() {
+  csvParsed = null;
+  csvMapping = {};
+  document.getElementById('csv-file').value = '';
+  document.getElementById('csv-mapping').style.display = 'none';
+  document.getElementById('csv-preview').style.display = 'none';
+  document.getElementById('csv-commit-btn').disabled = true;
+  openModal('modal-csv');
+}
+
+// Minimal CSV parser — handles quoted fields and commas inside quotes.
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], next = text[i + 1];
+    if (inQuotes) {
+      if (c === '"' && next === '"') { field += '"'; i++; }
+      else if (c === '"') { inQuotes = false; }
+      else { field += c; }
+    } else {
+      if (c === '"') inQuotes = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && next === '\n') i++;
+        if (field !== '' || row.length) { row.push(field); rows.push(row); row = []; field = ''; }
+      } else field += c;
+    }
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+function handleCsvFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const raw = parseCsv(String(e.target.result).trim());
+    if (raw.length < 2) { alert('CSV needs a header row and at least one data row.'); return; }
+    const headers = raw[0].map(h => h.trim());
+    const rows = raw.slice(1).map(r => {
+      const obj = {};
+      headers.forEach((h, i) => { obj[h] = (r[i] || '').trim(); });
+      return obj;
+    });
+    csvParsed = { headers, rows };
+
+    // Auto-map each target field to the best-matching header
+    csvMapping = {};
+    CSV_FIELDS.forEach(f => {
+      const match = headers.find(h => {
+        const hn = h.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return f.aliases.some(a => a.replace(/[^a-z0-9]/g, '') === hn);
+      });
+      csvMapping[f.key] = match || '';
+    });
+
+    renderCsvMapping();
+    renderCsvPreview();
+    document.getElementById('csv-mapping').style.display = 'block';
+    document.getElementById('csv-preview').style.display = 'block';
+  };
+  reader.readAsText(file);
+}
+
+function renderCsvMapping() {
+  const grid = document.getElementById('csv-mapping-grid');
+  if (!grid || !csvParsed) return;
+  grid.innerHTML = CSV_FIELDS.map(f => `
+    <div class="field">
+      <label>${f.label}${f.required ? ' <span style="color:#c73e1d;">*</span>' : ''}</label>
+      <select onchange="csvMapping['${f.key}'] = this.value; renderCsvPreview()">
+        <option value="">— not mapped —</option>
+        ${csvParsed.headers.map(h => `<option value="${h.replace(/"/g,'&quot;')}" ${csvMapping[f.key] === h ? 'selected' : ''}>${h}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+}
+
+function renderCsvPreview() {
+  if (!csvParsed) return;
+  const previewRows = csvParsed.rows.slice(0, 8);
+  const thead = document.querySelector('#csv-preview-table thead');
+  const tbody = document.querySelector('#csv-preview-table tbody');
+  const shownFields = CSV_FIELDS.filter(f => csvMapping[f.key]);
+
+  thead.innerHTML = `<tr>${shownFields.map(f => `<th>${f.label}</th>`).join('')}</tr>`;
+  tbody.innerHTML = previewRows.map(r => `
+    <tr>${shownFields.map(f => `<td>${(r[csvMapping[f.key]] ?? '').toString().slice(0, 40) || '—'}</td>`).join('')}</tr>
+  `).join('');
+
+  document.getElementById('csv-preview-count').textContent = `(showing ${previewRows.length} of ${csvParsed.rows.length} rows)`;
+
+  // Validate: required fields mapped + well IDs exist
+  const warnings = [];
+  CSV_FIELDS.filter(f => f.required).forEach(f => {
+    if (!csvMapping[f.key]) warnings.push(`Required column "${f.label}" is not mapped.`);
+  });
+  if (csvMapping.wellId) {
+    const knownIds = new Set(state.wells.map(w => w.id));
+    const unknown = [...new Set(csvParsed.rows.map(r => r[csvMapping.wellId]).filter(id => id && !knownIds.has(id)))];
+    if (unknown.length) warnings.push(`${unknown.length} unrecognized well ID(s): ${unknown.slice(0,5).join(', ')}${unknown.length > 5 ? '…' : ''}. Rows with unknown wells will still import.`);
+  }
+  document.getElementById('csv-warnings').innerHTML = warnings.map(w => `⚠ ${w}`).join('<br>');
+
+  const canCommit = CSV_FIELDS.filter(f => f.required).every(f => csvMapping[f.key]);
+  document.getElementById('csv-commit-btn').disabled = !canCommit;
+}
+
+function commitCsvImport() {
+  if (!csvParsed) return;
+  let imported = 0;
+  csvParsed.rows.forEach(r => {
+    const get = (key) => csvMapping[key] ? (r[csvMapping[key]] ?? '') : '';
+    const wellId = get('wellId').trim();
+    const drill  = get('drill').trim();
+    const date   = get('date').trim();
+    if (!wellId || !drill || !date) return; // skip incomplete rows
+    state.drillMetrics.unshift({
+      id: 'M-' + (Math.floor(Math.random() * 900000) + 100000),
+      date, drill, wellId,
+      depth:     +get('depth') || 0,
+      deviation: +get('deviation') || 0,
+      azimuth:   +get('azimuth') || 0,
+      northing:  +get('northing') || 0,
+      easting:   +get('easting') || 0,
+      collar:    +get('collar') || 0,
+      geology:   get('geology') || '',
+      by:        (state.user?.name || 'CSV import') + ' (CSV)',
+      importedAt: new Date().toISOString(),
+    });
+    imported++;
+  });
+  closeModal('modal-csv');
+  renderMetrics();
+  renderDrillMetrics();
+  persistState();
+  alert(`Imported ${imported} drill metric ${imported === 1 ? 'row' : 'rows'} from CSV.`);
 }
 
 function renderMetrics() {
@@ -6233,14 +6671,16 @@ function renderMetrics() {
       <td class="num text-right">${m.depth.toFixed(1)}</td>
       <td class="num text-right">${m.deviation.toFixed(2)}</td>
       <td class="num text-right">${m.azimuth.toFixed(1)}</td>
-      <td style="max-width:300px;font-size:12px;color:var(--ink-2);">${m.geology || '<span class="text-mute">—</span>'}</td>
+      <td class="num text-right">${m.northing != null && m.northing !== 0 ? (+m.northing).toFixed(4) : '—'}</td>
+      <td class="num text-right">${m.easting != null && m.easting !== 0 ? (+m.easting).toFixed(4) : '—'}</td>
+      <td style="max-width:240px;font-size:12px;color:var(--ink-2);">${m.geology || '<span class="text-mute">—</span>'}</td>
       <td class="text-dim">${m.by}</td>
       <td>
         <button class="btn btn-ghost btn-sm" onclick="openMetricModal('${m.id}')">Edit</button>
         <button class="btn btn-ghost btn-sm" onclick="deleteMetric('${m.id}')" style="color:#c73e1d;">Delete</button>
       </td>
     </tr>
-  `).join('') || `<tr><td colspan="9" class="empty">No drill metrics submitted in this range</td></tr>`;
+  `).join('') || `<tr><td colspan="11" class="empty">No drill metrics submitted in this range</td></tr>`;
 }
 ['metric-drill-filter','metric-well-filter','metric-range-filter'].forEach(id => {
   document.getElementById(id)?.addEventListener('change', renderMetrics);
@@ -6324,10 +6764,10 @@ function saveShift() {
   alert('Shift summary submitted.');
 }
 
-function deleteShift(shiftId) {
+async function deleteShift(shiftId) {
   const s = state.shiftSummaries.find(x => x.id === shiftId);
   if (!s) return;
-  if (!confirm(`Delete shift summary on ${s.wellId} from ${s.date} (${s.shift})?`)) return;
+  if (!(await uiConfirm({ title: 'Delete shift summary?', message: `This removes the ${s.shift} shift summary on ${s.wellId} from ${s.date}. This cannot be undone.`, okLabel: 'Delete summary', danger: true }))) return;
   state.shiftSummaries = state.shiftSummaries.filter(x => x.id !== shiftId);
   renderShifts();
   renderDrillMetrics();
@@ -6678,10 +7118,9 @@ function renderDashboard() {
   if (wellsFoot) {
     if (totalWells === 0) wellsFoot.textContent = 'No wells configured';
     else {
-      const freeze     = wells.filter(w => (w.type || 'Production') === 'Freeze').length;
-      const monitoring = wells.filter(w => (w.type || 'Production') === 'Monitoring').length;
-      const production = wells.filter(w => (w.type || 'Production') === 'Production').length;
-      wellsFoot.textContent = `${freeze} freeze · ${monitoring} monitoring · ${production} production`;
+      const freeze     = wells.filter(w => (w.type || 'Monitoring') === 'Freeze').length;
+      const monitoring = wells.filter(w => (w.type || 'Monitoring') === 'Monitoring').length;
+      wellsFoot.textContent = `${freeze} freeze · ${monitoring} monitoring`;
     }
   }
   const tasksFoot = document.getElementById('kpi-open-tasks-foot');
@@ -6780,5 +7219,60 @@ document.querySelectorAll('.modal-overlay').forEach(o => {
 
 <!-- PDF print target. Hidden by default; only visible during window.print() -->
 <div id="print-area"></div>
+
+<!-- Reusable styled confirmation dialog (replaces native confirm()) -->
+<div class="modal-overlay" id="modal-confirm" style="z-index:9999;">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head" style="border-bottom:none;padding-bottom:0;">
+      <div>
+        <span class="page-script" id="confirm-eyebrow">confirm</span>
+        <div class="modal-title" id="confirm-title">Are you sure?</div>
+      </div>
+    </div>
+    <div class="modal-body" style="padding-top:8px;">
+      <p id="confirm-message" style="font-size:14px;color:var(--ink-2);line-height:1.55;margin:0;"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="confirm-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Geologist sign-off dialog — required to mark a well complete -->
+<div class="modal-overlay" id="modal-signoff" style="z-index:9999;">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">geologist sign-off</span>
+        <div class="modal-title">Mark well complete</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-signoff')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 16px 0;" id="signoff-intro">
+        A well can only be marked Complete with a geologist's sign-off. Select the authorizing geologist.
+      </p>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Geologist *</label>
+          <select id="signoff-geologist" onchange="handleSignoffGeologistChange()">
+            <!-- populated from state.geologists -->
+          </select>
+        </div>
+        <div class="field full" id="signoff-newname-wrap" style="display:none;">
+          <label>New geologist name *</label>
+          <input type="text" id="signoff-newname" placeholder="First and last name" />
+          <div style="font-size:11px;color:var(--ink-dim);margin-top:4px;">This name will be added to the geologist roster.</div>
+        </div>
+        <div class="field full"><label>Sign-off note (optional)</label><textarea id="signoff-note" rows="2" placeholder="Any remarks on completion..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-signoff')">Cancel</button>
+      <button class="btn btn-primary" id="signoff-confirm-btn" onclick="confirmWellSignoff()">Sign off &amp; mark complete</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
