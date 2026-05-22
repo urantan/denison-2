@@ -110,26 +110,39 @@
   }
   .brand-mark {
     width: 40px; height: 40px;
-    background: var(--orange);
-    color: white;
     display: grid; place-items: center;
-    border-radius: var(--r-md);
-    font-weight: 800;
-    font-size: 20px;
-    letter-spacing: -0.02em;
     position: relative;
   }
-  .brand-mark::after {
-    /* gold accent leaf, like the Denison logo */
-    content: '';
-    position: absolute;
-    right: 4px; bottom: 4px;
-    width: 8px; height: 8px;
-    background: var(--gold);
-    border-radius: 50% 0 50% 0;
-  }
+  .brand-mark svg { display: block; }
   .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
   .brand-sub { font-size: 12px; color: var(--ink-dim); }
+  .mine-switcher { padding: 14px 16px 16px; border-bottom: 1px solid var(--border); }
+  .mine-switcher-label { display:block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--ink-mute); margin-bottom: 7px; }
+  .mine-switcher select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--r-md); font-size: 13px; font-weight: 700; background: var(--surface); color: var(--ink); cursor: pointer; }
+  .mine-switcher select:hover { border-color: var(--primary); }
+  .mine-add-btn { width: 100%; margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border: 1.5px dashed var(--border); border-radius: var(--r-md); background: transparent; color: var(--primary, #3e8642); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.14s; }
+  .mine-add-btn:hover { border-color: var(--primary); background: var(--primary-soft, #eaf3eb); border-style: solid; }
+  .mine-add-btn svg { flex: 0 0 auto; }
+  .perm-pill { display:inline-flex; align-items:center; gap:6px; padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--r-md); cursor: pointer; font-size: 13px; font-weight: 600; user-select: none; transition: all 0.12s; }
+  .perm-pill:hover { border-color: var(--primary); }
+  .perm-pill input { cursor: pointer; margin: 0; }
+  .perm-pill.checked { border-color: var(--primary); background: var(--primary-soft, #eaf3eb); color: var(--primary-dark, #2d5a31); }
+
+  /* Construction context bar */
+  .ctx-bar { display: none; flex-direction: column; gap: 0; margin: -8px -8px 26px; position: sticky; top: 0; z-index: 20; background: var(--surface, #fff); border-bottom: 1px solid var(--border); }
+  .ctx-bar.show { display: flex; }
+  .ctx-scope { display: flex; align-items: center; gap: 20px; padding: 20px 4px 16px; border-bottom: 1px solid var(--border); }
+  .ctx-scope::before { content: "Construction"; font-size: 21px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); padding-left: 14px; border-left: 4px solid var(--primary, #3e8642); line-height: 1.1; }
+  .ctx-field { display: flex; flex-direction: column; gap: 6px; }
+  .ctx-field label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: var(--ink-mute); }
+  .ctx-field select { appearance: none; -webkit-appearance: none; padding: 9px 36px 9px 16px; border: 1.5px solid var(--border); border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--surface) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%233e8642' stroke-width='3' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--ink); cursor: pointer; min-width: 132px; transition: border-color 0.14s, box-shadow 0.14s; }
+  .ctx-field select:hover { border-color: var(--primary); }
+  .ctx-field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft, #eaf3eb); }
+  .ctx-tabs { display: flex; gap: 4px; padding: 12px 4px 10px; overflow-x: auto; }
+  .ctx-tab { flex: 0 0 auto; padding: 9px 18px; font-size: 13.5px; font-weight: 600; color: var(--ink-dim); cursor: pointer; border: none; background: none; border-radius: 999px; white-space: nowrap; transition: color 0.14s, background 0.14s; }
+  .ctx-tab:hover { color: var(--ink); background: var(--cream-pill, #f3efe6); }
+  .ctx-tab.active { color: #fff; background: var(--primary, #3e8642); box-shadow: 0 2px 8px rgba(62,134,66,0.25); }
+  .ctx-tab.active:hover { background: var(--primary-dark, #2d5a31); color: #fff; }
 
   .script-tag {
     font-family: var(--font-display);
@@ -154,6 +167,10 @@
     color: var(--ink-dim);
     margin-bottom: 24px;
   }
+  .login-tabs { display: flex; gap: 4px; padding: 4px; background: var(--cream-pill, #f3efe6); border-radius: 999px; margin-bottom: 20px; }
+  .login-tab { flex: 1; padding: 9px 12px; border: none; background: none; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--ink-dim); cursor: pointer; transition: all 0.14s; }
+  .login-tab:hover { color: var(--ink); }
+  .login-tab.active { background: var(--surface, #fff); color: var(--primary-dark, #2d5a31); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 
   .field { margin-bottom: 14px; }
   .field label {
@@ -329,11 +346,29 @@
     background: var(--ink);
     color: white;
   }
-  .nav-item.admin-only { display: none; }
-  body[data-role="admin"] .nav-item.admin-only,
-  body[data-role="supervisor"] .nav-item.admin-only,
-  body[data-role="user"] .nav-item.admin-only,
-  body[data-role="viewer"] .nav-item.admin-only { display: flex; }
+  /* Admin-only content is hidden for everyone except the admin tier */
+  .admin-only { display: none !important; }
+  body[data-role="admin"] .nav-item.admin-only { display: flex !important; }
+  body[data-role="admin"] .admin-only { display: revert !important; }
+  /* not-viewer: visible to admin + editor, hidden from viewers */
+  body[data-role="viewer"] .not-viewer { display: none !important; }
+
+  /* ===== Role capability model =====
+     - .op-action : operational CRUD (create / log / edit / delete). EDITOR only.
+                    Hidden for admin (admins manage access, not field data) and viewer.
+     - .admin-only : Platform access + access log. ADMIN only (handled above). */
+  .op-action { display: none !important; }
+  body[data-role="user"] .op-action { display: inline-flex !important; }
+  /* Admins view Task Expectations read-only (editors edit it) */
+  body[data-role="admin"] #admin-expectations-tbody input,
+  body[data-role="admin"] #admin-expectations-tbody select { pointer-events: none; opacity: 0.7; background: var(--cream-pill, #f3efe6); }
+
+  /* Audit log segmented toggle */
+  .audit-segment { display: inline-flex; gap: 0; background: var(--cream-pill, #f3efe6); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-bottom: 8px; }
+  .audit-seg-btn { border: none; background: none; padding: 8px 18px; font-size: 13px; font-weight: 600; color: var(--ink-dim); cursor: pointer; border-radius: 999px; transition: all 0.14s; white-space: nowrap; }
+  .audit-seg-btn:hover { color: var(--ink); }
+  .audit-seg-btn.active { background: var(--surface, #fff); color: var(--primary-dark, #2d5a31); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .audit-seg-hint { font-size: 12.5px; color: var(--ink-dim); margin-bottom: 16px; min-height: 16px; }
 
   /* nested nav */
   .nav-group { display: flex; flex-direction: column; }
@@ -1349,9 +1384,16 @@
 <section id="login-screen" class="screen active">
   <div class="login-card">
     <div class="login-brand">
-      <div class="brand-mark">D</div>
+      <div class="brand-mark" aria-label="Denison Mines">
+        <svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" fill="#3e8642"
+            d="M5 4 H18 a16 16 0 0 1 0 32 H5 Z
+               M12 11 V29 H18 a9 9 0 0 0 0 -18 Z"/>
+          <path fill="#f5b800" d="M12 11 H18 a9 9 0 0 1 8.7 6.8 a13 13 0 0 0 -14.7 -1.2 Z"/>
+        </svg>
+      </div>
       <div>
-        <div class="brand-name">Denison Ops</div>
+        <div class="brand-name">Denison Mines</div>
         <div class="brand-sub">Drilling Operations</div>
       </div>
     </div>
@@ -1360,39 +1402,32 @@
     <h1>Sign in</h1>
     <p class="lead">Phoenix ISR operations portal.</p>
 
-    <div class="form-grid">
-      <div class="field">
-        <label>First name *</label>
-        <input type="text" id="login-first" placeholder="e.g. Maya" autocomplete="given-name" />
-      </div>
-      <div class="field">
-        <label>Last name *</label>
-        <input type="text" id="login-last" placeholder="e.g. Lambert" autocomplete="family-name" />
-      </div>
+    <div class="login-tabs">
+      <button class="login-tab active" id="login-tab-employee" onclick="setLoginRole('employee')">Employee</button>
+      <button class="login-tab" id="login-tab-admin" onclick="setLoginRole('admin')">Admin</button>
     </div>
 
     <div class="field">
-      <label>Access code</label>
-      <input type="password" id="login-code" placeholder="Enter shared access code" autocomplete="off" />
-      <div class="field-help" style="color:var(--gold-dark);font-weight:600;margin-top:6px;">⚠ Do not share this code outside your team.</div>
+      <label>Work email *</label>
+      <input type="email" id="login-email" placeholder="e.g. sara.whitebear@denison.ca" autocomplete="email" oninput="onLoginEmailInput()" onkeydown="if(event.key==='Enter')doLogin()" />
+      <div class="field-help" id="login-email-help" style="margin-top:6px;">Sign in with the work email your administrator granted access to.</div>
+    </div>
+
+    <div class="field" id="login-code-field" style="display:none;">
+      <label>Admin access code *</label>
+      <input type="password" id="login-code" placeholder="Enter your personal admin code" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()" />
+      <div class="field-help" style="margin-top:6px;">Administrators enter their personal access code as a second step.</div>
     </div>
 
     <button class="btn btn-primary btn-block" onclick="doLogin()">Sign in →</button>
 
-    <div style="margin:18px 0 14px;display:flex;align-items:center;gap:12px;">
-      <div style="flex:1;height:1px;background:var(--border);"></div>
-      <span style="font-size:11px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;">or</span>
-      <div style="flex:1;height:1px;background:var(--border);"></div>
-    </div>
-
-    <div class="field">
-      <label>View-only access code</label>
-      <input type="password" id="login-view-code" placeholder="Read-only shared code" autocomplete="off" />
-    </div>
-    <button class="btn btn-secondary btn-block" onclick="doViewOnlyLogin()">Enter as view-only →</button>
-
     <div class="login-hint">
-      <strong>Demo:</strong> code <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);">DENISON-2026</code> for full access, <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);">VIEW-DENISON</code> for view-only.
+      <strong>Demo accounts:</strong>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:12px;">
+        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">maya.lambert@denison.ca</code> — Admin · code MAYA-2026</span>
+        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">sara.whitebear@denison.ca</code> — Editor · Asset Geologist</span>
+        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">daniel.cardinal@denison.ca</code> — Editor · Well Field Supervisor</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1409,37 +1444,36 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-mark">D</div>
+        <div class="brand-mark" aria-label="Denison Mines">
+          <svg viewBox="0 0 40 40" width="40" height="40" role="img" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" fill="#3e8642"
+              d="M5 4 H18 a16 16 0 0 1 0 32 H5 Z
+                 M12 11 V29 H18 a9 9 0 0 0 0 -18 Z"/>
+            <path fill="#f5b800" d="M12 11 H18 a9 9 0 0 1 8.7 6.8 a13 13 0 0 0 -14.7 -1.2 Z"/>
+          </svg>
+        </div>
         <div>
-          <div class="brand-name">Denison Ops</div>
+          <div class="brand-name">Denison Mines</div>
           <div class="brand-sub">Phoenix ISR</div>
         </div>
+      </div>
+
+      <!-- Mine switcher -->
+      <div class="mine-switcher">
+        <label class="mine-switcher-label">Mine site</label>
+        <select id="mine-select" onchange="switchMine(this.value)"></select>
+        <button class="mine-add-btn op-action" onclick="openMineModal()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New mine site
+        </button>
       </div>
 
       <nav class="sidebar-nav">
         <div class="sidebar-section-label">operations</div>
 
-        <!-- Construction (collapsible) -->
-        <div class="nav-group">
-          <div class="nav-item nav-parent" data-group="construction" onclick="toggleNavGroup('construction')">
-            <span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg></span>
-            <span class="nav-label">Construction</span>
-            <span class="nav-chev"><svg viewBox="0 0 24 24" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg></span>
-          </div>
-          <div class="nav-children" data-group-children="construction">
-            <!-- Zone A -->
-            <div class="nav-item nav-sub nav-parent" data-group="zone-a" onclick="toggleNavGroup('zone-a')">
-              <span class="nav-label">Zone A</span>
-              <span class="nav-chev"><svg viewBox="0 0 24 24" width="12" height="12"><polyline points="6 9 12 15 18 9"/></svg></span>
-            </div>
-            <div class="nav-children" data-group-children="zone-a" id="zone-a-phases"></div>
-            <!-- Zone B -->
-            <div class="nav-item nav-sub nav-parent" data-group="zone-b" onclick="toggleNavGroup('zone-b')">
-              <span class="nav-label">Zone B</span>
-              <span class="nav-chev"><svg viewBox="0 0 24 24" width="12" height="12"><polyline points="6 9 12 15 18 9"/></svg></span>
-            </div>
-            <div class="nav-children" data-group-children="zone-b" id="zone-b-phases"></div>
-          </div>
+        <div class="nav-item" data-page="dashboard" data-construction="1">
+          <span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 6-6"/></svg></span>
+          <span class="nav-label">Construction</span>
         </div>
 
         <!-- Production (placeholder) -->
@@ -1447,13 +1481,16 @@
 
         <div class="sidebar-section-label green">field log</div>
         <div class="nav-item" data-page="readings"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span> Readings</div>
-        <div class="nav-item admin-only" data-page="drill-metrics"><span class="nav-emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span> Drill Metrics</div>
+        <div class="nav-item not-viewer" data-page="drill-metrics"><span class="nav-emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span> Drill Metrics</div>
 
         <div class="sidebar-section-label">documents</div>
         <div class="nav-item" data-page="reports"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></span> Reports</div>
+        <div class="nav-item not-viewer" data-page="task-expectations"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M3 12a9 9 0 1 0 9-9"/></svg></span> Task Expectations</div>
 
         <div class="sidebar-section-label">administration</div>
-        <div class="nav-item" data-page="admin"><span class="nav-emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Admin</div>
+        <div class="nav-item admin-only" data-page="access-log"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M12 1l9 4v6c0 5-3.8 9.4-9 11-5.2-1.6-9-6-9-11V5z"/><path d="M9 12l2 2 4-4"/></svg></span> Access Log</div>
+        <div class="nav-item op-action" data-page="activity-log"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><path d="M3 7h6M3 11h4M3 15h4"/></svg></span> Activity Log</div>
+        <div class="nav-item admin-only" data-page="admin"><span class="nav-emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span> Admin</div>
       </nav>
 
       <div class="sidebar-user">
@@ -1471,6 +1508,21 @@
     </aside>
 
     <main class="main-content">
+
+    <!-- Construction context bar: pick Zone + Phase, then tab between the 6 pages -->
+    <div class="ctx-bar" id="construction-ctx">
+      <div class="ctx-scope">
+        <div class="ctx-field">
+          <label>Zone</label>
+          <select id="ctx-zone" onchange="onCtxChange()"></select>
+        </div>
+        <div class="ctx-field">
+          <label>Phase</label>
+          <select id="ctx-phase" onchange="onCtxChange()"></select>
+        </div>
+      </div>
+      <div class="ctx-tabs" id="ctx-tabs"></div>
+    </div>
 
     <!-- ============ DASHBOARD ============ -->
     <div class="page-view active" data-view="dashboard">
@@ -1586,7 +1638,7 @@
           <div class="page-subtitle">Create wells and track per-task progress · each task category caps at <strong>66 units</strong></div>
         </div>
         <div class="page-actions">
-          <button class="btn btn-primary" onclick="openWellModal()" style="font-size:14px;padding:12px 26px;">+ Create well</button>
+          <button class="btn btn-primary op-action" onclick="openWellModal()" style="font-size:14px;padding:12px 26px;">+ Create well</button>
         </div>
       </div>
 
@@ -1628,6 +1680,96 @@
     </div>
 
     <!-- ============ WELLS ============ -->
+    <!-- ============ DRILLINGS (drill rig registry) ============ -->
+    <div class="page-view" data-view="drillings">
+      <div class="page-header">
+        <div>
+          <span class="page-script">drill rigs</span>
+          <div class="page-title">Drillings</div>
+          <div class="page-subtitle">Drill rig registry · status &amp; downtime are logged, never overwritten</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary op-action" onclick="openDrillModal()">+ Create drill</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="search" placeholder="Search by drill ID or name..." style="min-width:260px;" id="drill-search" oninput="renderDrillings()" />
+        <select id="drill-status-filter" onchange="renderDrillings()">
+          <option value="">All statuses</option>
+        </select>
+        <select id="drill-zone-filter" onchange="renderDrillings()">
+          <option value="">All zones</option>
+        </select>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl" id="drills-table">
+          <thead>
+            <tr>
+              <th>Drill ID</th><th>Name</th><th>Type</th><th>Zone</th><th>Location</th>
+              <th>Current status</th><th>Latest downtime</th><th>Logs</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ DRILL DETAIL (append-only log history) ============ -->
+    <div class="page-view" data-view="drill-detail">
+      <div class="page-header">
+        <div>
+          <button class="btn btn-ghost btn-sm" onclick="goto('drillings')" style="margin-bottom:8px;padding:6px 14px;">← Back to drillings</button>
+          <span class="page-script">single drill</span>
+          <div class="page-title"><span class="mono" id="dd-id" style="color:var(--orange);">—</span> <span id="dd-name" style="font-weight:600;"></span></div>
+          <div class="page-subtitle" id="dd-meta">—</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary" onclick="openDrillModal(currentDrillId)">Edit drill</button>
+          <button class="btn btn-primary op-action" onclick="openDrillLogModal(currentDrillId)">+ Log status / downtime</button>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="dd-kpis" style="margin-bottom:18px;"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">append-only history</span>
+            <div class="panel-title">Status &amp; downtime log</div>
+            <div class="panel-sub">Every change is recorded as a new entry — nothing is overwritten</div>
+          </div>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead>
+              <tr><th>When</th><th>Status</th><th>Downtime (hrs)</th><th>Logged by</th><th>Note</th></tr>
+            </thead>
+            <tbody id="dd-log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">utilization</span>
+            <div class="panel-title">Wells using this drill</div>
+            <div class="panel-sub">A drill can be used across multiple wells</div>
+          </div>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead>
+              <tr><th>Well ID</th><th>Type</th><th>Zone</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="dd-wells-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div class="page-view" data-view="wells">
       <div class="page-header">
         <div>
@@ -1636,7 +1778,7 @@
           <div class="page-subtitle">Well IDs follow format · WORK-LOCATION</div>
         </div>
         <div class="page-actions">
-          <button class="btn btn-primary" onclick="openWellModal()">+ Create well</button>
+          <button class="btn btn-primary op-action" onclick="openWellModal()">+ Create well</button>
         </div>
       </div>
 
@@ -1678,10 +1820,10 @@
           <div class="page-subtitle" id="wd-meta">—</div>
         </div>
         <div class="page-actions">
-          <button class="btn btn-primary" id="wd-mark-complete-btn" onclick="markWellComplete(currentWellId)">Mark complete</button>
+          <button class="btn btn-primary op-action" id="wd-mark-complete-btn" onclick="markWellComplete(currentWellId)">Mark complete</button>
           <button class="btn btn-secondary" onclick="quickExportSignoffPdf()">Export sign-off PDF</button>
-          <button class="btn btn-secondary" onclick="openWellModal(currentWellId)">Edit well</button>
-          <button class="btn btn-secondary" onclick="deleteWell(currentWellId)" style="color:#c73e1d;border-color:#fde8de;">Delete well</button>
+          <button class="btn btn-secondary op-action" onclick="openWellModal(currentWellId)">Edit well</button>
+          <button class="btn btn-secondary" onclick="openWellModal(currentWellId)" style="display:none;" id="wd-hidden-del-placeholder"></button>
         </div>
       </div>
 
@@ -1793,7 +1935,7 @@
         </div>
         <div class="page-actions">
           <button class="btn btn-secondary">Export CSV</button>
-          <button class="btn btn-primary" onclick="openTaskModal()">+ Log task</button>
+          <button class="btn btn-primary op-action" onclick="openTaskModal()">+ Log task</button>
         </div>
       </div>
 
@@ -2049,9 +2191,9 @@
         </div>
         <div class="page-actions">
           <button class="btn btn-secondary">Export CSV</button>
-          <button class="btn btn-secondary" onclick="openShiftModal()">+ Shift summary</button>
-          <button class="btn btn-secondary" onclick="openMetricModal()">+ Drill metric</button>
-          <button class="btn btn-primary" onclick="openReadingModal()">+ Reading</button>
+          <button class="btn btn-secondary op-action" onclick="openShiftModal()">+ Shift summary</button>
+          <button class="btn btn-secondary op-action" onclick="openMetricModal()">+ Drill metric</button>
+          <button class="btn btn-primary op-action" onclick="openReadingModal()">+ Reading</button>
         </div>
       </div>
 
@@ -2104,7 +2246,7 @@
               <option value="365">Last 365 days</option>
             </select>
           </div>
-          <button class="btn btn-secondary" onclick="openCsvImport()">⬆ Import CSV</button>
+          <button class="btn btn-secondary op-action" onclick="openCsvImport()">⬆ Import CSV</button>
         </div>
         <div class="tbl-wrap">
           <table class="tbl" id="metrics-table">
@@ -2455,8 +2597,8 @@
 
           <!-- Row 4: generate button -->
           <div style="display:flex;justify-content:flex-end;gap:10px;">
-            <button class="btn btn-ghost" onclick="resetReportCustomization()">Reset to defaults</button>
-            <button class="btn btn-primary" onclick="generateReport()">Generate PDF</button>
+            <button class="btn btn-ghost op-action" onclick="resetReportCustomization()">Reset to defaults</button>
+            <button class="btn btn-primary op-action" onclick="generateReport()">Generate PDF</button>
           </div>
         </div>
       </div>
@@ -2487,15 +2629,60 @@
       </div>
     </div>
 
-    <!-- ============ ADMIN ============ -->
-    <div class="page-view" data-view="admin">
+    <!-- ============ ACCESS LOG (admin governance) ============ -->
+    <div class="page-view" data-view="access-log">
       <div class="page-header">
         <div>
-          <span class="page-script">configuration</span>
-          <div class="page-title">Admin</div>
-          <div class="page-subtitle">Set work expectations for each task across the program · start, end, duration</div>
+          <span class="page-script">compliance</span>
+          <div class="page-title">Access Log</div>
+          <div class="page-subtitle">Permission grants, revocations, and role changes for <strong id="access-log-mine">this mine</strong> · access governance only</div>
         </div>
         <div class="page-actions">
+          <input type="search" id="access-log-search" placeholder="Search detail or actor..." style="min-width:240px;" oninput="renderAccessLog()" />
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th></tr>
+          </thead>
+          <tbody id="access-log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ ACTIVITY LOG (field / editor actions) ============ -->
+    <div class="page-view" data-view="activity-log">
+      <div class="page-header">
+        <div>
+          <span class="page-script">compliance</span>
+          <div class="page-title">Activity Log</div>
+          <div class="page-subtitle">Wells, tasks, drills, readings, metrics, shifts, sign-offs, and mine changes for <strong id="activity-log-mine">this mine</strong></div>
+        </div>
+        <div class="page-actions">
+          <input type="search" id="activity-log-search" placeholder="Search detail or actor..." style="min-width:240px;" oninput="renderActivityLog()" />
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th></tr>
+          </thead>
+          <tbody id="activity-log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ TASK EXPECTATIONS ============ -->
+    <div class="page-view" data-view="task-expectations">
+      <div class="page-header">
+        <div>
+          <span class="page-script">program-wide</span>
+          <div class="page-title">Task Expectations</div>
+          <div class="page-subtitle op-action">Set work expectations for each task across the program · start, end, duration, targets</div>
+          <div class="page-subtitle admin-only">Program targets and schedule per task · view only</div>
+        </div>
+        <div class="page-actions op-action">
           <button class="btn btn-secondary" onclick="resetDemoData()" style="margin-right:8px;">Reset demo data</button>
           <button class="btn btn-primary" onclick="saveAdminExpectations()">Save changes</button>
         </div>
@@ -2506,7 +2693,7 @@
           <div>
             <span class="page-script">program-wide</span>
             <div class="panel-title">Task expectations</div>
-            <div class="text-dim" style="font-size:12px;">Editable per task · duration unit is days unless otherwise noted</div>
+            <div class="text-dim" style="font-size:12px;">Duration unit is days unless otherwise noted · editors can edit, administrators view only</div>
           </div>
         </div>
         <div class="panel-body no-pad">
@@ -2531,22 +2718,53 @@
       <div style="margin-top:18px;padding:14px 18px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:13px;color:var(--ink-2);">
         <strong>Note:</strong> these expectations flow into the Construction page per-task charts (work duration per campaign, program window). In production these are persisted in a config table and audit-logged on every change.
       </div>
+    </div>
 
-      <!-- Geologist roster -->
-      <div class="panel" style="margin-top:22px;">
+    <div class="page-view" data-view="admin">
+      <div class="page-header">
+        <div>
+          <span class="page-script">configuration</span>
+          <div class="page-title">Admin</div>
+          <div class="page-subtitle">Grant, edit, and revoke platform access · manage who can use the system</div>
+        </div>
+      </div>
+
+      <!-- User access management (admin only) -->
+      <div class="panel admin-only" style="margin-top:22px;">
         <div class="panel-head">
           <div>
             <span class="page-script">authorization</span>
-            <div class="panel-title">Geologist roster</div>
-            <div class="panel-sub">Only geologists on this list can sign off a well completion</div>
+            <div class="panel-title">Platform access</div>
+            <div class="panel-sub">Grant or revoke access to the Denison platform · assign permission level and job title</div>
+          </div>
+          <button class="btn btn-primary" onclick="openUserModal()">+ Grant access</button>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead>
+              <tr><th>Name</th><th>Work email</th><th>Permission</th><th>Job title</th><th>Status</th><th>Granted</th><th></th></tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Audit log (admin only) -->
+      <div class="panel admin-only" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">compliance</span>
+            <div class="panel-title">Audit log</div>
+            <div class="panel-sub">Append-only record of every administrative action · actor · timestamp</div>
           </div>
         </div>
-        <div class="panel-body">
-          <div style="display:flex;gap:10px;margin-bottom:16px;">
-            <input type="text" id="new-geologist" placeholder="First and last name" style="flex:1;" onkeydown="if(event.key==='Enter')addGeologist()" />
-            <button class="btn btn-primary" onclick="addGeologist()">+ Add geologist</button>
-          </div>
-          <div id="geologist-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead>
+              <tr><th>When</th><th>Actor</th><th>Action</th><th>Detail</th></tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -2557,6 +2775,124 @@
 </section>
 
 <!-- ============================== MODALS ============================== -->
+
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">authorization</span>
+        <div class="modal-title" id="user-modal-title">Grant platform access</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-user')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>First name *</label><input type="text" id="u-first" placeholder="e.g. Priya" /></div>
+        <div class="field"><label>Last name *</label><input type="text" id="u-last" placeholder="e.g. Mehta" /></div>
+      </div>
+      <div class="field"><label>Work email *</label><input type="email" id="u-email" placeholder="e.g. priya.mehta@denison.ca" /></div>
+      <div class="field">
+        <label>Permission * <span style="color:var(--ink-mute);font-weight:400;">(choose one)</span></label>
+        <div id="u-permissions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;"></div>
+      </div>
+      <div class="field">
+        <label>Job title <span style="color:var(--ink-mute);font-weight:400;">(determines sign-off role)</span></label>
+        <select id="u-jobtitle"></select>
+      </div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
+        On grant, an access-notification email is sent to the employee (simulated in this prototype) and the action is recorded in the audit log.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-user')">Cancel</button>
+      <button class="btn btn-primary" id="modal-user-save-btn" onclick="saveUser()">Grant access</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create a new mine -->
+<div class="modal-overlay" id="modal-mine">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">new mine</span>
+        <div class="modal-title">Create a mine</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-mine')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Mine name *</label><input type="text" id="mine-name" placeholder="e.g. Midwest" /></div>
+      <div class="field"><label>Location / project</label><input type="text" id="mine-sub" placeholder="e.g. Athabasca Basin" /></div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
+        A new mine starts empty — it has its own wells, drills, tasks, readings and metrics. You can switch between mines from the sidebar.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-mine')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveMine()">Create mine</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create / edit drill -->
+<div class="modal-overlay" id="modal-drill">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">drill rig</span>
+        <div class="modal-title" id="drill-modal-title">Create a drill</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-drill')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>Drill ID *</label><input type="text" id="d-id" placeholder="e.g. PHX-C1" maxlength="12" /></div>
+        <div class="field"><label>Drill name *</label><input type="text" id="d-name" placeholder="e.g. Rig Charlie 1" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Drill type</label><select id="d-type"></select></div>
+        <div class="field"><label>Zone</label><select id="d-zone"></select></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Location</label><input type="text" id="d-location" placeholder="e.g. Pad C-North" /></div>
+        <div class="field"><label>Initial status</label><select id="d-status"></select></div>
+      </div>
+      <div class="field"><label>Initial downtime (hrs)</label><input type="number" id="d-downtime" placeholder="0" step="0.5" min="0" /></div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);" id="d-modal-hint">
+        Creating a drill records its first status/downtime entry in the drill's log. Later status &amp; downtime changes are logged from the drill's detail page — they are never overwritten.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-drill')">Cancel</button>
+      <button class="btn btn-primary" id="modal-drill-save-btn" onclick="saveDrill()">Create drill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log a drill status / downtime change (append-only) -->
+<div class="modal-overlay" id="modal-drill-log">
+  <div class="modal" style="max-width:480px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">append-only log</span>
+        <div class="modal-title">Log status / downtime</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-drill-log')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 14px 0;" id="dlog-intro"></p>
+      <div class="form-grid">
+        <div class="field"><label>New status *</label><select id="dlog-status"></select></div>
+        <div class="field"><label>Downtime (hrs)</label><input type="number" id="dlog-downtime" placeholder="0" step="0.5" min="0" /></div>
+      </div>
+      <div class="field"><label>Note</label><textarea id="dlog-note" rows="2" placeholder="Reason / context for this status or downtime..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-drill-log')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDrillLog()">Add log entry</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal-overlay" id="modal-well">
   <div class="modal">
@@ -2598,7 +2934,15 @@
           </select>
         </div>
       </div>
-      <div class="field"><label>Notes</label><textarea id="new-notes" rows="2" placeholder="Site conditions, permit notes..."></textarea></div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Drill ID</label>
+          <select id="new-drill"></select>
+        </div>
+        <div class="field"><label>First name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="new-first" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+        <div class="field"><label>Last name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="new-last" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+      </div>
+      <div class="field"><label>Geologist notes</label><textarea id="new-notes" rows="2" placeholder="Site conditions, permit notes..."></textarea></div>
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeModal('modal-well')">Cancel</button>
@@ -2633,8 +2977,8 @@
       <div id="task-dynamic-fields" style="margin-top:12px;"></div>
 
       <div class="form-grid" style="margin-top:12px;">
-        <div class="field"><label>First name *</label><input type="text" id="task-first" placeholder="e.g. Maya" required /></div>
-        <div class="field"><label>Last name *</label><input type="text" id="task-last" placeholder="e.g. Lambert" required /></div>
+        <div class="field"><label>First name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="task-first" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+        <div class="field"><label>Last name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="task-last" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
       </div>
       <div class="field"><label>Geologist notes</label><textarea id="task-notes" rows="2" placeholder="Anything else worth recording..."></textarea></div>
     </div>
@@ -2665,8 +3009,8 @@
         <div class="field"><label>Deviation (°)</label><input type="number" id="r-dev" placeholder="0.0" step="0.01" /></div>
         <div class="field"><label>Azimuth (°)</label><input type="number" id="r-azi" placeholder="0.0" step="0.1" /></div>
         <div class="field full"><label>Geology comment</label><textarea id="r-geo" rows="3" placeholder="Lithology, alteration, mineralization..."></textarea></div>
-        <div class="field"><label>First name *</label><input type="text" id="r-first" placeholder="e.g. Maya" required /></div>
-        <div class="field"><label>Last name *</label><input type="text" id="r-last" placeholder="e.g. Lambert" required /></div>
+        <div class="field"><label>First name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="r-first" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+        <div class="field"><label>Last name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="r-last" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -2700,8 +3044,8 @@
         <div class="field"><label>Easting (latitude)</label><input type="number" id="m-easting" placeholder="0.000000" step="0.000001" /></div>
         <div class="field"><label>Collar</label><input type="number" id="m-collar" placeholder="0.0" step="0.1" /></div>
         <div class="field full"><label>Geology comment (optional)</label><textarea id="m-geo" rows="2" placeholder="Lithology change, alteration, anything notable..."></textarea></div>
-        <div class="field"><label>First name *</label><input type="text" id="m-first" placeholder="e.g. Maya" required /></div>
-        <div class="field"><label>Last name *</label><input type="text" id="m-last" placeholder="e.g. Lambert" required /></div>
+        <div class="field"><label>First name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="m-first" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+        <div class="field"><label>Last name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="m-last" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -2789,8 +3133,8 @@
           </select>
         </div>
         <div class="field full"><label>Notes</label><textarea id="s-notes" rows="2" placeholder="Anything the next shift should know..."></textarea></div>
-        <div class="field"><label>First name *</label><input type="text" id="s-first" placeholder="e.g. Maya" required /></div>
-        <div class="field"><label>Last name *</label><input type="text" id="s-last" placeholder="e.g. Lambert" required /></div>
+        <div class="field"><label>First name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="s-first" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+        <div class="field"><label>Last name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="s-last" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
       </div>
     </div>
     <div class="modal-foot">
@@ -3029,6 +3373,19 @@ function periodTargetForTask(taskName, period) {
 }
 const DRILLS = ['PHX-A1','PHX-A2','PHX-B1','PHX-B2','PHX-C1','PHX-C2'];
 
+// === Auth model: roles and the three sign-off job titles ===
+// Permission levels an admin can grant
+const PERMISSION_LEVELS = ['Admin', 'Editor', 'Viewer'];
+// Job titles that can be assigned; these are also the 3 distinct sign-off roles
+const JOB_TITLES = ['Asset Geologist', 'Well Field Supervisor', 'Well Field Manager'];
+// The 3 distinct job titles that must each sign off to complete a well
+const SIGNOFF_ROLES = ['Asset Geologist', 'Well Field Supervisor', 'Well Field Manager'];
+// Selectable zones
+const ZONES = ['A', 'B', 'C', 'D'];
+// Drill reference data
+const DRILL_STATUSES = ['Active', 'Idle', 'Maintenance', 'Down', 'Moving'];
+const DRILL_TYPES = ['Diamond Core', 'RC (Reverse Circulation)', 'Sonic', 'Auger', 'Rotary'];
+
 // === Chart helpers (no-op stubs — chart subsystem removed for now) ===
 function drawPie(el, data, opts) {
   if (!el) return;
@@ -3068,6 +3425,42 @@ function renderDmCharts(readings) {
 let state = {
   role: 'supervisor',
   user: { id: 'DML-0001', name: 'M. Lambert' },
+  // === Multiple mines: each mine has its own construction/production/readings/etc. ===
+  // activeMine scopes the data shown. Seed two mines.
+  mines: [
+    { id: 'MINE-PHX', name: 'Phoenix ISR', sub: 'Wheeler River' },
+    { id: 'MINE-GRY', name: 'Gryphon', sub: 'Wheeler River' },
+  ],
+  activeMine: 'MINE-PHX',
+  // === Users registry (granted by admin) ===
+  users: [
+    { id: 'USR-0001', firstName: 'Maya',   lastName: 'Lambert',    email: 'maya.lambert@denison.ca',    permissions: ['Admin'], accessCode: 'MAYA-2026', jobTitle: 'Well Field Manager',    status: 'Active', grantedBy: 'system', grantedAt: '2026-01-05T09:00:00Z' },
+    { id: 'USR-0002', firstName: 'Sara',   lastName: 'Whitebear',  email: 'sara.whitebear@denison.ca',  permissions: ['Editor'], jobTitle: 'Asset Geologist',       status: 'Active', grantedBy: 'maya.lambert@denison.ca', grantedAt: '2026-01-06T10:30:00Z' },
+    { id: 'USR-0003', firstName: 'Daniel', lastName: 'Cardinal',   email: 'daniel.cardinal@denison.ca', permissions: ['Editor'], jobTitle: 'Well Field Supervisor', status: 'Active', grantedBy: 'maya.lambert@denison.ca', grantedAt: '2026-01-06T10:32:00Z' },
+  ],
+  // === Audit log: every admin action ===
+  auditLog: [
+    { id: 'LOG-0001', at: '2026-01-06T10:30:00Z', actor: 'maya.lambert@denison.ca', action: 'GRANT_ACCESS', detail: 'Granted Editor access to sara.whitebear@denison.ca (Asset Geologist)', mineId: 'MINE-PHX' },
+    { id: 'LOG-0002', at: '2026-01-06T10:32:00Z', actor: 'maya.lambert@denison.ca', action: 'GRANT_ACCESS', detail: 'Granted Editor access to daniel.cardinal@denison.ca (Well Field Supervisor)', mineId: 'MINE-PHX' },
+  ],
+  // === Simulated inbox: 'access granted' notifications to employees ===
+  notifications: [],
+  // === Drills as a full entity. status & downtime changes are logged append-only. ===
+  drills: [
+    { id: 'PHX-A1', name: 'Rig Alpha 1',  type: 'Diamond Core', mineId: 'MINE-PHX', zone: 'A', location: 'Pad A-North', status: 'Active',      createdAt: '2026-01-10T08:00:00Z',
+      logs: [
+        { at: '2026-01-10T08:00:00Z', by: 'system', status: 'Active', downtime: 0, note: 'Commissioned' },
+        { at: '2026-05-01T14:00:00Z', by: 'daniel.cardinal@denison.ca', status: 'Maintenance', downtime: 4, note: 'Scheduled rod change' },
+        { at: '2026-05-02T07:00:00Z', by: 'daniel.cardinal@denison.ca', status: 'Active', downtime: 0, note: 'Back online' },
+      ] },
+    { id: 'PHX-A2', name: 'Rig Alpha 2',  type: 'RC (Reverse Circulation)', mineId: 'MINE-PHX', zone: 'A', location: 'Pad A-South', status: 'Idle', createdAt: '2026-01-12T08:00:00Z',
+      logs: [ { at: '2026-01-12T08:00:00Z', by: 'system', status: 'Idle', downtime: 0, note: 'Commissioned' } ] },
+    { id: 'PHX-B1', name: 'Rig Bravo 1',  type: 'Diamond Core', mineId: 'MINE-PHX', zone: 'B', location: 'Pad B-East', status: 'Down', createdAt: '2026-02-01T08:00:00Z',
+      logs: [
+        { at: '2026-02-01T08:00:00Z', by: 'system', status: 'Active', downtime: 0, note: 'Commissioned' },
+        { at: '2026-05-18T11:30:00Z', by: 'sara.whitebear@denison.ca', status: 'Down', downtime: 12, note: 'Hydraulic failure — awaiting parts' },
+      ] },
+  ],
   wells: [
     // Two well types only: Freeze and Monitoring. Balanced statuses.
     // Freeze wells (ground freezing prior to ISR; structural role)
@@ -3150,7 +3543,7 @@ let state = {
    This is a demo affordance — in production, all of this is server-side.
 ============================================================ */
 const STORAGE_KEY = 'denison-ops-v3-state';
-const STORAGE_VERSION = 1; // bump if the shape changes incompatibly
+const STORAGE_VERSION = 4; // bump if the shape changes incompatibly
 
 // Load any saved state. If found, REPLACE the seeded defaults (state, wells,
 // tasks, etc.) and overlay any admin config tweaks. If not found, persist
@@ -3182,6 +3575,22 @@ const STORAGE_VERSION = 1; // bump if the shape changes incompatibly
       state.shiftSummaries = saved.state.shiftSummaries || state.shiftSummaries;
       state.reports        = saved.state.reports        || state.reports;
       state.geologists     = saved.state.geologists     || state.geologists;
+      state.mines          = saved.state.mines          || state.mines;
+      state.activeMine     = saved.state.activeMine     || state.activeMine;
+      state.users          = saved.state.users          || state.users;
+      // Safety net: any admin missing a personal access code gets a default,
+      // so older saved state can't lock admins out of login.
+      (state.users || []).forEach(u => {
+        const perms = (u.permissions && u.permissions.length) ? u.permissions
+          : (u.permission ? [u.permission] : ['Editor']);
+        if (perms.includes('Admin') && !u.accessCode) {
+          const base = (u.firstName || 'ADMIN').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          u.accessCode = `${base}-2026`;
+        }
+      });
+      state.auditLog       = saved.state.auditLog       || state.auditLog;
+      state.notifications  = saved.state.notifications  || state.notifications;
+      state.drills         = saved.state.drills         || state.drills;
     }
     // Overlay admin config
     if (saved.config) {
@@ -3209,6 +3618,12 @@ function persistState() {
         shiftSummaries: state.shiftSummaries,
         reports: state.reports,
         geologists: state.geologists,
+        mines: state.mines,
+        activeMine: state.activeMine,
+        users: state.users,
+        auditLog: state.auditLog,
+        notifications: state.notifications,
+        drills: state.drills,
       },
       config: {
         TASK_DURATIONS:       window.TASK_DURATIONS,
@@ -3222,6 +3637,45 @@ function persistState() {
   } catch (e) {
     console.warn('Failed to persist to localStorage:', e);
   }
+}
+
+// === Audit + notification helpers ===
+let _logSeq = 100;
+function currentUserEmail() {
+  return (state.user && state.user.email) ? state.user.email : 'system';
+}
+// Capability guards (defense-in-depth alongside the CSS gating).
+function isAdminTier()  { return state.role === 'admin'; }
+function isEditorTier() { return state.role === 'user'; }
+function canOperate()   { return isEditorTier(); }   // full CRUD on field data = editor only
+function canDelete()    { return isEditorTier(); }   // delete is part of editor CRUD
+function denyDelete() {
+  uiAlert({ title: 'Not permitted', message: 'Only editors can modify field data. Administrators have read-only access to operational records.' });
+  return false;
+}
+// Record an admin action in the append-only audit log.
+function logAudit(action, detail) {
+  state.auditLog = state.auditLog || [];
+  state.auditLog.unshift({
+    id: 'LOG-' + String(++_logSeq).padStart(4, '0'),
+    at: new Date().toISOString(),
+    actor: currentUserEmail(),
+    action,
+    detail,
+    mineId: state.activeMine, // the mine in context when the action occurred
+  });
+}
+// Simulated email notification to an employee (no real email backend).
+function pushNotification(toEmail, subject, body) {
+  state.notifications = state.notifications || [];
+  state.notifications.unshift({
+    id: 'NTF-' + Date.now(),
+    to: toEmail,
+    subject,
+    body,
+    at: new Date().toISOString(),
+    read: false,
+  });
 }
 
 async function resetDemoData() {
@@ -3241,47 +3695,108 @@ async function resetDemoData() {
 /* ============================================================
    AUTH / NAV
 ============================================================ */
-// Shared access codes (demo). In production these would be backend-validated and rotated.
-const FULL_ACCESS_CODE = 'DENISON-2026';
-const VIEW_ONLY_CODE   = 'VIEW-DENISON';
+// Read a user's permission set as an array (backward-compatible with the
+// old single `permission` field). A user can hold several, e.g. Admin + Editor.
+function userPerms(u) {
+  if (!u) return [];
+  if (Array.isArray(u.permissions)) return u.permissions;
+  if (u.permission) return [u.permission];
+  return ['Editor'];
+}
+// Map a permission set to the body data-role tier used by the UI CSS.
+// Admin (highest) > Editor (can edit) > Viewer (read-only).
+function permsToTier(perms) {
+  if (perms.includes('Admin'))  return 'admin';
+  if (perms.includes('Editor')) return 'user';
+  return 'viewer';
+}
 
-function doLogin() {
-  const first = (document.getElementById('login-first').value || '').trim();
-  const last  = (document.getElementById('login-last').value || '').trim();
-  const name  = [first, last].filter(Boolean).join(' ');
-  const code  = (document.getElementById('login-code').value || '').trim();
-  if (!first || !last) { alert('Enter your first and last name to sign in.'); return; }
-  if (code !== FULL_ACCESS_CODE) { alert('Incorrect access code.'); return; }
-  document.body.dataset.role = 'user';
-  state.role = 'user';
-  state.user = { id: 'USR-' + name.replace(/\s+/g, '-'), name, firstName: first, lastName: last, role: 'User' };
+// Shared admin access code (prototype — in production this is SSO / a secrets store).
+// Login role tab: 'employee' (email only) or 'admin' (email + personal code)
+let loginRole = 'employee';
+function setLoginRole(role) {
+  loginRole = role;
+  document.getElementById('login-tab-employee').classList.toggle('active', role === 'employee');
+  document.getElementById('login-tab-admin').classList.toggle('active', role === 'admin');
+  document.getElementById('login-code-field').style.display = role === 'admin' ? '' : 'none';
+  const help = document.getElementById('login-email-help');
+  if (help) help.textContent = role === 'admin'
+    ? 'Administrators sign in with their work email and personal access code.'
+    : 'Sign in with the work email your administrator granted access to.';
+}
+
+// Kept for the email input handler — no longer reveals the code field on its own
+// (the Admin tab controls that now), so this is a harmless no-op hook.
+function onLoginEmailInput() {}
+
+// Enter the app as a resolved user object {tier, name, firstName, lastName, email, perms, jobTitle, id}
+function enterApp(u) {
+  const perms = u.permissions;
+  const tier = u.tier;
+  const name = [u.firstName, u.lastName].filter(Boolean).join(' ') || u.email;
+  document.body.dataset.role = tier;
+  state.role = tier;
+  state.user = {
+    id: u.id, name, firstName: u.firstName, lastName: u.lastName,
+    email: u.email, permissions: perms, jobTitle: u.jobTitle,
+    role: u.jobTitle || perms.join(' · '),
+  };
   document.getElementById('user-name').textContent = name;
-  document.getElementById('user-role').textContent = 'Signed in';
-  document.getElementById('user-avatar').textContent = ((first[0] || '') + (last[0] || '')).toUpperCase();
-  // Greeting on dashboard
+  document.getElementById('user-role').textContent = u.jobTitle ? `${u.jobTitle}` : perms.join(' · ');
+  document.getElementById('user-avatar').textContent = ((u.firstName?.[0] || '') + (u.lastName?.[0] || '')).toUpperCase() || (u.email ? u.email[0].toUpperCase() : '?');
+
   const h = new Date().getHours();
   const greet = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
   const greetEl = document.getElementById('dash-greeting');
-  if (greetEl) greetEl.textContent = `${greet}, ${first}`;
+  if (greetEl) greetEl.textContent = `${greet}, ${u.firstName || ''}`.trim();
+
   document.getElementById('login-screen').classList.remove('active');
   document.getElementById('app-screen').classList.add('active');
   renderAll();
   goto('dashboard', 'A-P1');
 }
 
-function doViewOnlyLogin() {
-  const code = (document.getElementById('login-view-code').value || '').trim();
-  if (code !== VIEW_ONLY_CODE) { alert('Incorrect view-only code.'); return; }
-  document.body.dataset.role = 'viewer';
-  state.role = 'viewer';
-  state.user = { id: 'VIEW', name: 'View-only access', role: 'Viewer' };
-  document.getElementById('user-name').textContent = 'View-only access';
-  document.getElementById('user-role').textContent = 'Read-only';
-  document.getElementById('user-avatar').textContent = '👁';
-  document.getElementById('login-screen').classList.remove('active');
-  document.getElementById('app-screen').classList.add('active');
-  renderAll();
-  goto('dashboard', 'A-P1');
+// Sign-in. Employee tab: email only. Admin tab: email + personal access code.
+function doLogin() {
+  const email = (document.getElementById('login-email').value || '').trim().toLowerCase();
+  if (!email) { uiAlert('Enter your work email to sign in.'); return; }
+
+  const u = (state.users || []).find(x => (x.email || '').toLowerCase() === email);
+  if (!u) {
+    uiAlert('This email has not been granted access to the Denison platform. Ask an administrator to grant you access.');
+    return;
+  }
+  if (u.status !== 'Active') {
+    uiAlert('Your access has been revoked. Contact an administrator.');
+    return;
+  }
+
+  const perms = userPerms(u);
+  const isAdmin = perms.includes('Admin');
+
+  if (loginRole === 'admin') {
+    if (!isAdmin) {
+      uiAlert({ title: 'Not an administrator', message: 'This email is not an administrator account. Use the Employee tab to sign in.' });
+      return;
+    }
+    const code = (document.getElementById('login-code').value || '').trim();
+    if (!code) { uiAlert({ title: 'Access code required', message: 'Enter your personal admin access code to sign in.' }); return; }
+    if (code !== u.accessCode) {
+      uiAlert({ title: 'Invalid access code', message: 'That access code does not match this administrator account.' });
+      return;
+    }
+  } else {
+    // Employee tab — admins must use the Admin tab
+    if (isAdmin) {
+      uiAlert({ title: 'Use the Admin tab', message: 'This email belongs to an administrator. Switch to the Admin tab and enter your access code.' });
+      return;
+    }
+  }
+
+  enterApp({
+    id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email,
+    permissions: perms, tier: permsToTier(perms), jobTitle: u.jobTitle,
+  });
 }
 
 async function doLogout() {
@@ -3289,10 +3804,9 @@ async function doLogout() {
   document.getElementById('app-screen').classList.remove('active');
   document.getElementById('login-screen').classList.add('active');
   document.body.dataset.role = '';
-  document.getElementById('login-first').value = '';
-  document.getElementById('login-last').value = '';
-  document.getElementById('login-code').value = '';
-  document.getElementById('login-view-code').value = '';
+  const e = document.getElementById('login-email'); if (e) e.value = '';
+  const c = document.getElementById('login-code'); if (c) c.value = '';
+  setLoginRole('employee');
 }
 
 // nested nav: parent items toggle group, leaves call goto
@@ -3305,62 +3819,91 @@ document.querySelectorAll('.nav-item').forEach(item => {
 });
 
 function toggleNavGroup(group) {
-  const parent = document.querySelector(`[data-group="${group}"]`);
-  const children = document.querySelector(`[data-group-children="${group}"]`);
-  if (parent && children) {
-    parent.classList.toggle('open');
-    children.classList.toggle('open');
-  }
+  // Legacy no-op kept for any stray callers; nav is now flat.
 }
 
-// Currently selected phase (drives Construction Output scoping)
+// Currently selected zone/phase (drives Construction scoping)
 let activePhase = 'A-P1';
+// The six pages that live inside the Construction context (Zone › Phase › page)
+const CONSTRUCTION_PAGES = [
+  { page: 'dashboard',  label: 'Home' },
+  { page: 'work-area',  label: 'Work Area' },
+  { page: 'drillings',  label: 'Drillings' },
+  { page: 'wells',      label: 'Wells' },
+  { page: 'tasks',      label: 'Tasks' },
+  { page: 'production', label: 'Construction Output' },
+];
+function isConstructionPage(page) {
+  return CONSTRUCTION_PAGES.some(p => p.page === page) || page === 'well-detail' || page === 'drill-detail';
+}
 
 function goto(page, phase) {
   if (phase) activePhase = phase;
-  const navKey = page === 'well-detail' ? 'wells' : page;
-  // Clear all active states first
+  const navKey = page === 'well-detail' ? 'wells' : page === 'drill-detail' ? 'drillings' : page;
+  const inConstruction = isConstructionPage(page);
+
+  // Sidebar active state
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  // For phase leaves: highlight ONLY the specific page+phase child
-  if (phase) {
-    document.querySelectorAll(`.nav-item[data-phase="${phase}"][data-page="${navKey}"]`).forEach(n => n.classList.add('active'));
-    // Also auto-open ancestor groups
-    document.querySelectorAll('.nav-parent.open').forEach(p => {});
-    const construction = document.querySelector('[data-group="construction"]');
-    const constructionKids = document.querySelector('[data-group-children="construction"]');
-    if (construction && !construction.classList.contains('open')) {
-      construction.classList.add('open');
-      constructionKids?.classList.add('open');
-    }
-    const zone = phase.startsWith('A-') ? 'zone-a' : 'zone-b';
-    const zoneEl = document.querySelector(`[data-group="${zone}"]`);
-    const zoneKids = document.querySelector(`[data-group-children="${zone}"]`);
-    if (zoneEl && !zoneEl.classList.contains('open')) {
-      zoneEl.classList.add('open');
-      zoneKids?.classList.add('open');
-    }
-    // Also open the phase parent so its Construction Output leaf is visible
-    const phaseNum = phase.split('-P')[1];
-    const phaseGroupKey = `${zone}-p${phaseNum}`;
-    const phaseEl = document.querySelector(`[data-group="${phaseGroupKey}"]`);
-    const phaseKids = document.querySelector(`[data-group-children="${phaseGroupKey}"]`);
-    if (phaseEl && !phaseEl.classList.contains('open')) {
-      phaseEl.classList.add('open');
-      phaseKids?.classList.add('open');
-    }
+  if (inConstruction) {
+    document.querySelector('.nav-item[data-construction="1"]')?.classList.add('active');
   } else {
-    document.querySelectorAll(`.nav-item[data-page="${navKey}"]:not([data-phase])`).forEach(n => n.classList.add('active'));
+    document.querySelectorAll(`.nav-item[data-page="${navKey}"]`).forEach(n => n.classList.add('active'));
   }
+
+  // Context bar: only on construction pages
+  const ctx = document.getElementById('construction-ctx');
+  if (ctx) ctx.classList.toggle('show', inConstruction);
+  if (inConstruction) renderContextBar(navKey);
+
+  // Page switch
   document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.dataset.view === page));
-  // Re-render the page that was navigated to (so phase context can be applied)
+
   if (page === 'production')        renderProduction();
   else if (page === 'dashboard')    renderDashboard();
   else if (page === 'work-area')    renderWorkArea();
   else if (page === 'wells')        renderWells();
-  else if (page === 'tasks')        renderTasks();
+  else if (page === 'drillings')    renderDrillings();
+  else if (page === 'drill-detail') renderDrillDetail();
+  else if (page === 'tasks')        { renderTaskWellSelect(); renderTasks(); }
   else if (page === 'reports')      renderReports();
+  else if (page === 'access-log')   renderAccessLog();
+  else if (page === 'activity-log') renderActivityLog();
+  else if (page === 'task-expectations') renderAdmin();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   document.querySelector('.sidebar')?.classList.remove('open');
+}
+
+// Build/refresh the Zone+Phase selectors and the page tab strip
+function renderContextBar(activePageKey) {
+  const zoneSel  = document.getElementById('ctx-zone');
+  const phaseSel = document.getElementById('ctx-phase');
+  const tabs     = document.getElementById('ctx-tabs');
+  if (!zoneSel || !phaseSel || !tabs) return;
+
+  const curZone  = (activePhase || 'A-P1').split('-P')[0];
+  const curPhase = (activePhase || 'A-P1').split('-P')[1] || '1';
+
+  // Populate zones + phases (every time, cheap)
+  zoneSel.innerHTML  = ZONES.map(z => `<option value="${z}" ${z === curZone ? 'selected' : ''}>Zone ${z}</option>`).join('');
+  phaseSel.innerHTML = [1,2,3,4].map(n => `<option value="${n}" ${String(n) === String(curPhase) ? 'selected' : ''}>Phase ${n}</option>`).join('');
+
+  // Tabs for the 6 construction pages
+  const current = activePageKey || 'dashboard';
+  tabs.innerHTML = CONSTRUCTION_PAGES.map(p =>
+    `<button class="ctx-tab ${p.page === current ? 'active' : ''}" onclick="goto('${p.page}', activePhase)">${p.label}</button>`
+  ).join('');
+}
+
+// When Zone/Phase dropdowns change, update activePhase and re-render current page
+function onCtxChange() {
+  const z = document.getElementById('ctx-zone').value;
+  const p = document.getElementById('ctx-phase').value;
+  activePhase = `${z}-P${p}`;
+  // Figure out which construction page is currently visible
+  const active = document.querySelector('.ctx-tab.active');
+  const label = active ? active.textContent : 'Home';
+  const match = CONSTRUCTION_PAGES.find(cp => cp.label === label) || CONSTRUCTION_PAGES[0];
+  goto(match.page, activePhase);
 }
 
 function openModal(id) { document.getElementById(id).classList.add('active'); }
@@ -3423,6 +3966,49 @@ function uiConfirm(opts) {
   });
 }
 
+// Styled single-button alert (replaces native uiAlert()). Returns a Promise.
+function uiAlert(opts) {
+  if (typeof opts === 'string') opts = { message: opts };
+  const {
+    title = 'Heads up',
+    message = '',
+    eyebrow = 'notice',
+    okLabel = 'OK',
+    danger = false,
+  } = opts || {};
+  return new Promise(resolve => {
+    const overlay = document.getElementById('modal-confirm');
+    const okBtn   = document.getElementById('confirm-ok-btn');
+    const cancel  = document.getElementById('confirm-cancel-btn');
+
+    document.getElementById('confirm-eyebrow').textContent = eyebrow;
+    document.getElementById('confirm-title').textContent = title;
+    document.getElementById('confirm-message').textContent = message;
+    okBtn.textContent = okLabel;
+    okBtn.className = danger ? 'btn btn-danger' : 'btn btn-primary';
+    cancel.style.display = 'none'; // single-button
+
+    const cleanup = () => {
+      overlay.classList.remove('active');
+      cancel.style.display = '';
+      okBtn.removeEventListener('click', onOk);
+      overlay.removeEventListener('click', onBackdrop);
+      document.removeEventListener('keydown', onKey);
+      resolve(true);
+    };
+    const onOk = () => cleanup();
+    const onBackdrop = (e) => { if (e.target === overlay) cleanup(); };
+    const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter') cleanup(); };
+
+    okBtn.addEventListener('click', onOk);
+    overlay.addEventListener('click', onBackdrop);
+    document.addEventListener('keydown', onKey);
+
+    overlay.classList.add('active');
+    setTimeout(() => okBtn.focus(), 30);
+  });
+}
+
 
 /* ============================================================
    WELLS
@@ -3433,6 +4019,13 @@ function openWellModal(wellId) {
   editingWellId = wellId || null;
   const w = wellId ? state.wells.find(x => x.id === wellId) : null;
 
+  // Populate Drill ID dropdown from drills in the active mine
+  const drillSel = document.getElementById('new-drill');
+  if (drillSel) {
+    const mineDrills = (state.drills || []).filter(d => d.mineId === state.activeMine);
+    drillSel.innerHTML = '<option value="">— none —</option>' + mineDrills.map(d => `<option value="${d.id}">${d.id} · ${d.name}</option>`).join('');
+  }
+
   if (w) {
     document.getElementById('new-work').value   = w.work;
     document.getElementById('new-zone').value   = w.zone;
@@ -3441,8 +4034,12 @@ function openWellModal(wellId) {
     document.getElementById('new-type').value   = w.type || 'Monitoring';
     document.getElementById('new-status').value = w.status;
     document.getElementById('new-notes').value  = w.notes || '';
-    // Disable the ID-component fields when editing so we don't accidentally rename the well
+    if (drillSel) drillSel.value = w.drill || '';
+    document.getElementById('new-first').value  = w.firstName || '';
+    document.getElementById('new-last').value   = w.lastName || '';
+    // ID-component fields locked on edit; name is ALWAYS locked (it is a signature)
     ['new-work','new-zone','new-loc'].forEach(id => { document.getElementById(id).disabled = true; });
+    ['new-first','new-last'].forEach(id => { document.getElementById(id).disabled = true; document.getElementById(id).readOnly = true; });
   } else {
     document.getElementById('new-work').value   = 'WR';
     document.getElementById('new-zone').value   = 'A';
@@ -3451,7 +4048,12 @@ function openWellModal(wellId) {
     document.getElementById('new-type').value   = 'Freeze';
     document.getElementById('new-status').value = 'Pending';
     document.getElementById('new-notes').value  = '';
+    if (drillSel) drillSel.value = '';
+    // Name = signature of the signed-in user. Auto-filled, never editable.
+    document.getElementById('new-first').value  = state.user?.firstName || '';
+    document.getElementById('new-last').value   = state.user?.lastName || '';
     ['new-work','new-zone','new-loc'].forEach(id => { document.getElementById(id).disabled = false; });
+    ['new-first','new-last'].forEach(id => { document.getElementById(id).disabled = true; document.getElementById(id).readOnly = true; });
   }
   updateWellId();
 
@@ -3486,32 +4088,46 @@ function saveWell() {
   const z = document.getElementById('new-zone').value;
   const l = document.getElementById('new-loc').value.trim().toUpperCase();
   const type   = document.getElementById('new-type').value;
-  const status = document.getElementById('new-status').value;
+  let   status = document.getElementById('new-status').value;
   const notes  = document.getElementById('new-notes').value || '';
-  if (!w || !z || !l) { alert('Fill all fields.'); return; }
+  const drill  = document.getElementById('new-drill').value || '';
+  const first  = document.getElementById('new-first').value.trim();
+  const last   = document.getElementById('new-last').value.trim();
+  if (!w || !z || !l) { uiAlert('Fill all fields.'); return; }
 
   if (editingWellId) {
     const idx = state.wells.findIndex(x => x.id === editingWellId);
     if (idx !== -1) {
+      const existing = state.wells[idx];
+      // A well can only become Complete via the 3-person sign-off flow.
+      if (status === 'Complete' && existing.status !== 'Complete') {
+        uiAlert('To complete a well, use "Mark complete" — all 10 tasks must be done and three people must sign off.');
+        status = existing.status;
+      }
+      // first/last name cannot be edited — preserve original
       state.wells[idx] = {
-        ...state.wells[idx],
-        type,
-        status,
-        notes,
+        ...existing,
+        type, status, notes, drill,
         updatedAt: new Date().toISOString(),
       };
+      logAudit('EDIT_WELL', `Edited well ${editingWellId} (status: ${status}, type: ${type})`);
     }
     editingWellId = null;
   } else {
-    // Prevent duplicate IDs
+    if (!first || !last) { uiAlert('Enter the first and last name (this is locked after creation).'); return; }
+    // A new well cannot be created already-Complete
+    if (status === 'Complete') { uiAlert('A new well cannot start as Complete. Create it, log all tasks, then complete via sign-off.'); return; }
     const newId = `${w}-${z}-${l}`;
-    if (state.wells.some(x => x.id === newId)) { alert(`Well ${newId} already exists.`); return; }
+    if (state.wells.some(x => x.id === newId)) { uiAlert(`Well ${newId} already exists.`); return; }
     state.wells.unshift({
       id: newId,
       work: w, zone: z, loc: l,
-      type, status, notes,
+      type, status, notes, drill,
+      firstName: first, lastName: last,
+      mineId: state.activeMine,
       dateCreated: new Date().toISOString().slice(0,10),
     });
+    logAudit('CREATE_WELL', `Created well ${newId} (${type}) signed by ${first} ${last}`);
   }
   closeModal('modal-well');
   renderWells();
@@ -3524,111 +4140,451 @@ function saveWell() {
 // Tracks which well the sign-off modal is acting on
 let signoffWellId = null;
 
+// True only when every one of the 10 task categories has at least one Complete entry for this well.
+function allTasksComplete(wellId) {
+  return TASK_NAMES.every(name =>
+    state.tasks.some(t => t.wellId === wellId && t.task === name && t.status === 'Complete')
+  );
+}
+
+// Count distinct sign-off roles already recorded on a well.
+function signoffCount(w) {
+  const s = w.signoffs || {};
+  return SIGNOFF_ROLES.filter(r => s[r]).length;
+}
+
 async function markWellComplete(wellId) {
   const w = state.wells.find(x => x.id === wellId);
   if (!w) return;
 
   if (w.status === 'Complete') {
-    // Re-opening doesn't need a sign-off — just confirm
-    if (!(await uiConfirm({ title: 'Re-open well?', message: `${wellId} is currently marked Complete. Re-open it as Active? The recorded geologist sign-off will be cleared.`, okLabel: 'Re-open' }))) return;
+    if (!(await uiConfirm({ title: 'Re-open well?', message: `${wellId} is currently marked Complete. Re-open it as Active? All three sign-offs will be cleared.`, okLabel: 'Re-open', danger: true }))) return;
     w.status = 'Active';
+    delete w.signoffs;
     delete w.signoff;
     w.updatedAt = new Date().toISOString();
-    renderWells();
-    renderWorkArea();
-    renderDashboard();
-    renderWellDetail();
+    renderWells(); renderWorkArea(); renderDashboard(); renderWellDetail();
     persistState();
     return;
   }
 
-  // Completing requires a geologist sign-off — open the dedicated modal
+  // Gate 1: all 10 tasks must be complete
+  if (!allTasksComplete(wellId)) {
+    await uiConfirm({
+      title: 'Tasks not complete',
+      message: `All 10 tasks must be marked Complete on ${wellId} before it can be signed off and completed.`,
+      okLabel: 'Got it',
+    });
+    return;
+  }
+
+  // Gate 2: open the 3-person sign-off panel
   signoffWellId = wellId;
-  // Populate the geologist dropdown from the roster
-  const sel = document.getElementById('signoff-geologist');
-  sel.innerHTML = '<option value="">— select geologist —</option>'
-    + (state.geologists || []).map(g => `<option value="${g.replace(/"/g,'&quot;')}">${g}</option>`).join('')
-    + '<option value="__add__">+ Add new geologist…</option>';
-  sel.value = '';
-  document.getElementById('signoff-newname-wrap').style.display = 'none';
-  document.getElementById('signoff-newname').value = '';
-  document.getElementById('signoff-note').value  = '';
-  document.getElementById('signoff-intro').textContent =
-    `Marking ${wellId} Complete requires a geologist's sign-off. Select the authorizing geologist.`;
+  if (!w.signoffs) w.signoffs = {};
+  document.getElementById('signoff-note').value = '';
+  renderSignoffRoles(w);
   openModal('modal-signoff');
-  setTimeout(() => document.getElementById('signoff-geologist').focus(), 40);
 }
 
-// Toggle the "new geologist" text field when "+ Add new" is picked
-function handleSignoffGeologistChange() {
-  const sel = document.getElementById('signoff-geologist');
-  const wrap = document.getElementById('signoff-newname-wrap');
-  wrap.style.display = sel.value === '__add__' ? 'block' : 'none';
-  if (sel.value === '__add__') setTimeout(() => document.getElementById('signoff-newname').focus(), 30);
+// Render the three role rows + drive the action button for the signed-in user.
+function renderSignoffRoles(w) {
+  const host = document.getElementById('signoff-roles');
+  if (!host) return;
+  const myRole = state.user && state.user.role;
+  host.innerHTML = SIGNOFF_ROLES.map(role => {
+    const s = (w.signoffs || {})[role];
+    const signed = !!s;
+    const isMine = myRole === role;
+    const badge = signed ? `<span class="pill pill-green">✓ Signed</span>` : `<span class="pill pill-cream">Awaiting</span>`;
+    const who = signed
+      ? `<div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${s.by} · ${(s.at||'').slice(0,10)}</div>`
+      : (isMine ? `<div style="font-size:12px;color:var(--orange);margin-top:2px;">You can sign this as ${role}</div>`
+                : `<div style="font-size:12px;color:var(--ink-mute);margin-top:2px;">Requires a ${role} to sign in</div>`);
+    return `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border:1.5px solid ${signed?'#cdebd0':'var(--border)'};border-radius:10px;background:${signed?'#f3faf3':'var(--surface)'};">
+        <div><div style="font-weight:700;font-size:13px;">${role}</div>${who}</div>
+        ${badge}
+      </div>`;
+  }).join('');
+
+  const btn = document.getElementById('signoff-confirm-btn');
+  const canSign = SIGNOFF_ROLES.includes(myRole) && !(w.signoffs || {})[myRole];
+  if (btn) {
+    btn.disabled = !canSign;
+    btn.style.opacity = canSign ? '1' : '0.5';
+    btn.textContent = canSign ? `Add my sign-off as ${myRole}` : 'No pending sign-off for you';
+  }
+  const remaining = SIGNOFF_ROLES.length - signoffCount(w);
+  document.getElementById('signoff-intro').innerHTML =
+    `All 10 tasks on <strong>${w.id}</strong> are complete. Three distinct people must each sign in and sign off — <strong>${remaining}</strong> remaining.`;
 }
 
-// Called by the sign-off modal's confirm button
-function confirmWellSignoff() {
-  const sel = document.getElementById('signoff-geologist');
-  let geologist = sel.value;
+// The signed-in user adds their sign-off for their own role.
+function addMySignoff() {
+  const w = state.wells.find(x => x.id === signoffWellId);
+  if (!w) { closeModal('modal-signoff'); return; }
+  const myRole = state.user && state.user.role;
+  if (!SIGNOFF_ROLES.includes(myRole)) { uiAlert('Your job title cannot sign off well completions. The three sign-off roles are: ' + SIGNOFF_ROLES.join(', ') + '.'); return; }
+  if (!w.signoffs) w.signoffs = {};
+  if (w.signoffs[myRole]) { uiAlert(`This well already has a ${myRole} sign-off.`); return; }
 
-  if (!geologist) { alert('Select the authorizing geologist.'); return; }
-
-  if (geologist === '__add__') {
-    const newName = (document.getElementById('signoff-newname').value || '').trim();
-    // Require at least two name parts so it reads like a real first + last name
-    if (!newName || newName.split(/\s+/).length < 2) { alert('Enter the new geologist\'s full name (first and last).'); return; }
-    geologist = newName;
-    // Add to roster if not already present
-    if (!state.geologists.includes(geologist)) state.geologists.push(geologist);
-  } else if (!state.geologists.includes(geologist)) {
-    // Defensive: selected name must be a known geologist
-    alert('That geologist is not on the roster. Pick a listed name or add a new one.');
+  // Enforce three DISTINCT people — same person can't fill two roles
+  const signedEmails = Object.values(w.signoffs).map(s => s.email);
+  if (signedEmails.includes(state.user.email)) {
+    uiAlert('You have already signed off this well in another role. Three distinct people are required.');
     return;
   }
 
   const note = (document.getElementById('signoff-note').value || '').trim();
-  const w = state.wells.find(x => x.id === signoffWellId);
-  if (!w) { closeModal('modal-signoff'); return; }
-
-  w.status = 'Complete';
-  w.signoff = {
-    geologist,
-    note,
-    signedAt: new Date().toISOString(),
-  };
+  w.signoffs[myRole] = { by: state.user.name || state.user.email, email: state.user.email, role: myRole, at: new Date().toISOString(), note };
   w.updatedAt = new Date().toISOString();
-  signoffWellId = null;
+  logAudit('WELL_SIGNOFF', `${state.user.email} signed off ${w.id} as ${myRole}`);
 
-  closeModal('modal-signoff');
-  renderWells();
-  renderWorkArea();
-  renderDashboard();
-  renderWellDetail();
-  renderAdmin(); // roster may have a new entry
+  if (signoffCount(w) === SIGNOFF_ROLES.length) {
+    w.status = 'Complete';
+    // Convenience pointer for existing PDF/well-detail code
+    w.signoff = { geologist: w.signoffs['Asset Geologist']?.by || '', note, signedAt: new Date().toISOString() };
+    logAudit('WELL_COMPLETED', `${w.id} marked Complete (all 3 sign-offs received)`);
+    closeModal('modal-signoff');
+  } else {
+    renderSignoffRoles(w);
+  }
+  renderWells(); renderWorkArea(); renderDashboard(); renderWellDetail();
   persistState();
 }
 
 async function deleteWell(wellId) {
-  const w = state.wells.find(x => x.id === wellId);
-  if (!w) return;
-  const taskCount = state.tasks.filter(t => t.wellId === wellId).length;
-  const msg = taskCount > 0
-    ? `Deleting ${wellId} also removes ${taskCount} task ${taskCount === 1 ? 'entry' : 'entries'} (plus any readings, metrics, and shifts) tied to it. This cannot be undone.`
-    : `This permanently removes well ${wellId}. This cannot be undone.`;
-  if (!(await uiConfirm({ title: `Delete ${wellId}?`, message: msg, okLabel: 'Delete well', danger: true }))) return;
-  state.wells       = state.wells.filter(x => x.id !== wellId);
-  state.tasks       = state.tasks.filter(t => t.wellId !== wellId);
-  state.readings    = state.readings.filter(r => r.wellId !== wellId);
-  state.drillMetrics = state.drillMetrics.filter(m => m.wellId !== wellId);
-  state.shiftSummaries = state.shiftSummaries.filter(s => s.wellId !== wellId);
-  renderWells();
-  renderWorkArea();
-  renderTaskWellSelect();
-  renderDashboard();
-  // If we were viewing this well's detail, go back to the list
-  if (currentWellId === wellId) goto('wells');
+  // Wells cannot be deleted once created — only created and edited (per spec).
+  await uiConfirm({
+    title: 'Wells cannot be deleted',
+    message: 'Once a well is created it cannot be deleted — only edited. This preserves the construction record.',
+    okLabel: 'Understood',
+  });
+}
+
+/* ============================================================
+   DRILLINGS (drill rig registry + append-only status/downtime log)
+============================================================ */
+let editingDrillId = null;
+let currentDrillId = null;
+
+// Drills scoped to the active mine
+function activeMineDrills() {
+  return (state.drills || []).filter(d => d.mineId === state.activeMine);
+}
+
+// === Mine / zone / phase scoping helpers ===
+// The active zone+phase come from the Construction context bar (activePhase like 'A-P1').
+function activeZone()  { return (activePhase || 'A-P1').split('-P')[0]; }
+function activePhaseNum() { return (activePhase || 'A-P1').split('-P')[1] || '1'; }
+
+// Wells in the active mine (treat missing mineId as belonging to the first mine).
+function activeMineWells() {
+  const fallback = state.mines[0] && state.mines[0].id;
+  return (state.wells || []).filter(w => (w.mineId || fallback) === state.activeMine);
+}
+// Wells in the active mine AND the current zone (Construction context).
+function activeContextWells() {
+  return activeMineWells().filter(w => (w.zone || 'A') === activeZone());
+}
+// IDs of wells in the current mine+zone context — used to scope tasks/readings/etc.
+function activeContextWellIds() {
+  return new Set(activeContextWells().map(w => w.id));
+}
+// IDs of all wells in the active mine — used to scope field-log entries by mine.
+function activeMineWellIds() {
+  return new Set(activeMineWells().map(w => w.id));
+}
+
+function renderDrillings() {
+  // Populate filter dropdowns once
+  const statusF = document.getElementById('drill-status-filter');
+  if (statusF && statusF.options.length <= 1) {
+    statusF.innerHTML = '<option value="">All statuses</option>' + DRILL_STATUSES.map(s => `<option value="${s}">${s}</option>`).join('');
+  }
+  const zoneF = document.getElementById('drill-zone-filter');
+  if (zoneF && zoneF.options.length <= 1) {
+    zoneF.innerHTML = '<option value="">All zones</option>' + ZONES.map(z => `<option value="${z}">Zone ${z}</option>`).join('');
+  }
+  // Drills are shared across the whole mine and can be used on multiple wells.
+  const sub = document.querySelector('[data-view="drillings"] .page-subtitle');
+  if (sub) sub.textContent = `Drill rig registry · shared across the mine · status & downtime are logged, never overwritten`;
+
+  const tbody = document.querySelector('#drills-table tbody');
+  if (!tbody) return;
+  const search    = (document.getElementById('drill-search')?.value || '').toUpperCase();
+  const statusSel = document.getElementById('drill-status-filter')?.value || '';
+  const zoneSel   = document.getElementById('drill-zone-filter')?.value || '';
+
+  const rows = activeMineDrills().filter(d => {
+    if (search && !(`${d.id} ${d.name}`.toUpperCase().includes(search))) return false;
+    if (statusSel && d.status !== statusSel) return false;
+    if (zoneSel && d.zone !== zoneSel) return false;
+    return true;
+  });
+
+  tbody.innerHTML = rows.map(d => {
+    const logs = d.logs || [];
+    const latest = logs[logs.length - 1] || {};
+    const statusPill = {
+      'Active': 'pill-green', 'Idle': 'pill-cream', 'Maintenance': 'pill-yellow',
+      'Down': 'pill-pink', 'Moving': 'pill-blue'
+    }[d.status] || 'pill-cream';
+    const latestDown = (latest.downtime != null) ? `${(+latest.downtime).toFixed(1)}h` : '—';
+    return `
+      <tr style="cursor:pointer;" onclick="openDrillDetail('${d.id}')">
+        <td><strong class="mono" style="color:var(--orange);font-size:13px;">${d.id}</strong></td>
+        <td><strong>${d.name || '—'}</strong></td>
+        <td class="text-dim">${d.type || '—'}</td>
+        <td>Zone ${d.zone || '—'}</td>
+        <td class="text-dim">${d.location || '—'}</td>
+        <td><span class="pill ${statusPill}">${d.status || '—'}</span></td>
+        <td class="num">${latestDown}</td>
+        <td class="text-dim mono" style="font-size:12px;">${logs.length}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openDrillDetail('${d.id}')">View →</button>
+          <button class="btn btn-ghost btn-sm op-action" onclick="event.stopPropagation();openDrillModal('${d.id}')">Edit</button>
+        </td>
+      </tr>`;
+  }).join('') || `<tr><td colspan="9" class="empty">No drills yet. Use "+ Create drill" to add one.</td></tr>`;
+}
+
+function openDrillModal(drillId) {
+  editingDrillId = drillId || null;
+  const d = drillId ? state.drills.find(x => x.id === drillId) : null;
+
+  // Populate selects
+  document.getElementById('d-type').innerHTML   = DRILL_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
+  document.getElementById('d-zone').innerHTML   = ZONES.map(z => `<option value="${z}">Zone ${z}</option>`).join('');
+  document.getElementById('d-status').innerHTML = DRILL_STATUSES.map(s => `<option value="${s}">${s}</option>`).join('');
+
+  const title = document.getElementById('drill-modal-title');
+  const btn   = document.getElementById('modal-drill-save-btn');
+  const hint  = document.getElementById('d-modal-hint');
+  if (d) {
+    document.getElementById('d-id').value       = d.id;
+    document.getElementById('d-id').disabled     = true; // ID locked after create
+    document.getElementById('d-name').value     = d.name || '';
+    document.getElementById('d-type').value     = d.type || DRILL_TYPES[0];
+    document.getElementById('d-zone').value     = d.zone || 'A';
+    document.getElementById('d-location').value = d.location || '';
+    // Status & downtime are NOT edited here — they're logged. Hide those inputs on edit.
+    document.getElementById('d-status').value   = d.status || DRILL_STATUSES[0];
+    document.getElementById('d-status').closest('.field').style.display = 'none';
+    document.getElementById('d-downtime').closest('.field').style.display = 'none';
+    if (title) title.textContent = 'Edit drill';
+    if (btn) btn.textContent = 'Save changes';
+    if (hint) hint.textContent = 'Editing updates the drill\'s details. To change its status or log downtime, use "Log status / downtime" — those are recorded as new log entries and never overwritten.';
+  } else {
+    document.getElementById('d-id').value       = '';
+    document.getElementById('d-id').disabled     = false;
+    document.getElementById('d-name').value     = '';
+    document.getElementById('d-type').value     = DRILL_TYPES[0];
+    document.getElementById('d-zone').value     = (activePhase || 'A-P1').split('-P')[0];
+    document.getElementById('d-location').value = '';
+    document.getElementById('d-status').value   = 'Active';
+    document.getElementById('d-downtime').value = '';
+    document.getElementById('d-status').closest('.field').style.display = '';
+    document.getElementById('d-downtime').closest('.field').style.display = '';
+    if (title) title.textContent = 'Create a drill';
+    if (btn) btn.textContent = 'Create drill';
+    if (hint) hint.textContent = 'Creating a drill records its first status/downtime entry in the drill\'s log. Later changes are logged from the drill\'s detail page — they are never overwritten.';
+  }
+  openModal('modal-drill');
+}
+
+function saveDrill() {
+  const id   = (document.getElementById('d-id').value || '').trim().toUpperCase();
+  const name = (document.getElementById('d-name').value || '').trim();
+  const type = document.getElementById('d-type').value;
+  const zone = document.getElementById('d-zone').value;
+  const location = (document.getElementById('d-location').value || '').trim();
+  if (!id)   { uiAlert('Enter a drill ID.'); return; }
+  if (!name) { uiAlert('Enter a drill name.'); return; }
+
+  if (editingDrillId) {
+    const d = state.drills.find(x => x.id === editingDrillId);
+    if (d) {
+      d.name = name; d.type = type; d.zone = zone; d.location = location;
+      d.updatedAt = new Date().toISOString();
+      logAudit('UPDATE_DRILL', `Updated drill ${d.id} (${name})`);
+    }
+    editingDrillId = null;
+  } else {
+    if (state.drills.some(x => x.id === id)) { uiAlert(`Drill ${id} already exists.`); return; }
+    const status = document.getElementById('d-status').value;
+    const downtime = +document.getElementById('d-downtime').value || 0;
+    state.drills.push({
+      id, name, type, zone, location, status,
+      mineId: state.activeMine,
+      createdAt: new Date().toISOString(),
+      // First append-only log entry
+      logs: [{ at: new Date().toISOString(), by: currentUserEmail(), status, downtime, note: 'Drill created' }],
+    });
+    logAudit('CREATE_DRILL', `Created drill ${id} (${name}) in ${state.activeMine}`);
+  }
+  closeModal('modal-drill');
+  renderDrillings();
   persistState();
+}
+
+function openDrillDetail(drillId) {
+  currentDrillId = drillId;
+  const d = state.drills.find(x => x.id === drillId);
+  if (!d) { goto('drillings'); return; }
+  goto('drill-detail');
+  renderDrillDetail();
+}
+
+function renderDrillDetail() {
+  const d = state.drills.find(x => x.id === currentDrillId);
+  if (!d) return;
+  document.getElementById('dd-id').textContent = d.id;
+  document.getElementById('dd-name').textContent = d.name || '';
+  document.getElementById('dd-meta').textContent = `${d.type || '—'} · Zone ${d.zone || '—'} · ${d.location || 'no location'}`;
+
+  const logs = (d.logs || []).slice().sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+  const totalDowntime = (d.logs || []).reduce((s, l) => s + (+l.downtime || 0), 0);
+  const statusPill = {
+    'Active': 'pill-green', 'Idle': 'pill-cream', 'Maintenance': 'pill-yellow',
+    'Down': 'pill-pink', 'Moving': 'pill-blue'
+  }[d.status] || 'pill-cream';
+
+  const kpis = document.getElementById('dd-kpis');
+  if (kpis) kpis.innerHTML = `
+    <div class="kpi-tile"><div class="kpi-label">Current status</div><div class="kpi-value" style="font-size:22px;"><span class="pill ${statusPill}">${d.status || '—'}</span></div></div>
+    <div class="kpi-tile"><div class="kpi-label">Total downtime logged</div><div class="kpi-value">${totalDowntime.toFixed(1)}<span class="kpi-unit">h</span></div></div>
+    <div class="kpi-tile"><div class="kpi-label">Log entries</div><div class="kpi-value">${(d.logs || []).length}</div></div>
+  `;
+
+  const tbody = document.getElementById('dd-log-tbody');
+  if (tbody) {
+    tbody.innerHTML = logs.map(l => {
+      const when = (l.at || '').replace('T', ' ').slice(0, 16);
+      const sp = {
+        'Active': 'pill-green', 'Idle': 'pill-cream', 'Maintenance': 'pill-yellow',
+        'Down': 'pill-pink', 'Moving': 'pill-blue'
+      }[l.status] || 'pill-cream';
+      return `
+        <tr>
+          <td class="mono" style="font-size:12px;white-space:nowrap;">${when}</td>
+          <td><span class="pill ${sp}">${l.status || '—'}</span></td>
+          <td class="num">${(+l.downtime || 0).toFixed(1)}</td>
+          <td class="text-dim" style="font-size:12px;">${l.by || '—'}</td>
+          <td style="font-size:12px;">${l.note || ''}</td>
+        </tr>`;
+    }).join('') || `<tr><td colspan="5" class="empty">No log entries.</td></tr>`;
+  }
+
+  // Wells that reference this drill (a drill can be used across multiple wells)
+  const wellsTbody = document.getElementById('dd-wells-tbody');
+  if (wellsTbody) {
+    const usingWells = state.wells.filter(w => w.drill === d.id);
+    wellsTbody.innerHTML = usingWells.map(w => {
+      const pill = w.status === 'Active' ? 'pill-green' : w.status === 'Pending' ? 'pill-orange' : 'pill-blue';
+      const typePill = (w.type || 'Monitoring') === 'Freeze' ? 'pill-blue' : 'pill-yellow';
+      return `
+        <tr style="cursor:pointer;" onclick="openWellDetail('${w.id}')">
+          <td><strong class="mono" style="color:var(--orange);font-size:13px;">${w.id}</strong></td>
+          <td><span class="pill ${typePill}">${w.type || 'Monitoring'}</span></td>
+          <td>Zone ${w.zone || '—'}</td>
+          <td><span class="pill ${pill}">${w.status}</span></td>
+          <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openWellDetail('${w.id}')">View →</button></td>
+        </tr>`;
+    }).join('') || `<tr><td colspan="5" class="empty">No wells are using this drill yet.</td></tr>`;
+  }
+}
+
+function openDrillLogModal(drillId) {
+  currentDrillId = drillId || currentDrillId;
+  const d = state.drills.find(x => x.id === currentDrillId);
+  if (!d) return;
+  document.getElementById('dlog-status').innerHTML = DRILL_STATUSES.map(s => `<option value="${s}" ${s === d.status ? 'selected' : ''}>${s}</option>`).join('');
+  document.getElementById('dlog-downtime').value = '';
+  document.getElementById('dlog-note').value = '';
+  document.getElementById('dlog-intro').innerHTML = `Recording a new status/downtime entry for <strong>${d.id}</strong>. The current status is <strong>${d.status}</strong>. This adds a new log entry — it does not overwrite history.`;
+  openModal('modal-drill-log');
+}
+
+function saveDrillLog() {
+  const d = state.drills.find(x => x.id === currentDrillId);
+  if (!d) { closeModal('modal-drill-log'); return; }
+  const status = document.getElementById('dlog-status').value;
+  const downtime = +document.getElementById('dlog-downtime').value || 0;
+  const note = (document.getElementById('dlog-note').value || '').trim();
+
+  d.logs = d.logs || [];
+  d.logs.push({ at: new Date().toISOString(), by: currentUserEmail(), status, downtime, note });
+  d.status = status; // current status reflects the latest log entry
+  d.updatedAt = new Date().toISOString();
+  logAudit('DRILL_LOG', `Logged ${d.id}: status=${status}, downtime=${downtime}h`);
+
+  closeModal('modal-drill-log');
+  renderDrillDetail();
+  renderDrillings();
+  persistState();
+}
+
+/* ============================================================
+   MINES (multi-mine switcher)
+============================================================ */
+let _mineSeq = 100;
+
+function renderMineSwitcher() {
+  const sel = document.getElementById('mine-select');
+  if (!sel) return;
+  sel.innerHTML = (state.mines || []).map(m =>
+    `<option value="${m.id}" ${m.id === state.activeMine ? 'selected' : ''}>${m.name}${m.sub ? ' · ' + m.sub : ''}</option>`
+  ).join('');
+  // Reflect active mine in the brand sub-label too
+  const active = (state.mines || []).find(m => m.id === state.activeMine);
+  const brandSub = document.querySelector('.sidebar-brand .brand-sub');
+  if (brandSub && active) brandSub.textContent = active.name;
+}
+
+function switchMine(mineId) {
+  if (!state.mines.some(m => m.id === mineId)) return;
+  const mine = state.mines.find(m => m.id === mineId);
+  state.activeMine = mineId;
+  logAudit('SWITCH_MINE', `Switched active mine to ${mineId}`);
+  persistState();
+  renderMineSwitcher();
+  // Re-render everything scoped to the new mine
+  renderAll();
+  goto('dashboard', 'A-P1');
+  // Confirm the switch — data is now scoped to this mine only
+  uiAlert({
+    title: `Switched to ${mine.name}`,
+    eyebrow: 'mine switched',
+    message: `You're now viewing ${mine.name}${mine.sub ? ' · ' + mine.sub : ''}. All wells, drills, tasks, readings, metrics, and logs shown are specific to this mine — data from other mines is kept separate.`,
+  });
+}
+
+function openMineModal() {
+  if (!canOperate()) { uiAlert({ title: 'Not permitted', message: 'Only editors can create a new mine. Administrators manage access, not field setup.' }); return; }
+  document.getElementById('mine-name').value = '';
+  document.getElementById('mine-sub').value = '';
+  openModal('modal-mine');
+}
+
+function saveMine() {
+  if (!canOperate()) return;
+  const name = (document.getElementById('mine-name').value || '').trim();
+  const sub  = (document.getElementById('mine-sub').value || '').trim();
+  if (!name) { uiAlert({ title: 'Name required', message: 'Enter a name for the mine.' }); return; }
+  if (state.mines.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+    uiAlert({ title: 'Already exists', message: `A mine named "${name}" already exists.` }); return;
+  }
+  const id = 'MINE-' + String(++_mineSeq);
+  state.mines.push({ id, name, sub });
+  logAudit('CREATE_MINE', `Created mine "${name}"${sub ? ' (' + sub + ')' : ''}`);
+  closeModal('modal-mine');
+  state.activeMine = id; // switch to the new mine
+  persistState();
+  renderMineSwitcher();
+  renderAll();
+  goto('dashboard', 'A-P1');
+  uiAlert({ title: 'Mine created', message: `"${name}" is now your active mine. It starts empty — create drills and wells for it from the sidebar.`, eyebrow: 'success' });
 }
 
 function renderWells() {
@@ -3638,6 +4594,9 @@ function renderWells() {
   const typeF    = document.getElementById('well-type-filter')?.value || '';
   const statusF  = document.getElementById('well-status-filter')?.value || '';
   const filtered = state.wells.filter(w => {
+    // Wells without a mineId are treated as belonging to the default (first) mine
+    const wMine = w.mineId || (state.mines[0] && state.mines[0].id);
+    if (wMine !== state.activeMine) return false;
     if (search && !w.id.includes(search)) return false;
     if (typeF && (w.type || 'Monitoring') !== typeF) return false;
     if (statusF && w.status !== statusF) return false;
@@ -3666,8 +4625,7 @@ function renderWells() {
         <td><span class="pill ${pill}">${w.status}</span></td>
         <td style="white-space:nowrap;">
           <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openWellDetail('${w.id}')">View →</button>
-          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openWellModal('${w.id}')">Edit</button>
-          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteWell('${w.id}')" style="color:#c73e1d;">Delete</button>
+          <button class="btn btn-ghost btn-sm op-action" onclick="event.stopPropagation();openWellModal('${w.id}')">Edit</button>
         </td>
       </tr>
     `;
@@ -3703,16 +4661,17 @@ let waActiveTask = '__all__'; // which task chip is active; '__all__' = show eve
 
 function renderWorkArea() {
   const totalMaxPerWell = MAX_UNITS_PER_TASK * TASK_NAMES.length;
-  const activeWells = state.wells.filter(w => w.status !== 'Complete').length;
-  const completed = state.wells.filter(w => w.status === 'Complete').length;
+  const contextWells = activeContextWells();
+  const activeWells = contextWells.filter(w => w.status !== 'Complete').length;
+  const completed = contextWells.filter(w => w.status === 'Complete').length;
 
   let progressSum = 0;
-  state.wells.forEach(w => {
+  contextWells.forEach(w => {
     let wellLogged = 0;
     TASK_NAMES.forEach(t => { wellLogged += unitsLoggedForTask(w.id, t); });
     progressSum += (wellLogged / totalMaxPerWell) * 100;
   });
-  const avgProgress = state.wells.length ? Math.round(progressSum / state.wells.length) : 0;
+  const avgProgress = contextWells.length ? Math.round(progressSum / contextWells.length) : 0;
 
   const $ = id => document.getElementById(id);
   if ($('wa-active-wells')) $('wa-active-wells').textContent = activeWells;
@@ -3744,7 +4703,7 @@ function renderWorkArea() {
   // Wells grid
   const grid = $('wa-wells-grid');
   if (!grid) return;
-  grid.innerHTML = state.wells.map(w => {
+  grid.innerHTML = contextWells.map(w => {
     const pill = w.status === 'Active' ? 'pill-green' : w.status === 'Pending' ? 'pill-orange' : 'pill-blue';
     let logged, max, pct;
     if (waActiveTask === '__all__') {
@@ -3922,12 +4881,13 @@ document.getElementById('wd-task-filter')?.addEventListener('change', renderWell
    TASKS
 ============================================================ */
 function renderTaskWellSelect() {
+  const contextWells = activeContextWells();
   ['task-well', 'task-well-filter'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     const isFilter = id === 'task-well-filter';
     el.innerHTML = (isFilter ? '<option value="">All wells</option>' : '')
-      + state.wells.map(w => `<option value="${w.id}">${w.id}</option>`).join('');
+      + contextWells.map(w => `<option value="${w.id}">${w.id}</option>`).join('');
   });
 }
 /* ============================================================
@@ -4247,10 +5207,15 @@ function openTaskModal(taskId) {
 }
 
 async function deleteTask(taskId) {
+  if (!canDelete()) return denyDelete();
   const t = state.tasks.find(x => x.id === taskId);
   if (!t) return;
-  if (!(await uiConfirm({ title: 'Delete task entry?', message: `This removes the ${t.task} entry on ${t.wellId} from ${t.date}. This cannot be undone.`, okLabel: 'Delete entry', danger: true }))) return;
+  // First prompt
+  if (!(await uiConfirm({ title: 'Delete task entry?', message: `This removes the ${t.task} entry on ${t.wellId} from ${t.date}.`, okLabel: 'Continue', danger: true }))) return;
+  // Second prompt (per spec — prompt twice before deleting a task)
+  if (!(await uiConfirm({ title: 'Are you absolutely sure?', eyebrow: 'Final confirmation', message: `Confirm once more: permanently delete the ${t.task} entry on ${t.wellId}? This cannot be undone.`, okLabel: 'Delete permanently', danger: true }))) return;
   state.tasks = state.tasks.filter(x => x.id !== taskId);
+  logAudit('DELETE_TASK', `Deleted ${t.task} entry on ${t.wellId} from ${t.date}`);
   renderTasks();
   renderProduction();
   renderWorkArea();
@@ -4295,22 +5260,37 @@ function saveTask(asDraft) {
   const first = (document.getElementById('task-first').value || '').trim();
   const last  = (document.getElementById('task-last').value || '').trim();
   const by    = [first, last].filter(Boolean).join(' ');
-  if (!wellId) { alert('Select a well.'); return; }
-  if (!first || !last) { alert('Enter your first and last name to ' + (asDraft ? 'save this draft.' : 'submit this log.')); return; }
+  if (!wellId) { uiAlert('Select a well.'); return; }
+  if (!first || !last) { uiAlert('Enter your first and last name to ' + (asDraft ? 'save this draft.' : 'submit this log.')); return; }
 
   const { task, schema, data } = readTaskFormData();
+
+  // Task ordering: tasks must be logged in sequence. A task cannot be logged
+  // for a well until the preceding task (in TASK_NAMES order) has been logged.
+  // Only enforced when creating a new entry (not when editing an existing one).
+  if (!editingTaskId) {
+    const taskIdx = TASK_NAMES.indexOf(task);
+    if (taskIdx > 0) {
+      const prevTask = TASK_NAMES[taskIdx - 1];
+      const prevLogged = state.tasks.some(t => t.wellId === wellId && t.task === prevTask);
+      if (!prevLogged) {
+        uiAlert(`Tasks must be logged in order. Log "${prevTask}" for ${wellId} before "${task}".`);
+        return;
+      }
+    }
+  }
 
   // Required-field validation — only enforced on submit. Drafts skip validation.
   if (!asDraft) {
     for (const f of schema) {
-      if (f.required && !data[f.id]) { alert(`"${f.label}" is required.`); return; }
+      if (f.required && !data[f.id]) { uiAlert(`"${f.label}" is required.`); return; }
     }
     // Task-specific business rules (also draft-exempt)
     if (task === 'Cellar' && data['t-lining'] === 'No' && data['t-status'] === 'Completed') {
-      alert('Cellar cannot be marked Completed if Lining = No.'); return;
+      uiAlert('Cellar cannot be marked Completed if Lining = No.'); return;
     }
     if (task === 'Drill PQ' && data['t-status'] === 'Completed' && (!data['validatedBy'] || !data['validatedDate'])) {
-      alert('Drilling marked Completed requires a Validated by name and validation date.'); return;
+      uiAlert('Drilling marked Completed requires a Validated by name and validation date.'); return;
     }
   }
 
@@ -4339,6 +5319,7 @@ function saveTask(asDraft) {
         formData: data,
         updatedAt: new Date().toISOString(),
       };
+      logAudit(asDraft ? 'SAVE_TASK_DRAFT' : 'EDIT_TASK', `${asDraft ? 'Saved draft of' : 'Edited'} ${task} on ${wellId} (${legacyStatus}) by ${by}`);
     }
     editingTaskId = null;
   } else {
@@ -4356,6 +5337,7 @@ function saveTask(asDraft) {
       notes: document.getElementById('task-notes').value || '',
       formData: data,
     });
+    logAudit(asDraft ? 'CREATE_TASK_DRAFT' : 'LOG_TASK', `Logged ${task} on ${wellId} (${legacyStatus}) by ${by}`);
   }
   closeModal('modal-task');
   renderTasks();
@@ -4366,7 +5348,10 @@ function saveTask(asDraft) {
 }
 
 function taskRow(t, showWell) {
-  const delta = +(t.actual - t.expected).toFixed(1);
+  const expected = Number(t.expected) || 0;
+  const actual   = Number(t.actual) || 0;
+  const duration = Number(t.duration) || 0;
+  const delta = +(actual - expected).toFixed(1);
   const deltaCls = delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : 'delta-flat';
   const sym = delta > 0 ? '▲' : delta < 0 ? '▼' : '—';
   const pillCls = {
@@ -4379,18 +5364,18 @@ function taskRow(t, showWell) {
     : `<span class="pill ${pillCls}">${t.status}</span>`;
   return `
     <tr style="cursor:pointer;${isDraft ? 'background:var(--gold-soft);' : ''}" onclick="openTaskModal('${t.id}')" title="Click to edit this entry">
-      <td class="mono">${t.date}</td>
+      <td class="mono">${t.date || '—'}</td>
       ${showWell ? `<td class="mono" style="color:var(--orange);">${t.wellId}</td>` : ''}
       <td><strong>${t.task}</strong></td>
-      <td class="num">${t.duration}h</td>
-      <td class="num text-right">${t.expected.toFixed(1)}</td>
-      <td class="num text-right"><strong>${t.actual.toFixed(1)}</strong></td>
+      <td class="num">${duration}h</td>
+      <td class="num text-right">${expected.toFixed(1)}</td>
+      <td class="num text-right"><strong>${actual.toFixed(1)}</strong></td>
       <td class="num ${deltaCls}">${sym} ${Math.abs(delta).toFixed(1)}</td>
-      <td class="text-dim">${t.logger}</td>
+      <td class="text-dim">${t.logger || '—'}</td>
       <td>${statusCell}</td>
       <td>
-        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openTaskModal('${t.id}')" title="Edit">Edit</button>
-        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();deleteTask('${t.id}')" title="Delete" style="color:#c73e1d;">Delete</button>
+        <button class="btn btn-ghost btn-sm op-action" onclick="event.stopPropagation();openTaskModal('${t.id}')" title="Edit">Edit</button>
+        <button class="btn btn-ghost btn-sm op-action" onclick="event.stopPropagation();deleteTask('${t.id}')" title="Delete" style="color:#c73e1d;">Delete</button>
       </td>
     </tr>
   `;
@@ -4403,7 +5388,9 @@ function renderTasks() {
   const nameF   = document.getElementById('task-name-filter')?.value || '';
   const stateF  = document.getElementById('task-state-filter')?.value || '';
   const statusF = document.getElementById('task-status-filter')?.value || '';
+  const wellIds = activeContextWellIds();
   const rows = state.tasks.filter(t => {
+    if (!wellIds.has(t.wellId)) return false; // scope to current mine + zone
     if (wellF && t.wellId !== wellF) return false;
     if (nameF && t.task !== nameF) return false;
     if (stateF) {
@@ -4583,7 +5570,8 @@ function renderProduction() {
   renderActiveChips();
   const period = prodState.period;
   const periodLabel = period === 'year' ? 'year' : period === 'quarter' ? 'quarter' : period === 'month' ? 'month' : 'week';
-  const inBucket = state.tasks.filter(t => passesFilters(t) && bucketKey(t.date, period) === prodState.periodKey);
+  const wellIds = activeContextWellIds();
+  const inBucket = state.tasks.filter(t => wellIds.has(t.wellId) && passesFilters(t) && bucketKey(t.date, period) === prodState.periodKey);
   const totalActual   = inBucket.reduce((s, t) => s + t.actual, 0);
   const totalExpected = inBucket.reduce((s, t) => s + t.expected, 0);
   const days = prodState.periodKey ? bucketDays(prodState.periodKey, period) : 1;
@@ -5548,7 +6536,7 @@ function quickExportDailyPdf() {
 }
 
 function quickExportSignoffPdf() {
-  if (!currentWellId) { alert('Open a well first.'); return; }
+  if (!currentWellId) { uiAlert('Open a well first.'); return; }
   state.reports.unshift({
     id: 'RPT-' + (Math.floor(Math.random() * 90000) + 10000),
     type: 'signoff',
@@ -5564,7 +6552,7 @@ function quickExportSignoffPdf() {
 function quickExportConstructionPdf() {
   // Use the currently scoped task from Construction Output filters
   const task = (typeof prodState !== 'undefined' && prodState?.task) ? prodState.task : TASK_NAMES[0];
-  if (!task) { alert('Select a task in the filter first.'); return; }
+  if (!task) { uiAlert('Select a task in the filter first.'); return; }
   state.reports.unshift({
     id: 'RPT-' + (Math.floor(Math.random() * 90000) + 10000),
     type: 'construction',
@@ -5627,8 +6615,8 @@ function renderGeologists() {
 function addGeologist() {
   const input = document.getElementById('new-geologist');
   const name = (input.value || '').trim();
-  if (!name || name.split(/\s+/).length < 2) { alert('Enter a full name (first and last).'); return; }
-  if (state.geologists.includes(name)) { alert('That geologist is already on the roster.'); return; }
+  if (!name || name.split(/\s+/).length < 2) { uiAlert('Enter a full name (first and last).'); return; }
+  if (state.geologists.includes(name)) { uiAlert('That geologist is already on the roster.'); return; }
   state.geologists.push(name);
   input.value = '';
   renderGeologists();
@@ -5642,8 +6630,239 @@ async function removeGeologist(name) {
   persistState();
 }
 
+/* ============================================================
+   USER ACCESS MANAGEMENT (admin)
+============================================================ */
+let editingUserId = null;
+let _userSeq = 1000;
+
+function openUserModal(userId) {
+  editingUserId = userId || null;
+  // Single permission per user (radio — one at a time)
+  const permHost = document.getElementById('u-permissions');
+  const u = userId ? state.users.find(x => x.id === userId) : null;
+  const current = u ? userPerms(u)[0] || 'Editor' : 'Editor';
+  permHost.innerHTML = PERMISSION_LEVELS.map(p => {
+    const on = current === p;
+    return `<label class="perm-pill ${on ? 'checked' : ''}"><input type="radio" name="u-permission" value="${p}" ${on ? 'checked' : ''} onchange="document.querySelectorAll('#u-permissions .perm-pill').forEach(el=>el.classList.remove('checked')); this.closest('.perm-pill').classList.add('checked');"> ${p}</label>`;
+  }).join('');
+  document.getElementById('u-jobtitle').innerHTML = '<option value="">— none —</option>' + JOB_TITLES.map(j => `<option value="${j}">${j}</option>`).join('');
+
+  const title = document.getElementById('user-modal-title');
+  const btn   = document.getElementById('modal-user-save-btn');
+  if (u) {
+    document.getElementById('u-first').value = u.firstName || '';
+    document.getElementById('u-last').value  = u.lastName || '';
+    document.getElementById('u-email').value = u.email || '';
+    document.getElementById('u-jobtitle').value = u.jobTitle || '';
+    document.getElementById('u-email').disabled = true; // email is the identity key
+    if (title) title.textContent = 'Edit access';
+    if (btn) btn.textContent = 'Save changes';
+  } else {
+    document.getElementById('u-first').value = '';
+    document.getElementById('u-last').value  = '';
+    document.getElementById('u-email').value = '';
+    document.getElementById('u-jobtitle').value = '';
+    document.getElementById('u-email').disabled = false;
+    if (title) title.textContent = 'Grant platform access';
+    if (btn) btn.textContent = 'Grant access';
+  }
+  openModal('modal-user');
+}
+
+function readPermissionCheckboxes() {
+  const sel = document.querySelector('#u-permissions input:checked');
+  return sel ? [sel.value] : [];
+}
+
+function saveUser() {
+  const first = (document.getElementById('u-first').value || '').trim();
+  const last  = (document.getElementById('u-last').value || '').trim();
+  const email = (document.getElementById('u-email').value || '').trim().toLowerCase();
+  const permissions = readPermissionCheckboxes();
+  const jobTitle   = document.getElementById('u-jobtitle').value;
+
+  if (!first || !last) { uiAlert('Enter the first and last name.'); return; }
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { uiAlert('Enter a valid work email.'); return; }
+  if (!permissions.length) { uiAlert({ title: 'Permission required', message: 'Choose a permission for this user (Admin, Editor, or Viewer).' }); return; }
+
+  const permLabel = permissions[0];
+
+  if (editingUserId) {
+    const idx = state.users.findIndex(x => x.id === editingUserId);
+    if (idx !== -1) {
+      const before = state.users[idx];
+      state.users[idx] = { ...before, firstName: first, lastName: last, permissions, jobTitle };
+      delete state.users[idx].permission; // drop legacy single field
+      logAudit('UPDATE_ACCESS', `Updated ${email}: ${permLabel}${jobTitle ? ' · ' + jobTitle : ''}`);
+    }
+    editingUserId = null;
+  } else {
+    if (state.users.some(x => (x.email || '').toLowerCase() === email)) { uiAlert('A user with that email already exists.'); return; }
+    state.users.unshift({
+      id: 'USR-' + String(++_userSeq).padStart(4, '0'),
+      firstName: first, lastName: last, email,
+      permissions, jobTitle,
+      status: 'Active',
+      grantedBy: currentUserEmail(),
+      grantedAt: new Date().toISOString(),
+    });
+    logAudit('GRANT_ACCESS', `Granted ${permLabel} access to ${email}${jobTitle ? ' (' + jobTitle + ')' : ''}`);
+    pushNotification(email, 'You have been granted access to the Denison platform',
+      `Hi ${first}, you've been granted ${permLabel} access${jobTitle ? ' as ' + jobTitle : ''} to the Denison Operations platform. Sign in with this work email address.`);
+    uiAlert({ title: 'Access granted', message: `A notification email has been sent to ${email} (simulated).`, eyebrow: 'success' });
+  }
+  closeModal('modal-user');
+  renderUsers();
+  renderAuditLog();
+  persistState();
+}
+
+async function revokeUser(userId) {
+  const u = state.users.find(x => x.id === userId);
+  if (!u) return;
+  if (u.email === currentUserEmail()) { uiAlert('You cannot revoke your own access while signed in.'); return; }
+  if (!(await uiConfirm({ title: 'Revoke access?', message: `Revoke ${u.firstName} ${u.lastName}'s (${u.email}) access to the Denison platform? They will no longer be able to sign in.`, okLabel: 'Revoke access', danger: true }))) return;
+  u.status = 'Revoked';
+  logAudit('REVOKE_ACCESS', `Revoked access for ${u.email}`);
+  pushNotification(u.email, 'Your Denison platform access has been revoked',
+    `Hi ${u.firstName}, your access to the Denison Operations platform has been revoked. Contact your administrator with questions.`);
+  renderUsers();
+  renderAuditLog();
+  persistState();
+}
+
+async function restoreUser(userId) {
+  const u = state.users.find(x => x.id === userId);
+  if (!u) return;
+  u.status = 'Active';
+  logAudit('RESTORE_ACCESS', `Restored access for ${u.email}`);
+  pushNotification(u.email, 'Your Denison platform access has been restored',
+    `Hi ${u.firstName}, your access to the Denison Operations platform has been restored. You can sign in again with this email.`);
+  renderUsers();
+  renderAuditLog();
+  persistState();
+}
+
+function renderUsers() {
+  const tbody = document.getElementById('users-tbody');
+  if (!tbody) return;
+  if (!state.users || !state.users.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="empty">No users yet. Grant access to add one.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = state.users.map(u => {
+    const granted = (u.grantedAt || '').slice(0, 10);
+    const pill = u.status === 'Active' ? 'pill-green' : 'pill-pink';
+    const perms = userPerms(u);
+    const permPills = perms.map(p => {
+      const cls = p === 'Admin' ? 'pill-purple' : p === 'Viewer' ? 'pill-cream' : 'pill-blue';
+      return `<span class="pill ${cls}">${p}</span>`;
+    }).join(' ');
+    const actionBtn = u.status === 'Active'
+      ? `<button class="btn btn-ghost btn-sm" onclick="revokeUser('${u.id}')" style="color:#c73e1d;">Revoke</button>`
+      : `<button class="btn btn-ghost btn-sm" onclick="restoreUser('${u.id}')" style="color:var(--primary);">Restore</button>`;
+    return `
+      <tr>
+        <td><strong>${u.firstName} ${u.lastName}</strong></td>
+        <td class="mono" style="font-size:12px;">${u.email}</td>
+        <td style="white-space:nowrap;">${permPills}</td>
+        <td class="text-dim">${u.jobTitle || '—'}</td>
+        <td><span class="pill ${pill}">${u.status}</span></td>
+        <td class="text-dim mono" style="font-size:11px;">${granted}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-ghost btn-sm" onclick="openUserModal('${u.id}')">Edit</button>
+          ${actionBtn}
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function renderAuditLog() {
+  const tbody = document.getElementById('audit-tbody');
+  if (!tbody) return;
+  if (!state.auditLog || !state.auditLog.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">No actions logged yet.</td></tr>`;
+    return;
+  }
+  // The Admin-page panel shows the 20 most recent
+  tbody.innerHTML = state.auditLog.slice(0, 20).map(l => {
+    const when = (l.at || '').replace('T', ' ').slice(0, 16);
+    return `
+      <tr>
+        <td class="mono" style="font-size:11px;white-space:nowrap;">${when}</td>
+        <td class="text-dim" style="font-size:12px;">${l.actor}</td>
+        <td><span class="pill ${auditPill(l.action)}" style="font-size:10px;">${l.action}</span></td>
+        <td style="font-size:12px;">${l.detail || ''}</td>
+      </tr>`;
+  }).join('');
+}
+
+// Colour-code audit actions by kind for quick scanning
+function auditPill(action) {
+  if (/CREATE|GRANT|ADD/.test(action))  return 'pill-green';
+  if (/DELETE|REVOKE|REMOVE/.test(action)) return 'pill-pink';
+  if (/UPDATE|EDIT|SWITCH/.test(action)) return 'pill-blue';
+  if (/SIGNOFF|COMPLETE/.test(action))  return 'pill-purple';
+  return 'pill-cream';
+}
+
+// Which bucket an audit action belongs to.
+// 'access' = ONLY access/permission governance: grant, revoke, restore, role changes.
+// 'field'  = everything operational: wells, tasks, drills, readings, metrics, shifts,
+//            sign-offs, AND mine create/switch (mines are field setup, not access control).
+function auditCategory(action) {
+  if (/ACCESS|GRANT|REVOKE|RESTORE/.test(action)) return 'access';
+  return 'field';
+}
+
+function _renderLogInto(tbodyId, searchId, category) {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+  const search = (document.getElementById(searchId)?.value || '').toLowerCase();
+  const fallbackMine = state.mines[0] && state.mines[0].id;
+  const rows = (state.auditLog || []).filter(l => {
+    if (auditCategory(l.action) !== category) return false;
+    // Per-mine logs: only show entries recorded in the active mine
+    if ((l.mineId || fallbackMine) !== state.activeMine) return false;
+    if (search && !(`${l.detail} ${l.actor} ${l.action}`.toLowerCase().includes(search))) return false;
+    return true;
+  });
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">No matching entries.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(l => {
+    const when = (l.at || '').replace('T', ' ').slice(0, 16);
+    return `
+      <tr>
+        <td class="mono" style="font-size:12px;white-space:nowrap;">${when}</td>
+        <td class="text-dim" style="font-size:12px;">${l.actor}</td>
+        <td><span class="pill ${auditPill(l.action)}" style="font-size:10px;">${l.action}</span></td>
+        <td style="font-size:13px;">${l.detail || ''}</td>
+      </tr>`;
+  }).join('');
+}
+
+// Access Log — access/permission governance only, scoped to active mine
+function renderAccessLog() {
+  const m = (state.mines || []).find(x => x.id === state.activeMine);
+  const el = document.getElementById('access-log-mine');
+  if (el && m) el.textContent = m.name;
+  _renderLogInto('access-log-tbody', 'access-log-search', 'access');
+}
+// Activity Log — field/operational actions, scoped to active mine
+function renderActivityLog() {
+  const m = (state.mines || []).find(x => x.id === state.activeMine);
+  const el = document.getElementById('activity-log-mine');
+  if (el && m) el.textContent = m.name;
+  _renderLogInto('activity-log-tbody', 'activity-log-search', 'field');
+}
+
 function renderAdmin() {
   renderGeologists();
+  renderUsers();
+  renderAuditLog();
   const tbody = document.getElementById('admin-expectations-tbody');
   if (!tbody) return;
   tbody.innerHTML = TASK_NAMES.map(taskName => {
@@ -5716,7 +6935,7 @@ function saveAdminExpectations() {
   renderProduction();
   renderAdmin(); // re-render so the auto-computed rate column refreshes
   persistState();
-  alert('Task expectations saved.');
+  uiAlert('Task expectations saved.');
 }
 
 function renderTaskMetrics() {
@@ -6258,13 +7477,13 @@ function openReadingModal(readingId) {
   document.getElementById('r-well').innerHTML = state.wells.map(w => `<option value="${w.id}">${w.id}</option>`).join('');
 
   if (r) {
-    document.getElementById('r-date').value  = r.date;
-    document.getElementById('r-drill').value = r.drill;
-    document.getElementById('r-well').value  = r.wellId;
-    document.getElementById('r-shift').value = r.shift;
-    document.getElementById('r-depth').value = r.depth;
-    document.getElementById('r-dev').value   = r.deviation;
-    document.getElementById('r-azi').value   = r.azimuth;
+    document.getElementById('r-date').value  = r.date || new Date().toISOString().slice(0,10);
+    document.getElementById('r-drill').value = r.drill || DRILLS[0];
+    document.getElementById('r-well').value  = r.wellId || (state.wells[0]?.id || '');
+    document.getElementById('r-shift').value = r.shift || 'Day';
+    document.getElementById('r-depth').value = r.depth ?? '';
+    document.getElementById('r-dev').value   = r.deviation ?? '';
+    document.getElementById('r-azi').value   = r.azimuth ?? '';
     document.getElementById('r-geo').value   = r.geology || '';
     const parts = (r.by || '').split(' ');
     document.getElementById('r-first').value = parts[0] || '';
@@ -6291,8 +7510,8 @@ function saveReading() {
   const first = (document.getElementById('r-first')?.value || '').trim();
   const last  = (document.getElementById('r-last')?.value || '').trim();
   const by    = [first, last].filter(Boolean).join(' ');
-  if (!date || !drill || !wellId) { alert('Date, drill, and well are required.'); return; }
-  if (!first || !last) { alert('Enter your first and last name to submit this reading.'); return; }
+  if (!date || !drill || !wellId) { uiAlert('Date, drill, and well are required.'); return; }
+  if (!first || !last) { uiAlert('Enter your first and last name to submit this reading.'); return; }
 
   const payload = {
     date,
@@ -6311,12 +7530,14 @@ function saveReading() {
     if (idx !== -1) {
       state.readings[idx] = { ...state.readings[idx], ...payload, updatedAt: new Date().toISOString() };
     }
+    logAudit('EDIT_READING', `Edited reading on ${wellId} (${date}) by ${by}`);
     editingReadingId = null;
   } else {
     state.readings.unshift({
       id: 'R-' + (Math.floor(Math.random() * 90000) + 10000),
       ...payload,
     });
+    logAudit('LOG_READING', `Logged reading on ${wellId} (${date}) by ${by}`);
   }
   closeModal('modal-reading');
   renderReadings();
@@ -6325,10 +7546,12 @@ function saveReading() {
 }
 
 async function deleteReading(readingId) {
+  if (!canDelete()) return denyDelete();
   const r = state.readings.find(x => x.id === readingId);
   if (!r) return;
   if (!(await uiConfirm({ title: 'Delete reading?', message: `This removes the reading on ${r.wellId} from ${r.date}. This cannot be undone.`, okLabel: 'Delete reading', danger: true }))) return;
   state.readings = state.readings.filter(x => x.id !== readingId);
+  logAudit('DELETE_READING', `Deleted reading on ${r.wellId} from ${r.date}`);
   renderReadings();
   renderDrillMetrics();
   persistState();
@@ -6356,23 +7579,30 @@ function renderReadings() {
     if (r.date < cutoffStr) return false;
     return true;
   }).slice(0, 200);
-  tbody.innerHTML = rows.map(r => `
+  tbody.innerHTML = rows.map(r => {
+    const shiftLetter = r.shift ? String(r.shift)[0] : '';
+    const depth = Number(r.depth) || 0;
+    const delta = Number(r.delta) || 0;
+    const dev = Number(r.deviation) || 0;
+    const azi = Number(r.azimuth) || 0;
+    return `
     <tr>
-      <td class="mono">${r.date} <span class="text-dim">${r.shift[0]}</span></td>
-      <td class="mono">${r.drill}</td>
-      <td class="mono" style="color:var(--orange);">${r.wellId}</td>
-      <td class="num text-right">${r.depth.toFixed(1)}</td>
-      <td class="num text-right delta-up">+${r.delta.toFixed(1)}</td>
-      <td class="num text-right">${r.deviation.toFixed(2)}</td>
-      <td class="num text-right">${r.azimuth.toFixed(1)}</td>
+      <td class="mono">${r.date || '—'} <span class="text-dim">${shiftLetter}</span></td>
+      <td class="mono">${r.drill || '—'}</td>
+      <td class="mono" style="color:var(--orange);">${r.wellId || '—'}</td>
+      <td class="num text-right">${depth.toFixed(1)}</td>
+      <td class="num text-right delta-up">${delta >= 0 ? '+' : ''}${delta.toFixed(1)}</td>
+      <td class="num text-right">${dev.toFixed(2)}</td>
+      <td class="num text-right">${azi.toFixed(1)}</td>
       <td style="max-width:320px;font-size:12px;color:var(--ink-2);">${r.geology || '<span class="text-mute">—</span>'}</td>
-      <td class="text-dim">${r.by}</td>
+      <td class="text-dim">${r.by || '—'}</td>
       <td>
-        <button class="btn btn-ghost btn-sm" onclick="openReadingModal('${r.id}')">Edit</button>
-        <button class="btn btn-ghost btn-sm" onclick="deleteReading('${r.id}')" style="color:#c73e1d;">Delete</button>
+        <button class="btn btn-ghost btn-sm op-action" onclick="openReadingModal('${r.id}')">Edit</button>
+        <button class="btn btn-ghost btn-sm op-action" onclick="deleteReading('${r.id}')" style="color:#c73e1d;">Delete</button>
       </td>
     </tr>
-  `).join('') || `<tr><td colspan="10" class="empty">No readings in range</td></tr>`;
+  `;
+  }).join('') || `<tr><td colspan="10" class="empty">No readings in range</td></tr>`;
 }
 ['reading-drill-filter','reading-well-filter','reading-range-filter'].forEach(id => {
   document.getElementById(id)?.addEventListener('change', renderReadings);
@@ -6436,8 +7666,8 @@ function saveMetric() {
   const first = (document.getElementById('m-first')?.value || '').trim();
   const last  = (document.getElementById('m-last')?.value || '').trim();
   const by    = [first, last].filter(Boolean).join(' ');
-  if (!date || !drill || !wellId) { alert('Date, drill, and well are required.'); return; }
-  if (!first || !last) { alert('Enter your first and last name to submit this metric.'); return; }
+  if (!date || !drill || !wellId) { uiAlert('Date, drill, and well are required.'); return; }
+  if (!first || !last) { uiAlert('Enter your first and last name to submit this metric.'); return; }
   const payload = {
     date, drill, wellId,
     depth:     +document.getElementById('m-depth').value || 0,
@@ -6452,6 +7682,7 @@ function saveMetric() {
   if (editingMetricId) {
     const idx = state.drillMetrics.findIndex(x => x.id === editingMetricId);
     if (idx !== -1) state.drillMetrics[idx] = { ...state.drillMetrics[idx], ...payload, updatedAt: new Date().toISOString() };
+    logAudit('EDIT_METRIC', `Edited drill metric on ${payload.wellId} (${payload.date}) by ${by}`);
     editingMetricId = null;
     closeModal('modal-metric');
     renderMetrics(); renderDrillMetrics();
@@ -6462,18 +7693,21 @@ function saveMetric() {
     id: 'M-' + (Math.floor(Math.random() * 90000) + 10000),
     ...payload,
   });
+  logAudit('LOG_METRIC', `Logged drill metric on ${payload.wellId} (${payload.date}) by ${by}`);
   closeModal('modal-metric');
   renderMetrics();
   renderDrillMetrics();
   persistState();
-  alert('Drill metric submitted. Supervisors will see it in the Drill Metrics rollup.');
+  uiAlert('Drill metric submitted. Supervisors will see it in the Drill Metrics rollup.');
 }
 
 async function deleteMetric(metricId) {
+  if (!canDelete()) return denyDelete();
   const m = state.drillMetrics.find(x => x.id === metricId);
   if (!m) return;
   if (!(await uiConfirm({ title: 'Delete drill metric?', message: `This removes the drill metric on ${m.wellId} from ${m.date}. This cannot be undone.`, okLabel: 'Delete metric', danger: true }))) return;
   state.drillMetrics = state.drillMetrics.filter(x => x.id !== metricId);
+  logAudit('DELETE_METRIC', `Deleted drill metric on ${m.wellId} from ${m.date}`);
   renderMetrics();
   renderDrillMetrics();
   persistState();
@@ -6538,7 +7772,7 @@ function handleCsvFile(event) {
   const reader = new FileReader();
   reader.onload = (e) => {
     const raw = parseCsv(String(e.target.result).trim());
-    if (raw.length < 2) { alert('CSV needs a header row and at least one data row.'); return; }
+    if (raw.length < 2) { uiAlert('CSV needs a header row and at least one data row.'); return; }
     const headers = raw[0].map(h => h.trim());
     const rows = raw.slice(1).map(r => {
       const obj = {};
@@ -6637,7 +7871,7 @@ function commitCsvImport() {
   renderMetrics();
   renderDrillMetrics();
   persistState();
-  alert(`Imported ${imported} drill metric ${imported === 1 ? 'row' : 'rows'} from CSV.`);
+  uiAlert(`Imported ${imported} drill metric ${imported === 1 ? 'row' : 'rows'} from CSV.`);
 }
 
 function renderMetrics() {
@@ -6676,8 +7910,8 @@ function renderMetrics() {
       <td style="max-width:240px;font-size:12px;color:var(--ink-2);">${m.geology || '<span class="text-mute">—</span>'}</td>
       <td class="text-dim">${m.by}</td>
       <td>
-        <button class="btn btn-ghost btn-sm" onclick="openMetricModal('${m.id}')">Edit</button>
-        <button class="btn btn-ghost btn-sm" onclick="deleteMetric('${m.id}')" style="color:#c73e1d;">Delete</button>
+        <button class="btn btn-ghost btn-sm op-action" onclick="openMetricModal('${m.id}')">Edit</button>
+        <button class="btn btn-ghost btn-sm op-action" onclick="deleteMetric('${m.id}')" style="color:#c73e1d;">Delete</button>
       </td>
     </tr>
   `).join('') || `<tr><td colspan="11" class="empty">No drill metrics submitted in this range</td></tr>`;
@@ -6730,8 +7964,8 @@ function saveShift() {
   const first = (document.getElementById('s-first')?.value || '').trim();
   const last  = (document.getElementById('s-last')?.value || '').trim();
   const by    = [first, last].filter(Boolean).join(' ');
-  if (!date || !drill || !wellId) { alert('Date, drill, and well are required.'); return; }
-  if (!first || !last) { alert('Enter your first and last name to submit this shift summary.'); return; }
+  if (!date || !drill || !wellId) { uiAlert('Date, drill, and well are required.'); return; }
+  if (!first || !last) { uiAlert('Enter your first and last name to submit this shift summary.'); return; }
   const payload = {
     date,
     shift: document.getElementById('s-shift').value,
@@ -6747,6 +7981,7 @@ function saveShift() {
   if (editingShiftId) {
     const idx = state.shiftSummaries.findIndex(x => x.id === editingShiftId);
     if (idx !== -1) state.shiftSummaries[idx] = { ...state.shiftSummaries[idx], ...payload, updatedAt: new Date().toISOString() };
+    logAudit('EDIT_SHIFT', `Edited ${payload.shift} shift summary on ${wellId} (${date}) by ${by}`);
     editingShiftId = null;
     closeModal('modal-shift');
     renderShifts(); renderDrillMetrics();
@@ -6757,18 +7992,21 @@ function saveShift() {
     id: 'S-' + (Math.floor(Math.random() * 90000) + 10000),
     ...payload,
   });
+  logAudit('LOG_SHIFT', `Logged ${payload.shift} shift summary on ${wellId} (${date}) by ${by}`);
   closeModal('modal-shift');
   renderShifts();
   renderDrillMetrics();
   persistState();
-  alert('Shift summary submitted.');
+  uiAlert('Shift summary submitted.');
 }
 
 async function deleteShift(shiftId) {
+  if (!canDelete()) return denyDelete();
   const s = state.shiftSummaries.find(x => x.id === shiftId);
   if (!s) return;
   if (!(await uiConfirm({ title: 'Delete shift summary?', message: `This removes the ${s.shift} shift summary on ${s.wellId} from ${s.date}. This cannot be undone.`, okLabel: 'Delete summary', danger: true }))) return;
   state.shiftSummaries = state.shiftSummaries.filter(x => x.id !== shiftId);
+  logAudit('DELETE_SHIFT', `Deleted ${s.shift} shift summary on ${s.wellId} from ${s.date}`);
   renderShifts();
   renderDrillMetrics();
   persistState();
@@ -6812,8 +8050,8 @@ function renderShifts() {
         <td style="font-size:12px;">${s.downtimeReason || '<span class="text-mute">—</span>'}</td>
         <td class="text-dim">${s.by}</td>
         <td>
-          <button class="btn btn-ghost btn-sm" onclick="openShiftModal('${s.id}')">Edit</button>
-          <button class="btn btn-ghost btn-sm" onclick="deleteShift('${s.id}')" style="color:#c73e1d;">Delete</button>
+          <button class="btn btn-ghost btn-sm op-action" onclick="openShiftModal('${s.id}')">Edit</button>
+          <button class="btn btn-ghost btn-sm op-action" onclick="deleteShift('${s.id}')" style="color:#c73e1d;">Delete</button>
         </td>
       </tr>
     `;
@@ -7088,19 +8326,25 @@ function renderDashboardTaskHeadline() {
 function renderDashboard() {
   renderDashboardTaskHeadline();
 
-  // Populate the 4 KPI cards from live state
-  const wells = state.wells;
+  // Scope to the active mine + current zone/phase context
+  const wells = activeContextWells();
+  const wellIds = activeContextWellIds();
+  const scopedTasks = state.tasks.filter(t => wellIds.has(t.wellId));
+  const scopedReadings = state.readings.filter(r => wellIds.has(r.wellId));
+  const scopedMetrics  = state.drillMetrics.filter(m => wellIds.has(m.wellId));
+  const scopedShifts   = state.shiftSummaries.filter(s => wellIds.has(s.wellId));
+
   const activeWells = wells.filter(w => w.status === 'Active').length;
   const totalWells = wells.length;
-  const openTasks = state.tasks.filter(t => t.status !== 'Complete').length;
+  const openTasks = scopedTasks.filter(t => t.status !== 'Complete').length;
   const todayKey = new Date().toISOString().slice(0, 10);
-  const logsToday = state.readings.filter(r => r.date === todayKey).length
-                  + state.drillMetrics.filter(m => m.date === todayKey).length
-                  + state.shiftSummaries.filter(s => s.date === todayKey).length;
+  const logsToday = scopedReadings.filter(r => r.date === todayKey).length
+                  + scopedMetrics.filter(m => m.date === todayKey).length
+                  + scopedShifts.filter(s => s.date === todayKey).length;
   // Total drilled this week — sum across Drill PQ entries in the last 7 days
   const today = new Date();
   const weekAgo = new Date(today); weekAgo.setDate(today.getDate() - 7);
-  const totalDrilled = state.tasks
+  const totalDrilled = scopedTasks
     .filter(t => t.task === 'Drill PQ' && new Date(t.date) >= weekAgo)
     .reduce((s, t) => s + (+t.actual || 0), 0);
 
@@ -7124,7 +8368,7 @@ function renderDashboard() {
     }
   }
   const tasksFoot = document.getElementById('kpi-open-tasks-foot');
-  if (tasksFoot) tasksFoot.textContent = openTasks === 0 ? 'No tasks logged' : `${state.tasks.length - openTasks} complete`;
+  if (tasksFoot) tasksFoot.textContent = openTasks === 0 ? 'No tasks logged' : `${scopedTasks.length - openTasks} complete`;
 
   const chart = document.getElementById('week-chart');
   if (chart) {
@@ -7143,16 +8387,17 @@ function renderDashboard() {
   const grid = document.getElementById('stages-grid');
   if (grid) {
     grid.innerHTML = TASK_NAMES.map((name, idx) => {
-      // Empty state — wells.length is 0, so logged and max are both 0.
-      const maxTotal = MAX_UNITS_PER_TASK * state.wells.length;
-      const logged = 0;
+      const maxTotal = MAX_UNITS_PER_TASK * wells.length;
+      let logged = 0;
+      wells.forEach(w => { logged += unitsLoggedForTask(w.id, name); });
+      const pct = maxTotal ? Math.min(100, Math.round((logged / maxTotal) * 100)) : 0;
       return `
         <div class="stage-card">
           <div class="stage-num">Stage ${String(idx+1).padStart(2,'0')}</div>
           <div class="stage-name">${name}</div>
           <div class="stage-metric"><span>Logged</span><strong>${logged} units</strong></div>
           <div class="stage-metric"><span>Maximum</span><strong>${maxTotal} units</strong></div>
-          <div class="progress stage-progress"><div class="progress-fill under" style="width:0%"></div></div>
+          <div class="progress stage-progress"><div class="progress-fill ${pct >= 100 ? '' : 'under'}" style="width:${pct}%"></div></div>
         </div>
       `;
     }).join('');
@@ -7163,45 +8408,17 @@ function renderDashboard() {
    INIT
 ============================================================ */
 function renderPhaseNav() {
-  const phasePages = [
-    { page: 'dashboard',  label: 'Home' },
-    { page: 'work-area',  label: 'Work Area' },
-    { page: 'wells',      label: 'Wells' },
-    { page: 'tasks',      label: 'Tasks' },
-    { page: 'production', label: 'Construction Output' },
-  ];
-  ['a', 'b'].forEach(zoneLower => {
-    const host = document.getElementById('zone-' + zoneLower + '-phases');
-    if (!host) return;
-    const zoneUpper = zoneLower.toUpperCase();
-    host.innerHTML = [1, 2, 3, 4].map(n => {
-      const groupKey = `zone-${zoneLower}-p${n}`;
-      const phaseKey = `${zoneUpper}-P${n}`;
-      const children = phasePages.map(p =>
-        `<div class="nav-item nav-sub3" data-page="${p.page}" data-phase="${phaseKey}">${p.label}</div>`
-      ).join('');
-      return `
-        <div class="nav-item nav-sub2 nav-parent" data-group="${groupKey}" onclick="toggleNavGroup('${groupKey}')">
-          <span class="nav-label">Phase ${n}</span>
-          <span class="nav-chev"><svg viewBox="0 0 24 24" width="10" height="10"><polyline points="6 9 12 15 18 9"/></svg></span>
-        </div>
-        <div class="nav-children" data-group-children="${groupKey}">${children}</div>
-      `;
-    }).join('');
-  });
-  // Wire up click handlers for the newly-injected leaves
-  document.querySelectorAll('[data-group-children^="zone-"] .nav-item[data-page]').forEach(item => {
-    if (item.dataset._wired) return;
-    item.dataset._wired = '1';
-    item.addEventListener('click', () => goto(item.dataset.page, item.dataset.phase));
-  });
+  // Nav is now flat; the Zone/Phase/page hierarchy lives in the context bar.
+  renderContextBar('dashboard');
 }
 
 function renderAll() {
+  renderMineSwitcher();
   renderPhaseNav();
   renderDashboard();
   renderWorkArea();
   renderWells();
+  renderDrillings();
   renderTasks();
   renderProduction();
   renderTaskWellSelect();
@@ -7241,36 +8458,25 @@ document.querySelectorAll('.modal-overlay').forEach(o => {
 
 <!-- Geologist sign-off dialog — required to mark a well complete -->
 <div class="modal-overlay" id="modal-signoff" style="z-index:9999;">
-  <div class="modal" style="max-width:480px;">
+  <div class="modal" style="max-width:560px;">
     <div class="modal-head">
       <div>
-        <span class="page-script">geologist sign-off</span>
-        <div class="modal-title">Mark well complete</div>
+        <span class="page-script">well completion</span>
+        <div class="modal-title">Sign off &amp; complete well</div>
       </div>
       <button class="modal-close" onclick="closeModal('modal-signoff')">✕</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 16px 0;" id="signoff-intro">
-        A well can only be marked Complete with a geologist's sign-off. Select the authorizing geologist.
-      </p>
-      <div class="form-grid">
-        <div class="field full">
-          <label>Geologist *</label>
-          <select id="signoff-geologist" onchange="handleSignoffGeologistChange()">
-            <!-- populated from state.geologists -->
-          </select>
-        </div>
-        <div class="field full" id="signoff-newname-wrap" style="display:none;">
-          <label>New geologist name *</label>
-          <input type="text" id="signoff-newname" placeholder="First and last name" />
-          <div style="font-size:11px;color:var(--ink-dim);margin-top:4px;">This name will be added to the geologist roster.</div>
-        </div>
-        <div class="field full"><label>Sign-off note (optional)</label><textarea id="signoff-note" rows="2" placeholder="Any remarks on completion..."></textarea></div>
+      <p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:0 0 14px 0;" id="signoff-intro"></p>
+      <div id="signoff-roles" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="field full" style="margin-top:14px;">
+        <label>Sign-off note (optional)</label>
+        <textarea id="signoff-note" rows="2" placeholder="Any remarks on your sign-off..."></textarea>
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn btn-ghost" onclick="closeModal('modal-signoff')">Cancel</button>
-      <button class="btn btn-primary" id="signoff-confirm-btn" onclick="confirmWellSignoff()">Sign off &amp; mark complete</button>
+      <button class="btn btn-ghost" onclick="closeModal('modal-signoff')">Close</button>
+      <button class="btn btn-primary" id="signoff-confirm-btn" onclick="addMySignoff()">Add my sign-off</button>
     </div>
   </div>
 </div>
