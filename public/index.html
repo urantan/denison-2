@@ -2171,6 +2171,39 @@
 
     </div>
 
+    <!-- ============ Hydrogeology (CSV import + table) ============ -->
+    <div class="page-view" data-view="hydrogeology">
+      <div class="page-header">
+        <div>
+          <span class="page-script">construction</span>
+          <div class="page-title">Hydrogeology</div>
+          <div class="page-subtitle">Import hydrogeology data from CSV and review it in a table</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary op-action" onclick="document.getElementById('hydro-csv-input').click()">⬆ Import CSV</button>
+          <input type="file" id="hydro-csv-input" accept=".csv,text/csv" style="display:none;" onchange="importHydroCsv(event)" />
+        </div>
+      </div>
+      <div class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">records</span>
+            <div class="panel-title">Hydrogeology records</div>
+            <div class="panel-sub" id="hydro-sub">Import a CSV to populate this table · all columns are preserved</div>
+          </div>
+          <button class="btn btn-ghost btn-sm not-viewer" onclick="clearHydroData()">Clear all</button>
+        </div>
+        <div class="panel-body no-pad">
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead id="hydro-thead"></thead>
+              <tbody id="hydro-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- ============ Production placeholder ============ -->
     <div class="page-view" data-view="production-placeholder">
       <div class="page-header">
@@ -2597,6 +2630,37 @@
           <button class="btn btn-secondary op-action" onclick="document.getElementById('dev-csv-input').click()">⬆ Import CSV</button>
           <input type="file" id="dev-csv-input" accept=".csv,text/csv" style="display:none;" onchange="importDeviationCsv(event)" />
           <button class="btn btn-primary op-action" onclick="openDeviationModal()">+ Add survey log</button>
+        </div>
+      </div>
+
+      <!-- Deviation by drill chart (from readings) -->
+      <div class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">from readings</span>
+            <div class="panel-title">Total deviation by drill</div>
+            <div class="panel-sub" id="dev-chart-sub">Sum of reading deviation (°) per drill · filter by period, well and drill</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="period-toggle" id="dev-period-toggle" style="margin-bottom:14px;">
+            <button class="period-btn active" data-devperiod="day">Daily</button>
+            <button class="period-btn" data-devperiod="week">Weekly</button>
+            <button class="period-btn" data-devperiod="month">Monthly</button>
+            <button class="period-btn" data-devperiod="quarter">Quarterly</button>
+            <button class="period-btn" data-devperiod="year">Yearly</button>
+          </div>
+          <div class="filters" style="margin-bottom:18px;">
+            <div class="filter-group">
+              <label class="filter-label">Well</label>
+              <select id="dev-chart-well" onchange="onDevChartWellChange()"><option value="">All wells</option></select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">Drill</label>
+              <select id="dev-chart-drill" onchange="renderDeviationChart()"><option value="">All drills</option></select>
+            </div>
+          </div>
+          <div id="dev-chart" style="min-height:240px;padding:10px 4px 0;overflow-x:auto;"></div>
         </div>
       </div>
       <div class="panel" style="margin-top:22px;">
@@ -3820,6 +3884,8 @@ let state = {
   costEntries: [],
   deviationSurveys: [],
   deviationColumns: [],
+  hydrogeology: [],
+  hydroColumns: [],
   // === Users registry (granted by admin) ===
   users: [
     { id: 'USR-0001', firstName: 'Maya',   lastName: 'Lambert',    email: 'maya.lambert@denison.ca',    permissions: ['Admin'], accessCode: 'MAYA-2026', jobTitle: 'Well Field Manager',    status: 'Active', grantedBy: 'system', grantedAt: '2026-01-05T09:00:00Z' },
@@ -3937,7 +4003,7 @@ let state = {
    This is a demo affordance — in production, all of this is server-side.
 ============================================================ */
 const STORAGE_KEY = 'denison-ops-v3-state';
-const STORAGE_VERSION = 8; // bump if the shape changes incompatibly (8: viewer login + demo viewer account)
+const STORAGE_VERSION = 9; // bump (9: hydrogeology page + monthly report + day-before hero)
 
 // Load any saved state. If found, REPLACE the seeded defaults (state, wells,
 // tasks, etc.) and overlay any admin config tweaks. If not found, persist
@@ -3976,6 +4042,8 @@ const STORAGE_VERSION = 8; // bump if the shape changes incompatibly (8: viewer 
       state.costEntries    = saved.state.costEntries    || state.costEntries;
       state.deviationSurveys = saved.state.deviationSurveys || state.deviationSurveys;
       state.deviationColumns = saved.state.deviationColumns || state.deviationColumns;
+      state.hydrogeology     = saved.state.hydrogeology     || state.hydrogeology;
+      state.hydroColumns     = saved.state.hydroColumns     || state.hydroColumns;
       state.users          = saved.state.users          || state.users;
       // Safety net: any admin missing a personal access code gets a default,
       // so older saved state can't lock admins out of login.
@@ -4025,6 +4093,8 @@ function persistState() {
         costEntries: state.costEntries,
         deviationSurveys: state.deviationSurveys,
         deviationColumns: state.deviationColumns,
+        hydrogeology: state.hydrogeology,
+        hydroColumns: state.hydroColumns,
         users: state.users,
         auditLog: state.auditLog,
         notifications: state.notifications,
@@ -4307,6 +4377,7 @@ const CONSTRUCTION_PAGES = [
   { page: 'wells',      label: 'Wells' },
   { page: 'tasks',      label: 'Tasks' },
   { page: 'production', label: 'Construction Output' },
+  { page: 'hydrogeology', label: 'Hydrogeology' },
 ];
 function isConstructionPage(page) {
   return CONSTRUCTION_PAGES.some(p => p.page === page) || page === 'well-detail' || page === 'drill-detail';
@@ -4334,6 +4405,7 @@ function goto(page, phase) {
   document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active', v.dataset.view === page));
 
   if (page === 'production')        renderProduction();
+  else if (page === 'hydrogeology') renderHydrogeology();
   else if (page === 'dashboard')    renderDashboard();
   else if (page === 'work-area')    renderWorkArea();
   else if (page === 'wells')        renderWells();
@@ -7447,13 +7519,232 @@ function renderDeviationSurvey() {
       <td class="mono" style="white-space:nowrap;">${(d.completedDate || '—').split(' ')[0]}</td>
       <td style="text-align:right;white-space:nowrap;"><button class="btn btn-ghost btn-sm" onclick="viewDeviationRow('${d.id}')">View all</button></td>
     </tr>`).join('') || `<tr><td colspan="11" class="empty">No survey rows — import a CSV to begin</td></tr>`;
+  renderDeviationChartFilters();
+  renderDeviationChart();
 }
+
+/* ============================================================
+   DEVIATION-BY-DRILL CHART (sourced from readings)
+   Y = total deviation (°), X = drill. Filters: period, well, drill.
+   Selecting a well limits the drill dropdown to that well's drills.
+============================================================ */
+const devChartState = { period: 'day', well: '', drill: '' };
+
+// Readings scoped to the active mine (the Deviation Survey page is mine-wide).
+function devChartReadings() {
+  const mineWells = activeMineWellIds();
+  return (state.readings || []).filter(r => mineWells.has(r.wellId) && r.drill);
+}
+// Distinct drills that appear in a given well's readings (most accurate
+// "drills associated with this well"). Falls back to the well's own drill.
+function drillsForWell(wellId) {
+  const set = new Set();
+  devChartReadings().forEach(r => { if (r.wellId === wellId && r.drill) set.add(r.drill); });
+  const w = (state.wells || []).find(x => x.id === wellId);
+  if (w && w.drill) set.add(w.drill);
+  return [...set].sort();
+}
+function renderDeviationChartFilters() {
+  const wellSel = document.getElementById('dev-chart-well');
+  const drillSel = document.getElementById('dev-chart-drill');
+  if (!wellSel || !drillSel) return;
+  // List every well in the active mine (always populated, even with no readings).
+  const wellIds = activeMineWells().map(w => w.id);
+  wellSel.innerHTML = '<option value="">All wells</option>' + wellIds.map(id => `<option value="${id}" ${devChartState.well === id ? 'selected' : ''}>${id}</option>`).join('');
+  if (devChartState.well && !wellIds.includes(devChartState.well)) devChartState.well = '';
+  populateDevChartDrills();
+}
+// Populate the drill dropdown — all mine drills, or only the selected well's drills.
+function populateDevChartDrills() {
+  const drillSel = document.getElementById('dev-chart-drill');
+  if (!drillSel) return;
+  let drills;
+  if (devChartState.well) {
+    drills = drillsForWell(devChartState.well);
+  } else {
+    // All drills in the active mine.
+    drills = (state.drills || []).filter(d => d.mineId === state.activeMine).map(d => d.id).sort();
+  }
+  if (devChartState.drill && !drills.includes(devChartState.drill)) devChartState.drill = '';
+  drillSel.innerHTML = '<option value="">All drills</option>' + drills.map(d => `<option value="${d}" ${devChartState.drill === d ? 'selected' : ''}>${d}</option>`).join('');
+}
+// When a well is chosen, restrict the drill dropdown to that well's drills.
+function onDevChartWellChange() {
+  devChartState.well = document.getElementById('dev-chart-well').value || '';
+  devChartState.drill = ''; // reset drill — it must belong to the chosen well
+  populateDevChartDrills();
+  renderDeviationChart();
+}
+function renderDeviationChart() {
+  const chart = document.getElementById('dev-chart');
+  const sub = document.getElementById('dev-chart-sub');
+  if (!chart) return;
+  // sync selected drill from the dropdown
+  const drillSel = document.getElementById('dev-chart-drill');
+  if (drillSel) devChartState.drill = drillSel.value || '';
+
+  const period = devChartState.period;
+  const todayKey = bucketKey(new Date().toISOString().slice(0, 10), period);
+
+  // Sum deviation per drill within the CURRENT period bucket, applying filters.
+  const totals = {};
+  devChartReadings().forEach(r => {
+    if (devChartState.well && r.wellId !== devChartState.well) return;
+    if (devChartState.drill && r.drill !== devChartState.drill) return;
+    if (!r.date) return;
+    if (bucketKey(r.date, period) !== todayKey) return; // current period only
+    totals[r.drill] = (totals[r.drill] || 0) + (+r.deviation || 0);
+  });
+
+  const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+  const periodNote = { day: 'today', week: 'this week', month: 'this month', quarter: 'this quarter', year: 'this year' }[period];
+  if (sub) {
+    const scope = [devChartState.well ? `well ${devChartState.well}` : 'all wells', devChartState.drill ? `drill ${devChartState.drill}` : 'all drills'].join(' · ');
+    sub.textContent = `Total deviation (°) per drill · ${periodNote} · ${scope}`;
+  }
+
+  if (!entries.length) {
+    chart.innerHTML = `<div class="trend-empty" style="margin:auto;color:var(--ink-dim);font-size:13px;">No reading deviation for the selected period / filters</div>`;
+    return;
+  }
+
+  // ---- Point graph (scatter): X = drills, Y = total deviation (°) ----
+  const W = Math.max(420, entries.length * 110 + 80);
+  const H = 240;
+  const padL = 48, padR = 20, padT = 16, padB = 46;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxV = Math.max(...entries.map(e => e[1])) * 1.15 || 1;
+  const n = entries.length;
+  const xOf = i => padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1));
+  const yOf = v => padT + plotH - (v / maxV) * plotH;
+
+  // Y gridlines / ticks (5 steps)
+  const ticks = 4;
+  let grid = '';
+  for (let t = 0; t <= ticks; t++) {
+    const val = (maxV / ticks) * t;
+    const y = yOf(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+    grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--ink-dim)">${val.toFixed(maxV < 10 ? 1 : 0)}</text>`;
+  }
+
+  // Points + x labels + value labels
+  const pts = entries.map(([drill, total], i) => {
+    const cx = xOf(i), cy = yOf(total);
+    const color = CHART_PALETTE[i % CHART_PALETTE.length];
+    return `
+      <g>
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${padT + plotH}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45" />
+        <circle cx="${cx}" cy="${cy}" r="6.5" fill="${color}" stroke="white" stroke-width="2">
+          <title>${drill}: ${total.toFixed(2)}°</title>
+        </circle>
+        <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">${total.toFixed(1)}°</text>
+        <text x="${cx}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink-2)">${drill}</text>
+      </g>`;
+  }).join('');
+
+  chart.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="xMinYMid meet" style="overflow:visible;">
+      <text x="12" y="${padT + plotH / 2}" transform="rotate(-90 12 ${padT + plotH / 2})" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-dim)">Total deviation (°)</text>
+      ${grid}
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--ink-2)" stroke-width="1.5" />
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--ink-2)" stroke-width="1.5" />
+      ${pts}
+    </svg>`;
+}
+// Period toggle for the deviation-by-drill chart (scoped to data-devperiod so it
+// doesn't collide with the production page's .period-btn[data-period] toggle).
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('#dev-period-toggle .period-btn');
+  if (!btn) return;
+  devChartState.period = btn.dataset.devperiod || 'day';
+  document.querySelectorAll('#dev-period-toggle .period-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderDeviationChart();
+});
 async function clearDeviationData() {
   if (!canOperate()) return;
   if (!(await uiConfirm({ title: 'Clear all?', message: 'Remove all deviation survey rows for this mine?', okLabel: 'Clear all', danger: true }))) return;
   state.deviationSurveys = (state.deviationSurveys || []).filter(d => d.mineId !== state.activeMine);
   persistState();
   renderDeviationSurvey();
+}
+
+/* ============================================================
+   HYDROGEOLOGY (CSV import + table)
+============================================================ */
+function importHydroCsv(event) {
+  if (!canOperate()) { uiAlert({ title: 'Not permitted', message: 'Viewers cannot import hydrogeology data.' }); return; }
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const rows = parseCsv(String(e.target.result));
+      if (rows.length < 2) { uiAlert({ title: 'Empty file', message: 'No data rows found in the CSV.' }); return; }
+      const header = rows[0].map(h => h.trim());
+      state.hydroColumns = header;
+      let added = 0;
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r.length || r.every(c => (c || '').trim() === '')) continue;
+        const all = {};
+        header.forEach((h, ci) => { all[h] = (r[ci] || '').trim(); });
+        state.hydrogeology.unshift({ id: 'HYD-' + Date.now() + '-' + i, mineId: state.activeMine, all });
+        added++;
+      }
+      logAudit('IMPORT_HYDRO', `Imported ${added} hydrogeology row(s) from ${file.name}`);
+      persistState();
+      renderHydrogeology();
+      uiAlert({ title: 'Import complete', message: `${added} hydrogeology row(s) imported.`, eyebrow: 'success' });
+    } catch (err) {
+      uiAlert({ title: 'Import failed', message: 'Could not parse that CSV. Check the format and try again.' });
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file);
+}
+function renderHydrogeology() {
+  const thead = document.getElementById('hydro-thead');
+  const tbody = document.getElementById('hydro-tbody');
+  const sub   = document.getElementById('hydro-sub');
+  if (!thead || !tbody) return;
+  const rows = (state.hydrogeology || []).filter(h => h.mineId === state.activeMine);
+  const cols = state.hydroColumns || [];
+  if (!rows.length || !cols.length) {
+    thead.innerHTML = '';
+    tbody.innerHTML = `<tr><td class="empty">No hydrogeology data — import a CSV to begin</td></tr>`;
+    if (sub) sub.textContent = 'Import a CSV to populate this table · all columns are preserved';
+    return;
+  }
+  // Show up to the first 8 columns in the table; the rest are in "View all".
+  const shown = cols.slice(0, 8);
+  thead.innerHTML = `<tr>${shown.map(c => `<th>${escapeHtml(c)}</th>`).join('')}<th></th></tr>`;
+  tbody.innerHTML = rows.map(h => `<tr>${shown.map(c => {
+      const v = h.all[c] != null ? String(h.all[c]) : '';
+      return `<td>${v ? escapeHtml(v.slice(0, 40)) : '—'}</td>`;
+    }).join('')}<td style="text-align:right;white-space:nowrap;">${cols.length > 8 ? `<button class="btn btn-ghost btn-sm" onclick="viewHydroRow('${h.id}')">View all</button>` : ''}</td></tr>`
+  ).join('');
+  if (sub) sub.textContent = `${rows.length} row(s) · ${cols.length} column(s) preserved`;
+}
+function viewHydroRow(id) {
+  const h = (state.hydrogeology || []).find(x => x.id === id);
+  if (!h) return;
+  const cols = (state.hydroColumns && state.hydroColumns.length) ? state.hydroColumns : Object.keys(h.all || {});
+  document.getElementById('dev-row-title').textContent = 'Hydrogeology row';
+  document.getElementById('dev-row-tbody').innerHTML = cols.map(c => {
+    const v = h.all[c] != null ? String(h.all[c]) : '';
+    return `<tr><td style="font-weight:600;white-space:nowrap;vertical-align:top;">${escapeHtml(c)}</td><td style="white-space:pre-wrap;">${v ? escapeHtml(v) : '—'}</td></tr>`;
+  }).join('') || '<tr><td colspan="2" class="empty">No columns</td></tr>';
+  openModal('modal-dev-row');
+}
+async function clearHydroData() {
+  if (!canOperate()) return;
+  if (!(await uiConfirm({ title: 'Clear all?', message: 'Remove all hydrogeology rows for this mine?', okLabel: 'Clear all', danger: true }))) return;
+  state.hydrogeology = (state.hydrogeology || []).filter(h => h.mineId !== state.activeMine);
+  persistState();
+  renderHydrogeology();
 }
 
 // Manually add a single deviation survey log (no CSV needed).
