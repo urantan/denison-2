@@ -968,7 +968,8 @@
     font-size: 13px;
   }
   .compare-period-pair.active { display: inline-flex; }
-  .compare-period-pair select {
+  .compare-period-pair select,
+  .compare-period-pair input[type="date"] {
     background: var(--bg);
     border: 1.5px solid var(--border-2);
     color: var(--ink);
@@ -977,6 +978,7 @@
     font-weight: 600;
     border-radius: var(--r-pill);
     outline: none;
+    font-family: var(--font-mono);
   }
   .compare-label-a, .compare-label-b {
     display: inline-flex;
@@ -1413,20 +1415,26 @@
       <div class="field-help" id="login-email-help" style="margin-top:6px;">Sign in with the work email your administrator granted access to.</div>
     </div>
 
-    <div class="field" id="login-code-field" style="display:none;">
-      <label>Admin access code *</label>
-      <input type="password" id="login-code" placeholder="Enter your personal admin code" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()" />
-      <div class="field-help" style="margin-top:6px;">Administrators enter their personal access code as a second step.</div>
+    <div class="field" id="login-code-field">
+      <label>Access code *</label>
+      <input type="password" id="login-code" placeholder="Enter your access code" autocomplete="off" onkeydown="if(event.key==='Enter')doLogin()" />
+      <div class="field-help" style="margin-top:6px;">Enter the access code your administrator gave you.</div>
     </div>
 
     <button class="btn btn-primary btn-block" onclick="doLogin()">Sign in →</button>
+
+    <div style="text-align:center;margin-top:14px;">
+      <a href="#" onclick="enterViewerMode(); return false;" style="font-size:13px;font-weight:600;color:var(--brand-green);text-decoration:none;border-bottom:1px solid transparent;">
+        Continue as viewer (read-only) →
+      </a>
+    </div>
 
     <div class="login-hint">
       <strong>Demo accounts:</strong>
       <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:12px;">
         <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">maya.lambert@denison.ca</code> — Admin · code MAYA-2026</span>
-        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">sara.whitebear@denison.ca</code> — Editor · Asset Geologist</span>
-        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">daniel.cardinal@denison.ca</code> — Editor · Well Field Supervisor</span>
+        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">sara.whitebear@denison.ca</code> — Editor · code SARA-2026</span>
+        <span><code style="background:var(--bg);padding:2px 6px;border-radius:4px;">daniel.cardinal@denison.ca</code> — Editor · code DANIEL-2026</span>
       </div>
     </div>
   </div>
@@ -1462,10 +1470,6 @@
       <div class="mine-switcher">
         <label class="mine-switcher-label">Mine site</label>
         <select id="mine-select" onchange="switchMine(this.value)"></select>
-        <button class="mine-add-btn op-action" onclick="openMineModal()">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          New mine site
-        </button>
       </div>
 
       <nav class="sidebar-nav">
@@ -1481,11 +1485,13 @@
 
         <div class="sidebar-section-label green">field log</div>
         <div class="nav-item" data-page="readings"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span> Readings</div>
-        <div class="nav-item not-viewer" data-page="drill-metrics"><span class="nav-emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span> Drill Metrics</div>
+        <div class="nav-item" data-page="drill-metrics"><span class="nav-emoji"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg></span> Drill Metrics</div>
+        <div class="nav-item" data-page="cost-centre"><span class="nav-emoji"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span> Cost Centre</div>
+        <div class="nav-item" data-page="deviation-survey"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M19 9l-5 5-4-4-3 3"/></svg></span> Deviation Survey</div>
 
         <div class="sidebar-section-label">documents</div>
         <div class="nav-item" data-page="reports"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M8 9h2"/></svg></span> Reports</div>
-        <div class="nav-item not-viewer" data-page="task-expectations"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M3 12a9 9 0 1 0 9-9"/></svg></span> Task Expectations</div>
+        <div class="nav-item" data-page="task-expectations"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M3 12a9 9 0 1 0 9-9"/></svg></span> Task Expectations</div>
 
         <div class="sidebar-section-label">administration</div>
         <div class="nav-item admin-only" data-page="access-log"><span class="nav-emoji"><svg viewBox="0 0 24 24"><path d="M12 1l9 4v6c0 5-3.8 9.4-9 11-5.2-1.6-9-6-9-11V5z"/><path d="M9 12l2 2 4-4"/></svg></span> Access Log</div>
@@ -1495,8 +1501,8 @@
 
       <div class="sidebar-user">
         <div class="user-chip">
-          <div class="user-avatar" id="user-avatar">ML</div>
-          <div class="user-info">
+          <div class="user-avatar" id="user-avatar" onclick="openAccountModal()" style="cursor:pointer;" title="Account settings">ML</div>
+          <div class="user-info" onclick="openAccountModal()" style="cursor:pointer;" title="Account settings">
             <div class="user-name" id="user-name">M. Lambert</div>
             <div class="user-role" id="user-role">Supervisor</div>
           </div>
@@ -1532,10 +1538,10 @@
           <h2>Welcome to the<br/><em style="font-style: normal; color: var(--gold);">Phoenix ISR</em> portal.</h2>
           <p>No tasks have been logged yet. Configure each task's headline metric in <strong>Admin</strong>, then start logging via Tasks / Readings / Drill Metrics.</p>
           <button class="btn btn-secondary" style="background: var(--ink); color: white; border-color: var(--ink);" onclick="viewTodaysPlan()">View today's plan →</button>
-          <button class="btn btn-secondary" style="margin-left:8px;" onclick="quickExportDailyPdf()">Export today's PDF</button>
         </div>
         <div class="hero-card">
           <div id="task-headline-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"></div>
+          <div id="hero-date-for" style="font-size:11px;color:var(--ink-dim);font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;"></div>
           <div class="row-between" style="margin-bottom:14px;">
             <div>
               <div style="font-size:11px;color:var(--ink-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;" id="hero-metric-label">Avg / day this week</div>
@@ -1957,7 +1963,9 @@
           <option value="">All statuses</option>
           <option>Not started</option><option>Ongoing</option><option>Completed</option>
         </select>
-        <select><option>Last 7 days</option><option>Last 30 days</option></select>
+        <select id="task-month-filter">
+          <option value="">All months</option>
+        </select>
       </div>
 
       <div class="tbl-wrap">
@@ -2017,18 +2025,18 @@
         <div class="panel-body" style="padding:18px 24px;">
           <div class="filters" style="margin:0;">
             <div class="filter-group">
-              <label class="filter-label">Period</label>
-              <select id="prod-period-select"></select>
-              <input type="date" id="prod-period-date" style="display:none;" />
-            </div>
-            <div class="filter-group">
               <label class="filter-label">Task</label>
               <select id="prod-task-filter">
-                <option value="">All tasks</option>
                 <option>Survey</option><option>Cellar</option><option>Surface Casing</option>
                 <option>Cement Surface</option><option>Drill PQ</option><option>Cement PQ</option>
                 <option>RIH LD-80</option><option>Cement LD-80</option><option>Pressure Test</option>
                 <option>Well Equipping</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label class="filter-label">Well</label>
+              <select id="prod-well-filter" onchange="prodState.well=this.value; renderProduction();">
+                <option value="">All wells (summed)</option>
               </select>
             </div>
           </div>
@@ -2036,14 +2044,14 @@
         </div>
       </div>
 
-      <div class="kpi-grid">
+      <div class="kpi-grid" id="prod-kpi-grid">
         <div class="kpi orange">
           <div class="kpi-label" id="kpi-avg-label">Average drilled / day</div>
           <div class="kpi-value"><span id="kpi-avg-actual">—</span><span class="kpi-unit">m</span></div>
           <div class="kpi-foot"><span id="kpi-avg-delta">—</span> · target <span id="kpi-avg-expected">—</span> m</div>
         </div>
         <div class="kpi cream">
-          <div class="kpi-label">Expected avg / day</div>
+          <div class="kpi-label" id="kpi-avg-exp-label">Expected avg / day</div>
           <div class="kpi-value"><span id="kpi-avg-expected-2">—</span><span class="kpi-unit">m</span></div>
           <div class="kpi-foot" id="kpi-avg-expected-foot">From planned tasks</div>
         </div>
@@ -2059,7 +2067,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel" id="trend-panel">
         <div class="panel-head">
           <div>
             <span class="page-script">over time</span>
@@ -2077,7 +2085,7 @@
 
       <!-- SINGLE PERIOD VIEW (hidden when comparing) -->
       <div id="prod-single-view">
-        <div class="panel">
+        <div class="panel" id="evao-panel">
           <div class="panel-head">
             <div>
               <span class="page-script">expected vs actual</span>
@@ -2205,15 +2213,18 @@
 
       <!-- READINGS tab -->
       <div class="entry-pane" data-pane="readings">
-        <div class="filters">
-          <select id="reading-drill-filter"><option value="">All drills</option></select>
-          <select id="reading-well-filter"><option value="">All wells</option></select>
-          <select id="reading-range-filter">
-            <option value="7">Last 7 days</option>
-            <option value="30" selected>Last 30 days</option>
-            <option value="90">Last 90 days</option>
-            <option value="365">Last 365 days</option>
-          </select>
+        <div class="filters" style="justify-content:space-between;">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <select id="reading-drill-filter"><option value="">All drills</option></select>
+            <select id="reading-well-filter"><option value="">All wells</option></select>
+            <select id="reading-range-filter">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="365">Last 365 days</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary op-action" onclick="openCsvImport('readings')">⬆ Import CSV</button>
         </div>
         <div class="tbl-wrap">
           <table class="tbl" id="readings-table">
@@ -2246,7 +2257,7 @@
               <option value="365">Last 365 days</option>
             </select>
           </div>
-          <button class="btn btn-secondary op-action" onclick="openCsvImport()">⬆ Import CSV</button>
+          <button class="btn btn-secondary op-action" onclick="openCsvImport('metrics')">⬆ Import CSV</button>
         </div>
         <div class="tbl-wrap">
           <table class="tbl" id="metrics-table">
@@ -2543,6 +2554,73 @@
     </div>
 
     <!-- ============ REPORTS ============ -->
+    <!-- COST CENTRE -->
+    <div class="page-view" data-view="cost-centre">
+      <div class="page-header">
+        <div>
+          <span class="page-script">field log</span>
+          <div class="page-title">Cost Centre</div>
+          <div class="page-subtitle">Track drilling cost by depth and shift · cost per metre across a depth interval</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary op-action" onclick="openCostModal()">+ Add cost entry</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">entries</span>
+            <div class="panel-title">Cost entries</div>
+            <div class="panel-sub">Each entry records a drill, cost/depth, the depth interval worked, and the shift</div>
+          </div>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead>
+              <tr><th>Drill</th><th>Shift</th><th>Start depth (m)</th><th>End depth (m)</th><th>Interval (m)</th><th>Cost / m</th><th>Interval cost</th><th></th></tr>
+            </thead>
+            <tbody id="cost-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVIATION SURVEY -->
+    <div class="page-view" data-view="deviation-survey">
+      <div class="page-header">
+        <div>
+          <span class="page-script">field log</span>
+          <div class="page-title">Deviation Survey</div>
+          <div class="page-subtitle">Import collar / deviation survey data from CSV · hole azimuth, dip and depth</div>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-secondary op-action" onclick="document.getElementById('dev-csv-input').click()">⬆ Import CSV</button>
+          <input type="file" id="dev-csv-input" accept=".csv,text/csv" style="display:none;" onchange="importDeviationCsv(event)" />
+          <button class="btn btn-primary op-action" onclick="openDeviationModal()">+ Add survey log</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">survey rows</span>
+            <div class="panel-title">Deviation survey records</div>
+            <div class="panel-sub">Columns: Hole, Azimuth, Dip, Final/Total depth, Survey method, Zone, dates</div>
+          </div>
+          <button class="btn btn-ghost btn-sm not-viewer" onclick="clearDeviationData()">Clear all</button>
+        </div>
+        <div class="panel-body no-pad">
+          <div style="overflow-x:auto;">
+            <table class="tbl">
+              <thead>
+                <tr><th>Hole</th><th>Azimuth</th><th>Dip</th><th>Final depth</th><th>Total depth</th><th>Survey method</th><th>Zone</th><th>Hole type</th><th>Start date</th><th>Completed</th><th></th></tr>
+              </thead>
+              <tbody id="dev-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="page-view" data-view="reports">
       <div class="page-header">
         <div>
@@ -2553,7 +2631,7 @@
       </div>
 
       <!-- Generate a new report -->
-      <div class="panel" style="margin-bottom:18px;">
+      <div class="panel not-viewer" style="margin-bottom:18px;">
         <div class="panel-head">
           <div>
             <span class="page-script">generate</span>
@@ -2569,6 +2647,7 @@
               <select id="rep-type" onchange="renderReportScopeInputs(); renderReportCustomization();">
                 <option value="daily">Daily report</option>
                 <option value="weekly">Weekly report</option>
+                <option value="monthly">Monthly report</option>
                 <option value="signoff">Well sign-off sheet</option>
                 <option value="construction">Construction Output snapshot</option>
               </select>
@@ -2707,6 +2786,8 @@
                 <th>Unit</th>
                 <th>Headline metric</th>
                 <th>Total target</th>
+                <th>Wells needed</th>
+                <th>Per-well target</th>
                 <th>Expected rate</th>
               </tr>
             </thead>
@@ -2726,6 +2807,61 @@
           <span class="page-script">configuration</span>
           <div class="page-title">Admin</div>
           <div class="page-subtitle">Grant, edit, and revoke platform access · manage who can use the system</div>
+        </div>
+      </div>
+
+      <!-- Mine site management (admin only) -->
+      <div class="panel admin-only" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">field setup</span>
+            <div class="panel-title">Mine sites</div>
+            <div class="panel-sub">Create and manage mine sites · each mine has its own wells, drills, tasks, readings and metrics</div>
+          </div>
+          <button class="btn btn-primary" onclick="openMineModal()">+ New mine site</button>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead>
+              <tr><th>Mine site</th><th>Project</th><th>Wells</th><th>Drills</th><th></th></tr>
+            </thead>
+            <tbody id="admin-mines-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Zones & Phases management (admin only) -->
+      <div class="panel admin-only" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">field setup</span>
+            <div class="panel-title">Zones</div>
+            <div class="panel-sub">Create, edit and remove zones · used across Construction, Drilling and filters</div>
+          </div>
+          <button class="btn btn-primary" onclick="openZoneModal()">+ New zone</button>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Name</th><th></th></tr></thead>
+            <tbody id="admin-zones-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel admin-only" style="margin-top:22px;">
+        <div class="panel-head">
+          <div>
+            <span class="page-script">field setup</span>
+            <div class="panel-title">Phases</div>
+            <div class="panel-sub">Create, edit and remove phases · used across Construction context</div>
+          </div>
+          <button class="btn btn-primary" onclick="openPhaseModal()">+ New phase</button>
+        </div>
+        <div class="panel-body no-pad">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Name</th><th></th></tr></thead>
+            <tbody id="admin-phases-tbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -2799,6 +2935,14 @@
         <label>Job title <span style="color:var(--ink-mute);font-weight:400;">(determines sign-off role)</span></label>
         <select id="u-jobtitle"></select>
       </div>
+      <div class="field">
+        <label>Access code <span style="color:var(--ink-mute);font-weight:400;" id="u-code-hint">(required to sign in)</span></label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="u-accesscode" placeholder="Create or generate a code" style="flex:1;font-family:var(--font-mono);" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="generateAccessCode()">Generate</button>
+        </div>
+        <div class="field-help" id="u-code-action-help" style="margin-top:6px;">This person enters this code along with their email to sign in.</div>
+      </div>
       <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
         On grant, an access-notification email is sent to the employee (simulated in this prototype) and the action is recorded in the audit log.
       </div>
@@ -2830,6 +2974,187 @@
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeModal('modal-mine')">Cancel</button>
       <button class="btn btn-primary" onclick="saveMine()">Create mine</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create / edit zone -->
+<div class="modal-overlay" id="modal-zone">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script" id="zone-modal-eyebrow">new zone</span>
+        <div class="modal-title" id="zone-modal-title">Create a zone</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-zone')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="zone-edit-id" />
+      <div class="field"><label>Zone ID *</label><input type="text" id="zone-id" maxlength="4" placeholder="e.g. C" /></div>
+      <div class="field"><label>Display name *</label><input type="text" id="zone-name" placeholder="e.g. Zone C" /></div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
+        The ID is used internally (kept short, e.g. a single letter). The display name shows in dropdowns and context bars.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-zone')">Cancel</button>
+      <button class="btn btn-primary" id="zone-save-btn" onclick="saveZone()">Create zone</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create / edit phase -->
+<div class="modal-overlay" id="modal-phase">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script" id="phase-modal-eyebrow">new phase</span>
+        <div class="modal-title" id="phase-modal-title">Create a phase</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-phase')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="phase-edit-id" />
+      <div class="field"><label>Phase ID *</label><input type="text" id="phase-id" maxlength="4" placeholder="e.g. 5" /></div>
+      <div class="field"><label>Display name *</label><input type="text" id="phase-name" placeholder="e.g. Phase 5" /></div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
+        The ID is used internally (kept short). The display name shows in the Construction context bar.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-phase')">Cancel</button>
+      <button class="btn btn-primary" id="phase-save-btn" onclick="savePhase()">Create phase</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add cost-centre entry -->
+<div class="modal-overlay" id="modal-cost">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">cost centre</span>
+        <div class="modal-title">Add cost entry</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-cost')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>Drill *</label><select id="cost-drill"></select></div>
+        <div class="field"><label>Shift *</label>
+          <select id="cost-shift">
+            <option value="Day">Day</option>
+            <option value="Night">Night</option>
+          </select>
+        </div>
+        <div class="field"><label>Cost / depth ($/m) *</label><input type="number" id="cost-rate" min="0" step="0.01" placeholder="e.g. 320" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Starting depth (m) *</label><input type="number" id="cost-start" min="0" step="0.1" placeholder="e.g. 0" /></div>
+        <div class="field"><label>Ending depth (m) *</label><input type="number" id="cost-end" min="0" step="0.1" placeholder="e.g. 120" /></div>
+        <div class="field"><label>Date</label><input type="date" id="cost-date" /></div>
+      </div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
+        Interval = ending − starting depth. Interval cost = interval × cost/depth. Computed automatically.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-cost')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCost()">Add entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- My account: change my own access code -->
+<div class="modal-overlay" id="modal-account">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">my account</span>
+        <div class="modal-title">Account settings</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-account')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label>Signed in as</label><input type="text" id="acct-email" readonly disabled style="background:var(--cream-pill);" /></div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-dim);font-weight:700;margin:18px 0 10px;">Change access code</div>
+      <div class="field"><label>Current access code *</label><input type="password" id="acct-current" placeholder="Enter your current code" autocomplete="off" /></div>
+      <div class="field">
+        <label>New access code *</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="acct-new" placeholder="Choose or generate a code" autocomplete="off" style="flex:1;font-family:var(--font-mono);" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="generateMyAccessCode()">Generate</button>
+        </div>
+      </div>
+      <div class="field"><label>Confirm new code *</label><input type="text" id="acct-confirm" placeholder="Re-enter the new code" autocomplete="off" style="font-family:var(--font-mono);" /></div>
+      <div style="margin-top:6px;padding:11px 14px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--r-md);font-size:12px;color:var(--ink-2);">
+        You'll use the new code (with your work email) the next time you sign in.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-account')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveMyAccessCode()">Update code</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add a deviation survey log manually -->
+<div class="modal-overlay" id="modal-dev-log">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">deviation survey</span>
+        <div class="modal-title">Add survey log</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-dev-log')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>Hole / well *</label><input type="text" id="dl-hole" placeholder="e.g. WR-A-047" /></div>
+        <div class="field"><label>Zone</label><select id="dl-zone"></select></div>
+        <div class="field"><label>Survey method</label><input type="text" id="dl-method" placeholder="e.g. DGPS" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Azimuth (°)</label><input type="number" id="dl-azimuth" step="0.01" placeholder="e.g. 282.10" /></div>
+        <div class="field"><label>Dip (°)</label><input type="number" id="dl-dip" step="0.01" placeholder="e.g. -74.80" /></div>
+        <div class="field"><label>Hole type</label><input type="text" id="dl-holetype" placeholder="e.g. DDH" /></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Final depth (m)</label><input type="number" id="dl-final" step="0.01" placeholder="e.g. 749.30" /></div>
+        <div class="field"><label>Total depth (m)</label><input type="number" id="dl-total" step="0.01" placeholder="e.g. 749.30" /></div>
+        <div class="field"></div>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Start date</label><input type="date" id="dl-start" /></div>
+        <div class="field"><label>Completed date</label><input type="date" id="dl-completed" /></div>
+        <div class="field"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-dev-log')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDeviationLog()">Add survey log</button>
+    </div>
+  </div>
+</div>
+
+<!-- Deviation survey: full row (all columns) -->
+<div class="modal-overlay" id="modal-dev-row">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head">
+      <div>
+        <span class="page-script">deviation survey</span>
+        <div class="modal-title" id="dev-row-title">Survey row</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal-dev-row')">✕</button>
+    </div>
+    <div class="modal-body" style="max-height:60vh;overflow-y:auto;">
+      <table class="tbl" style="font-size:12px;">
+        <thead><tr><th>Column</th><th>Value</th></tr></thead>
+        <tbody id="dev-row-tbody"></tbody>
+      </table>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-primary" onclick="closeModal('modal-dev-row')">Close</button>
     </div>
   </div>
 </div>
@@ -2907,9 +3232,7 @@
       <div class="form-grid">
         <div class="field"><label>Work ID</label><input type="text" id="new-work" placeholder="WR" maxlength="6" /></div>
         <div class="field"><label>Zone</label>
-          <select id="new-zone">
-            <option>A</option><option>B</option><option>C</option><option>D</option>
-          </select>
+          <select id="new-zone"></select>
         </div>
         <div class="field"><label>Location</label><input type="text" id="new-loc" placeholder="047" maxlength="6" /></div>
       </div>
@@ -2926,6 +3249,15 @@
           </select>
         </div>
         <div class="field">
+          <label>Well angle type</label>
+          <select id="new-angle">
+            <option value="Vertical" selected>Vertical</option>
+            <option value="Deviated">Deviated</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
           <label>Status</label>
           <select id="new-status">
             <option value="Pending">Pending</option>
@@ -2933,14 +3265,16 @@
             <option value="Complete">Complete</option>
           </select>
         </div>
-      </div>
-      <div class="form-grid">
         <div class="field">
           <label>Drill ID</label>
           <select id="new-drill"></select>
         </div>
+        <div class="field"></div>
+      </div>
+      <div class="form-grid">
         <div class="field"><label>First name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="new-first" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
         <div class="field"><label>Last name <span style="color:var(--ink-mute);font-weight:400;">(signature)</span></label><input type="text" id="new-last" placeholder="—" readonly disabled style="background:var(--cream-pill);" /></div>
+        <div class="field"></div>
       </div>
       <div class="field"><label>Geologist notes</label><textarea id="new-notes" rows="2" placeholder="Site conditions, permit notes..."></textarea></div>
     </div>
@@ -3061,12 +3395,12 @@
     <div class="modal-head">
       <div>
         <span class="page-script">bulk import</span>
-        <div class="modal-title">Import drill metrics from CSV</div>
+        <div class="modal-title" id="csv-modal-title">Import drill metrics from CSV</div>
       </div>
       <button class="modal-close" onclick="closeModal('modal-csv')">✕</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px;">
+      <p style="font-size:13px;color:var(--ink-2);margin-bottom:14px;" id="csv-modal-desc">
         Upload a CSV with one row per drill metric. Expected columns:
         <code style="font-family:var(--font-mono);font-size:11px;background:var(--surface);padding:2px 6px;border-radius:4px;">well_id, drill_id, date, depth, deviation, azimuth, northing, easting, collar, geology</code>.
         Column names are matched loosely (case-insensitive). You can remap any column below after selecting a file.
@@ -3264,6 +3598,26 @@ const HEADLINE_METRICS = {
     computeDaily: (taskName, dateKey) =>
       +(state.tasks.filter(t => t.task === taskName && t.date === dateKey).reduce((s, t) => s + (t.actual || 0), 0)).toFixed(1),
   },
+  total_completed: {
+    label: 'Total completed',
+    unit: '',
+    // Count of entries marked Complete for this task (across all wells).
+    compute: (taskName) =>
+      state.tasks.filter(t => t.task === taskName && t.status === 'Complete').length,
+    // Daily slice = entries completed (status Complete) on that day
+    computeDaily: (taskName, dateKey) =>
+      state.tasks.filter(t => t.task === taskName && t.status === 'Complete' && t.date === dateKey).length,
+  },
+  total_depth: {
+    label: 'Total depth',
+    unit: 'm',
+    // Sum of drill-reading depths (the depth drilled). Readings aren't tagged by
+    // task, so this reflects total metres for the drilling program.
+    compute: () =>
+      +(state.readings.reduce((s, r) => s + (Number(r.depth) || 0), 0)).toFixed(1),
+    computeDaily: (taskName, dateKey) =>
+      +(state.readings.filter(r => r.date === dateKey).reduce((s, r) => s + (Number(r.depth) || 0), 0)).toFixed(1),
+  },
   total_minutes_today: {
     label: 'Total minutes today',
     unit: 'min',
@@ -3282,16 +3636,16 @@ const HEADLINE_METRICS = {
 
 // Each task picks ONE headline metric for the dashboard quick view.
 window.TASK_HEADLINE_METRIC = {
-  'Survey':         'count_week',
-  'Cellar':         'completed_wells',
-  'Surface Casing': 'completed_wells',
-  'Cement Surface': 'avg_duration',
-  'Drill PQ':       'total_actual',
-  'Cement PQ':      'avg_duration',
-  'RIH LD-80':      'completed_wells',
-  'Cement LD-80':   'avg_duration',
-  'Pressure Test':  'total_minutes_today',
-  'Well Equipping': 'remaining_wells',
+  'Survey':         'count_total',      // total surveyed (count of entries)
+  'Cellar':         'count_total',      // total cellars (count of entries)
+  'Surface Casing': 'total_depth',      // total Depth (m)
+  'Cement Surface': 'total_completed',  // total completed (by status)
+  'Drill PQ':       'total_depth',      // drill Depth (m) total
+  'Cement PQ':      'total_completed',  // total completed (by status)
+  'RIH LD-80':      'total_completed',  // total completed (by status)
+  'Cement LD-80':   'total_completed',  // total completed (by status)
+  'Pressure Test':  'total_completed',  // total completed (by status)
+  'Well Equipping': 'total_completed',  // total completed (by status)
 };
 
 // Per-task total target — how many units of work need to be completed across
@@ -3310,6 +3664,27 @@ window.TASK_TOTAL_TARGET = {
   'Pressure Test':  66,
   'Well Equipping': 66,
 };
+
+// Per-task TOTAL WELLS NEEDED — how many wells the total target spans. The
+// per-well expected target = TASK_TOTAL_TARGET ÷ TASK_WELLS_NEEDED. Admin-editable.
+window.TASK_WELLS_NEEDED = {
+  'Survey':         66,
+  'Cellar':         66,
+  'Surface Casing': 66,
+  'Cement Surface': 66,
+  'Drill PQ':       66,
+  'Cement PQ':      66,
+  'RIH LD-80':      66,
+  'Cement LD-80':   66,
+  'Pressure Test':  66,
+  'Well Equipping': 66,
+};
+// Expected per single well = total target ÷ wells needed.
+function perWellTarget(taskName) {
+  const total = +window.TASK_TOTAL_TARGET[taskName] || 0;
+  const wells = +window.TASK_WELLS_NEEDED[taskName] || 0;
+  return wells > 0 ? +(total / wells).toFixed(2) : 0;
+}
 
 // Per-task expected target value for the headline metric (single-number snapshot).
 // This is the manual override admin can set if they don't want to use the
@@ -3357,8 +3732,10 @@ function taskDeadline(taskName) {
 //   daily_rate     = total_target / work_window
 //   period_rate    = daily_rate × period_length_in_days
 // Returns 0 if the start date or duration is missing.
-function periodTargetForTask(taskName, period) {
-  const total = +window.TASK_TOTAL_TARGET[taskName] || 0;
+function periodTargetForTask(taskName, period, perWell) {
+  // When perWell is true, use the per-well target (total ÷ wells needed) so the
+  // expected reflects a single well rather than the whole campaign.
+  const total = perWell ? perWellTarget(taskName) : (+window.TASK_TOTAL_TARGET[taskName] || 0);
   const exp = window.TASK_EXPECTATIONS[taskName] || {};
   if (!exp.start || total === 0) return 0;
   const workWindow = Math.max(1, taskDurationInDays(taskName));
@@ -3380,8 +3757,12 @@ const PERMISSION_LEVELS = ['Admin', 'Editor', 'Viewer'];
 const JOB_TITLES = ['Asset Geologist', 'Well Field Supervisor', 'Well Field Manager'];
 // The 3 distinct job titles that must each sign off to complete a well
 const SIGNOFF_ROLES = ['Asset Geologist', 'Well Field Supervisor', 'Well Field Manager'];
-// Selectable zones
-const ZONES = ['A', 'B', 'C', 'D'];
+// Selectable zones & phases now come from state (admin-managed). These helpers
+// return the current id lists so existing call sites keep working.
+function zoneIds()  { return (state.zones  || []).map(z => z.id); }
+function phaseIds()  { return (state.phases || []).map(p => p.id); }
+function zoneName(id)  { const z = (state.zones  || []).find(z => z.id === id); return z ? z.name : `Zone ${id}`; }
+function phaseName(id) { const p = (state.phases || []).find(p => p.id === id); return p ? p.name : `Phase ${id}`; }
 // Drill reference data
 const DRILL_STATUSES = ['Active', 'Idle', 'Maintenance', 'Down', 'Moving'];
 const DRILL_TYPES = ['Diamond Core', 'RC (Reverse Circulation)', 'Sonic', 'Auger', 'Rotary'];
@@ -3432,11 +3813,18 @@ let state = {
     { id: 'MINE-GRY', name: 'Gryphon', sub: 'Wheeler River' },
   ],
   activeMine: 'MINE-PHX',
+  // === Admin-managed zones and phases (CRUD in Admin). Zone C & D removed. ===
+  zones:  [ { id: 'A', name: 'Zone A' }, { id: 'B', name: 'Zone B' } ],
+  phases: [ { id: '1', name: 'Phase 1' }, { id: '2', name: 'Phase 2' }, { id: '3', name: 'Phase 3' }, { id: '4', name: 'Phase 4' } ],
+  // === Cost centre entries & deviation survey rows (per mine) ===
+  costEntries: [],
+  deviationSurveys: [],
+  deviationColumns: [],
   // === Users registry (granted by admin) ===
   users: [
     { id: 'USR-0001', firstName: 'Maya',   lastName: 'Lambert',    email: 'maya.lambert@denison.ca',    permissions: ['Admin'], accessCode: 'MAYA-2026', jobTitle: 'Well Field Manager',    status: 'Active', grantedBy: 'system', grantedAt: '2026-01-05T09:00:00Z' },
-    { id: 'USR-0002', firstName: 'Sara',   lastName: 'Whitebear',  email: 'sara.whitebear@denison.ca',  permissions: ['Editor'], jobTitle: 'Asset Geologist',       status: 'Active', grantedBy: 'maya.lambert@denison.ca', grantedAt: '2026-01-06T10:30:00Z' },
-    { id: 'USR-0003', firstName: 'Daniel', lastName: 'Cardinal',   email: 'daniel.cardinal@denison.ca', permissions: ['Editor'], jobTitle: 'Well Field Supervisor', status: 'Active', grantedBy: 'maya.lambert@denison.ca', grantedAt: '2026-01-06T10:32:00Z' },
+    { id: 'USR-0002', firstName: 'Sara',   lastName: 'Whitebear',  email: 'sara.whitebear@denison.ca',  permissions: ['Editor'], accessCode: 'SARA-2026', jobTitle: 'Asset Geologist',       status: 'Active', grantedBy: 'maya.lambert@denison.ca', grantedAt: '2026-01-06T10:30:00Z' },
+    { id: 'USR-0003', firstName: 'Daniel', lastName: 'Cardinal',   email: 'daniel.cardinal@denison.ca', permissions: ['Editor'], accessCode: 'DANIEL-2026', jobTitle: 'Well Field Supervisor', status: 'Active', grantedBy: 'maya.lambert@denison.ca', grantedAt: '2026-01-06T10:32:00Z' },
   ],
   // === Audit log: every admin action ===
   auditLog: [
@@ -3484,8 +3872,14 @@ let state = {
   geologists: ['Sara Whitebear', 'Daniel Cardinal', 'Priya Mehta'],
 };
 
-// === seed tasks: one Complete entry per (well × task category) = 9 × 10 = 90 ===
+// === seed tasks: DISABLED — the app starts with no logged task entries. ===
+// (Wells, users, drills and mines remain seeded so the portal is navigable and
+//  new data can be logged against real wells.) To restore demo data, re-enable
+//  the loop below.
 (function seedTasks() {
+  state.tasks = [];
+  return;
+  /* eslint-disable no-unreachable */
   let id = 1000;
   // For each well, walk the 10 task categories in their natural execution order.
   // Use each task's TASK_EXPECTATIONS window so dates are realistic and the
@@ -3543,7 +3937,7 @@ let state = {
    This is a demo affordance — in production, all of this is server-side.
 ============================================================ */
 const STORAGE_KEY = 'denison-ops-v3-state';
-const STORAGE_VERSION = 4; // bump if the shape changes incompatibly
+const STORAGE_VERSION = 8; // bump if the shape changes incompatibly (8: viewer login + demo viewer account)
 
 // Load any saved state. If found, REPLACE the seeded defaults (state, wells,
 // tasks, etc.) and overlay any admin config tweaks. If not found, persist
@@ -3577,6 +3971,11 @@ const STORAGE_VERSION = 4; // bump if the shape changes incompatibly
       state.geologists     = saved.state.geologists     || state.geologists;
       state.mines          = saved.state.mines          || state.mines;
       state.activeMine     = saved.state.activeMine     || state.activeMine;
+      state.zones          = saved.state.zones          || state.zones;
+      state.phases         = saved.state.phases         || state.phases;
+      state.costEntries    = saved.state.costEntries    || state.costEntries;
+      state.deviationSurveys = saved.state.deviationSurveys || state.deviationSurveys;
+      state.deviationColumns = saved.state.deviationColumns || state.deviationColumns;
       state.users          = saved.state.users          || state.users;
       // Safety net: any admin missing a personal access code gets a default,
       // so older saved state can't lock admins out of login.
@@ -3598,6 +3997,7 @@ const STORAGE_VERSION = 4; // bump if the shape changes incompatibly
       if (saved.config.TASK_EXPECTATIONS)    Object.assign(window.TASK_EXPECTATIONS, saved.config.TASK_EXPECTATIONS);
       if (saved.config.TASK_HEADLINE_METRIC) Object.assign(window.TASK_HEADLINE_METRIC, saved.config.TASK_HEADLINE_METRIC);
       if (saved.config.TASK_TOTAL_TARGET)    Object.assign(window.TASK_TOTAL_TARGET, saved.config.TASK_TOTAL_TARGET);
+      if (saved.config.TASK_WELLS_NEEDED)    Object.assign(window.TASK_WELLS_NEEDED, saved.config.TASK_WELLS_NEEDED);
       if (saved.config.TASK_EXPECTED_VALUE)  Object.assign(window.TASK_EXPECTED_VALUE, saved.config.TASK_EXPECTED_VALUE);
     }
   } catch (e) {
@@ -3620,6 +4020,11 @@ function persistState() {
         geologists: state.geologists,
         mines: state.mines,
         activeMine: state.activeMine,
+        zones: state.zones,
+        phases: state.phases,
+        costEntries: state.costEntries,
+        deviationSurveys: state.deviationSurveys,
+        deviationColumns: state.deviationColumns,
         users: state.users,
         auditLog: state.auditLog,
         notifications: state.notifications,
@@ -3630,6 +4035,7 @@ function persistState() {
         TASK_EXPECTATIONS:    window.TASK_EXPECTATIONS,
         TASK_HEADLINE_METRIC: window.TASK_HEADLINE_METRIC,
         TASK_TOTAL_TARGET:    window.TASK_TOTAL_TARGET,
+        TASK_WELLS_NEEDED:    window.TASK_WELLS_NEEDED,
         TASK_EXPECTED_VALUE:  window.TASK_EXPECTED_VALUE,
       },
     };
@@ -3643,6 +4049,53 @@ function persistState() {
 let _logSeq = 100;
 function currentUserEmail() {
   return (state.user && state.user.email) ? state.user.email : 'system';
+}
+
+// Self-service account settings — any signed-in person (employee or admin) can
+// change their OWN access code here. Requires confirming the current code.
+function openAccountModal() {
+  const email = currentUserEmail();
+  if (state.role === 'viewer' && (!email || email === 'system')) {
+    uiAlert({ title: 'Read-only viewer', message: 'You are browsing as a read-only viewer. Sign in with an account to manage an access code.' });
+    return;
+  }
+  if (!email || email === 'system') { uiAlert({ title: 'Not signed in', message: 'No account is signed in.' }); return; }
+  document.getElementById('acct-email').value = email;
+  document.getElementById('acct-current').value = '';
+  document.getElementById('acct-new').value = '';
+  document.getElementById('acct-confirm').value = '';
+  openModal('modal-account');
+}
+// Generate a fresh code for the signed-in person and fill both new + confirm.
+function generateMyAccessCode() {
+  const first = (state.user?.firstName || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const base = first || (currentUserEmail().split('@')[0] || 'USER').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const suffix = Math.floor(1000 + Math.random() * 9000);
+  const code = `${base}-${suffix}`;
+  document.getElementById('acct-new').value = code;
+  document.getElementById('acct-confirm').value = code;
+}
+
+function saveMyAccessCode() {
+  const email = currentUserEmail();
+  const u = (state.users || []).find(x => (x.email || '').toLowerCase() === (email || '').toLowerCase());
+  if (!u) { uiAlert({ title: 'Account not found', message: 'Could not locate your account record.' }); return; }
+  const current = (document.getElementById('acct-current').value || '').trim();
+  const next    = (document.getElementById('acct-new').value || '').trim();
+  const confirm = (document.getElementById('acct-confirm').value || '').trim();
+  // If a code already exists, the current one must match. (If none set, allow setting one.)
+  if (u.accessCode && current !== u.accessCode) {
+    uiAlert({ title: 'Current code incorrect', message: 'The current access code you entered does not match.' });
+    return;
+  }
+  if (!next) { uiAlert({ title: 'New code required', message: 'Enter a new access code.' }); return; }
+  if (next !== confirm) { uiAlert({ title: "Codes don't match", message: 'The new code and its confirmation are different.' }); return; }
+  if (next === u.accessCode) { uiAlert({ title: 'Same code', message: 'The new code is the same as your current one.' }); return; }
+  u.accessCode = next;
+  logAudit('CHANGE_OWN_CODE', `${email} changed their own access code`);
+  closeModal('modal-account');
+  persistState();
+  uiAlert({ title: 'Access code updated', message: 'Use your new code the next time you sign in.', eyebrow: 'success' });
 }
 // Capability guards (defense-in-depth alongside the CSS gating).
 function isAdminTier()  { return state.role === 'admin'; }
@@ -3718,16 +4171,30 @@ function setLoginRole(role) {
   loginRole = role;
   document.getElementById('login-tab-employee').classList.toggle('active', role === 'employee');
   document.getElementById('login-tab-admin').classList.toggle('active', role === 'admin');
-  document.getElementById('login-code-field').style.display = role === 'admin' ? '' : 'none';
+  // Access code is required for all roles.
+  document.getElementById('login-code-field').style.display = '';
+  const codeLabel = document.querySelector('#login-code-field label');
+  const codeInput = document.getElementById('login-code');
+  if (codeLabel) codeLabel.textContent = role === 'admin' ? 'Admin access code *' : 'Access code *';
+  if (codeInput) codeInput.placeholder = role === 'admin' ? 'Enter your personal admin code' : 'Enter your access code';
   const help = document.getElementById('login-email-help');
   if (help) help.textContent = role === 'admin'
     ? 'Administrators sign in with their work email and personal access code.'
-    : 'Sign in with the work email your administrator granted access to.';
+    : 'Sign in with the work email and access code your administrator gave you.';
 }
 
 // Kept for the email input handler — no longer reveals the code field on its own
 // (the Admin tab controls that now), so this is a harmless no-op hook.
 function onLoginEmailInput() {}
+
+// "Continue as viewer" link — enters the app in read-only mode with no account
+// or access code. Viewers can see every page but cannot edit anything.
+function enterViewerMode() {
+  enterApp({
+    id: 'VIEWER', firstName: 'Read-only', lastName: 'Viewer', email: '',
+    permissions: ['Viewer'], tier: 'viewer', jobTitle: 'Viewer',
+  });
+}
 
 // Enter the app as a resolved user object {tier, name, firstName, lastName, email, perms, jobTitle, id}
 function enterApp(u) {
@@ -3789,6 +4256,14 @@ function doLogin() {
     // Employee tab — admins must use the Admin tab
     if (isAdmin) {
       uiAlert({ title: 'Use the Admin tab', message: 'This email belongs to an administrator. Switch to the Admin tab and enter your access code.' });
+      return;
+    }
+    // Employees now also require an access code.
+    const code = (document.getElementById('login-code').value || '').trim();
+    if (!code) { uiAlert({ title: 'Access code required', message: 'Enter the access code your administrator gave you.' }); return; }
+    if (!u.accessCode) { uiAlert({ title: 'No access code set', message: 'No access code has been set for this account yet. Ask your administrator to create one.' }); return; }
+    if (code !== u.accessCode) {
+      uiAlert({ title: 'Invalid access code', message: 'That access code does not match this account.' });
       return;
     }
   }
@@ -3866,6 +4341,8 @@ function goto(page, phase) {
   else if (page === 'drill-detail') renderDrillDetail();
   else if (page === 'tasks')        { renderTaskWellSelect(); renderTasks(); }
   else if (page === 'reports')      renderReports();
+  else if (page === 'cost-centre')  renderCostCentre();
+  else if (page === 'deviation-survey') renderDeviationSurvey();
   else if (page === 'access-log')   renderAccessLog();
   else if (page === 'activity-log') renderActivityLog();
   else if (page === 'task-expectations') renderAdmin();
@@ -3883,9 +4360,9 @@ function renderContextBar(activePageKey) {
   const curZone  = (activePhase || 'A-P1').split('-P')[0];
   const curPhase = (activePhase || 'A-P1').split('-P')[1] || '1';
 
-  // Populate zones + phases (every time, cheap)
-  zoneSel.innerHTML  = ZONES.map(z => `<option value="${z}" ${z === curZone ? 'selected' : ''}>Zone ${z}</option>`).join('');
-  phaseSel.innerHTML = [1,2,3,4].map(n => `<option value="${n}" ${String(n) === String(curPhase) ? 'selected' : ''}>Phase ${n}</option>`).join('');
+  // Populate zones + phases from admin-managed state (every time, cheap)
+  zoneSel.innerHTML  = (state.zones || []).map(z => `<option value="${z.id}" ${z.id === curZone ? 'selected' : ''}>${z.name}</option>`).join('');
+  phaseSel.innerHTML = (state.phases || []).map(p => `<option value="${p.id}" ${String(p.id) === String(curPhase) ? 'selected' : ''}>${p.name}</option>`).join('');
 
   // Tabs for the 6 construction pages
   const current = activePageKey || 'dashboard';
@@ -4019,6 +4496,10 @@ function openWellModal(wellId) {
   editingWellId = wellId || null;
   const w = wellId ? state.wells.find(x => x.id === wellId) : null;
 
+  // Populate Zone dropdown from admin-managed state zones
+  const zoneSel = document.getElementById('new-zone');
+  if (zoneSel) zoneSel.innerHTML = (state.zones || []).map(z => `<option value="${z.id}">${z.name}</option>`).join('');
+
   // Populate Drill ID dropdown from drills in the active mine
   const drillSel = document.getElementById('new-drill');
   if (drillSel) {
@@ -4032,6 +4513,7 @@ function openWellModal(wellId) {
     document.getElementById('new-loc').value    = w.loc;
     document.getElementById('new-wellid').value = w.id;
     document.getElementById('new-type').value   = w.type || 'Monitoring';
+    document.getElementById('new-angle').value  = w.angleType || 'Vertical';
     document.getElementById('new-status').value = w.status;
     document.getElementById('new-notes').value  = w.notes || '';
     if (drillSel) drillSel.value = w.drill || '';
@@ -4042,10 +4524,11 @@ function openWellModal(wellId) {
     ['new-first','new-last'].forEach(id => { document.getElementById(id).disabled = true; document.getElementById(id).readOnly = true; });
   } else {
     document.getElementById('new-work').value   = 'WR';
-    document.getElementById('new-zone').value   = 'A';
+    document.getElementById('new-zone').value   = (state.zones[0] && state.zones[0].id) || 'A';
     document.getElementById('new-loc').value    = '';
     document.getElementById('new-wellid').value = '';
     document.getElementById('new-type').value   = 'Freeze';
+    document.getElementById('new-angle').value  = 'Vertical';
     document.getElementById('new-status').value = 'Pending';
     document.getElementById('new-notes').value  = '';
     if (drillSel) drillSel.value = '';
@@ -4088,6 +4571,7 @@ function saveWell() {
   const z = document.getElementById('new-zone').value;
   const l = document.getElementById('new-loc').value.trim().toUpperCase();
   const type   = document.getElementById('new-type').value;
+  const angleType = document.getElementById('new-angle').value || 'Vertical';
   let   status = document.getElementById('new-status').value;
   const notes  = document.getElementById('new-notes').value || '';
   const drill  = document.getElementById('new-drill').value || '';
@@ -4107,10 +4591,10 @@ function saveWell() {
       // first/last name cannot be edited — preserve original
       state.wells[idx] = {
         ...existing,
-        type, status, notes, drill,
+        type, angleType, status, notes, drill,
         updatedAt: new Date().toISOString(),
       };
-      logAudit('EDIT_WELL', `Edited well ${editingWellId} (status: ${status}, type: ${type})`);
+      logAudit('EDIT_WELL', `Edited well ${editingWellId} (status: ${status}, type: ${type}, angle: ${angleType})`);
     }
     editingWellId = null;
   } else {
@@ -4122,12 +4606,12 @@ function saveWell() {
     state.wells.unshift({
       id: newId,
       work: w, zone: z, loc: l,
-      type, status, notes, drill,
+      type, angleType, status, notes, drill,
       firstName: first, lastName: last,
       mineId: state.activeMine,
       dateCreated: new Date().toISOString().slice(0,10),
     });
-    logAudit('CREATE_WELL', `Created well ${newId} (${type}) signed by ${first} ${last}`);
+    logAudit('CREATE_WELL', `Created well ${newId} (${type}, ${angleType}) signed by ${first} ${last}`);
   }
   closeModal('modal-well');
   renderWells();
@@ -4304,7 +4788,7 @@ function renderDrillings() {
   }
   const zoneF = document.getElementById('drill-zone-filter');
   if (zoneF && zoneF.options.length <= 1) {
-    zoneF.innerHTML = '<option value="">All zones</option>' + ZONES.map(z => `<option value="${z}">Zone ${z}</option>`).join('');
+    zoneF.innerHTML = '<option value="">All zones</option>' + (state.zones || []).map(z => `<option value="${z.id}">${z.name}</option>`).join('');
   }
   // Drills are shared across the whole mine and can be used on multiple wells.
   const sub = document.querySelector('[data-view="drillings"] .page-subtitle');
@@ -4355,7 +4839,7 @@ function openDrillModal(drillId) {
 
   // Populate selects
   document.getElementById('d-type').innerHTML   = DRILL_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
-  document.getElementById('d-zone').innerHTML   = ZONES.map(z => `<option value="${z}">Zone ${z}</option>`).join('');
+  document.getElementById('d-zone').innerHTML   = (state.zones || []).map(z => `<option value="${z.id}">${z.name}</option>`).join('');
   document.getElementById('d-status').innerHTML = DRILL_STATUSES.map(s => `<option value="${s}">${s}</option>`).join('');
 
   const title = document.getElementById('drill-modal-title');
@@ -4561,14 +5045,14 @@ function switchMine(mineId) {
 }
 
 function openMineModal() {
-  if (!canOperate()) { uiAlert({ title: 'Not permitted', message: 'Only editors can create a new mine. Administrators manage access, not field setup.' }); return; }
+  if (!isAdminTier()) { uiAlert({ title: 'Not permitted', message: 'Only administrators can create a new mine site, from the Admin page.' }); return; }
   document.getElementById('mine-name').value = '';
   document.getElementById('mine-sub').value = '';
   openModal('modal-mine');
 }
 
 function saveMine() {
-  if (!canOperate()) return;
+  if (!isAdminTier()) return;
   const name = (document.getElementById('mine-name').value || '').trim();
   const sub  = (document.getElementById('mine-sub').value || '').trim();
   if (!name) { uiAlert({ title: 'Name required', message: 'Enter a name for the mine.' }); return; }
@@ -4582,6 +5066,7 @@ function saveMine() {
   state.activeMine = id; // switch to the new mine
   persistState();
   renderMineSwitcher();
+  renderAdminMines();
   renderAll();
   goto('dashboard', 'A-P1');
   uiAlert({ title: 'Mine created', message: `"${name}" is now your active mine. It starts empty — create drills and wells for it from the sidebar.`, eyebrow: 'success' });
@@ -5381,18 +5866,35 @@ function taskRow(t, showWell) {
   `;
 }
 
+function populateTaskMonthFilter() {
+  const sel = document.getElementById('task-month-filter');
+  if (!sel) return;
+  const wellIds = activeContextWellIds();
+  // Distinct month buckets present in the current context, newest first.
+  const months = Array.from(new Set(
+    state.tasks.filter(t => wellIds.has(t.wellId)).map(t => bucketKey(t.date, 'month'))
+  )).sort().reverse();
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">All months</option>'
+    + months.map(k => `<option value="${k}">${bucketLabel(k, 'month')}</option>`).join('');
+  if (prev && months.includes(prev)) sel.value = prev; else sel.value = '';
+}
+
 function renderTasks() {
   const tbody = document.querySelector('#tasks-table tbody');
   if (!tbody) return;
+  populateTaskMonthFilter();
   const wellF   = document.getElementById('task-well-filter')?.value || '';
   const nameF   = document.getElementById('task-name-filter')?.value || '';
   const stateF  = document.getElementById('task-state-filter')?.value || '';
   const statusF = document.getElementById('task-status-filter')?.value || '';
+  const monthF  = document.getElementById('task-month-filter')?.value || '';
   const wellIds = activeContextWellIds();
   const rows = state.tasks.filter(t => {
     if (!wellIds.has(t.wellId)) return false; // scope to current mine + zone
     if (wellF && t.wellId !== wellF) return false;
     if (nameF && t.task !== nameF) return false;
+    if (monthF && bucketKey(t.date, 'month') !== monthF) return false;
     if (stateF) {
       const ts = t.state || 'Submitted';
       if (ts !== stateF) return false;
@@ -5406,14 +5908,14 @@ function renderTasks() {
   }).slice(0, 200);
   tbody.innerHTML = rows.map(t => taskRow(t, true)).join('') || `<tr><td colspan="9" class="empty">No tasks logged</td></tr>`;
 }
-['task-well-filter','task-name-filter','task-state-filter','task-status-filter'].forEach(id => {
+['task-well-filter','task-name-filter','task-state-filter','task-status-filter','task-month-filter'].forEach(id => {
   document.getElementById(id)?.addEventListener('change', renderTasks);
 });
 
 /* ============================================================
    PRODUCTION (period-aware + filters)
 ============================================================ */
-let prodState = { period: 'week', periodKey: null, well: '', task: '', compare: false, periodKeyB: null };
+let prodState = { period: 'week', periodKey: null, periodDate: null, well: '', task: 'Survey', compare: false, periodKeyB: null };
 
 function isoWeek(d) {
   const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -5422,6 +5924,25 @@ function isoWeek(d) {
   const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
   const weekNum = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
   return { year: date.getUTCFullYear(), week: weekNum };
+}
+function bucketKeyToDate(key, period) {
+  // Returns a representative YYYY-MM-DD date inside the given bucket, used to
+  // seed <input type="date"> compare pickers.
+  if (!key) return new Date().toISOString().slice(0, 10);
+  if (period === 'day') return key.slice(0, 10);
+  if (period === 'year') return `${key}-01-01`;
+  if (period === 'quarter') {
+    const [y, q] = key.split('-Q');
+    const m = (q - 1) * 3 + 1;
+    return `${y}-${String(m).padStart(2, '0')}-01`;
+  }
+  if (period === 'month') return `${key}-01`;
+  // weekly: ISO week key YYYY-Www -> the Monday of that week
+  const [y, w] = key.split('-W');
+  const simple = new Date(Date.UTC(+y, 0, 1 + (+w - 1) * 7));
+  const dow = simple.getUTCDay() || 7;
+  const monday = new Date(simple); monday.setUTCDate(simple.getUTCDate() - dow + 1);
+  return monday.toISOString().slice(0, 10);
 }
 function bucketKey(dateStr, period) {
   const d = new Date(dateStr + 'T00:00:00Z');
@@ -5443,7 +5964,8 @@ function bucketLabel(key, period) {
   if (period === 'year') return key;
   if (period === 'quarter') {
     const [y, q] = key.split('-Q');
-    return `Q${q} ${y}`;
+    const spans = { '1': 'Jan–Mar', '2': 'Apr–Jun', '3': 'Jul–Sep', '4': 'Oct–Dec' };
+    return `Q${q} (${spans[q] || ''}) ${y}`;
   }
   if (period === 'month') {
     const [y, m] = key.split('-');
@@ -5498,53 +6020,60 @@ function passesFilters(t) {
 }
 function availableBuckets() {
   const set = new Set();
-  state.tasks.forEach(t => { if (passesFilters(t)) set.add(bucketKey(t.date, prodState.period)); });
+  const wellIds = activeContextWellIds();
+  state.tasks.forEach(t => { if (wellIds.has(t.wellId) && passesFilters(t)) set.add(bucketKey(t.date, prodState.period)); });
   return Array.from(set).sort().reverse();
 }
 function populatePeriodSelect() {
   const sel = document.getElementById('prod-period-select');
   const dateInput = document.getElementById('prod-period-date');
-  if (!sel) return;
-
-  // Daily view → show date picker; other periods → dropdown
-  if (prodState.period === 'day') {
-    if (sel) sel.style.display = 'none';
-    if (dateInput) {
-      dateInput.style.display = '';
-      // Default to today if no key, or sync the picker to the current state
-      if (!prodState.periodKey || !/^\d{4}-\d{2}-\d{2}$/.test(prodState.periodKey)) {
-        prodState.periodKey = new Date().toISOString().slice(0, 10);
-      }
-      dateInput.value = prodState.periodKey;
-    }
-    return;
+  // The visible Period filter has been removed; the Daily/Weekly/Monthly toggle
+  // sets the granularity and the date defaults to today. We still derive
+  // periodDate + periodKey so the rest of the page works unchanged.
+  if (!prodState.periodDate || !/^\d{4}-\d{2}-\d{2}$/.test(prodState.periodDate)) {
+    prodState.periodDate = new Date().toISOString().slice(0, 10);
   }
-  // Non-daily: hide picker, show dropdown
-  if (dateInput) dateInput.style.display = 'none';
-  if (sel) sel.style.display = '';
-  const buckets = availableBuckets();
-  if (!buckets.length) { sel.innerHTML = '<option value="">No data</option>'; prodState.periodKey = null; return; }
-  if (!buckets.includes(prodState.periodKey)) prodState.periodKey = buckets[0];
-  sel.innerHTML = buckets.map(k => `<option value="${k}" ${k === prodState.periodKey ? 'selected' : ''}>${bucketLabel(k, prodState.period)}</option>`).join('');
+  prodState.periodKey = bucketKey(prodState.periodDate, prodState.period);
+  // Keep the (now-hidden) controls in sync if they happen to still exist.
+  if (sel) sel.style.display = 'none';
+  if (dateInput) { dateInput.style.display = 'none'; dateInput.value = prodState.periodDate; }
 }
 function populateProdFilters() {
-  // No-op: well filter removed. Task filter is static in HTML.
+  // Populate the Well dropdown with the active mine+zone context wells.
+  const sel = document.getElementById('prod-well-filter');
+  if (!sel) return;
+  const wells = activeContextWells();
+  const prev = prodState.well;
+  sel.innerHTML = '<option value="">All wells (summed)</option>'
+    + wells.map(w => `<option value="${w.id}">${w.id}</option>`).join('');
+  // Keep current selection if still valid, else reset to summed
+  if (prev && wells.some(w => w.id === prev)) sel.value = prev;
+  else { prodState.well = ''; sel.value = ''; }
 }
 function renderActiveChips() {
   const wrap = document.getElementById('active-filter-chips');
   if (!wrap) return;
   const chips = [];
   const add = (label, key) => chips.push(`<span class="filter-chip">${label} <button onclick="clearProdFilter('${key}')">✕</button></span>`);
-  if (prodState.task) add('Task: ' + prodState.task, 'task');
+  // Task always has a value and is shown in its own dropdown, so no task chip.
+  if (prodState.well) add('Well: ' + prodState.well, 'well');
   wrap.innerHTML = chips.join('');
 }
-function clearProdFilter(key) { prodState[key] = ''; syncProdSelectsFromState(); renderProduction(); }
+function clearProdFilter(key) {
+  // Task always has a concrete value (no "all tasks"); reset it to the first task.
+  prodState[key] = (key === 'task') ? 'Survey' : '';
+  syncProdSelectsFromState();
+  renderProduction();
+}
 function syncProdSelectsFromState() {
   const ts = document.getElementById('prod-task-filter');
   if (ts) ts.value = prodState.task;
+  const ws = document.getElementById('prod-well-filter');
+  if (ws) ws.value = prodState.well;
 }
 function resetProdFilters() {
-  prodState.well = prodState.task = '';
+  prodState.well = '';
+  prodState.task = 'Survey';
   syncProdSelectsFromState();
   renderProduction();
 }
@@ -5553,7 +6082,7 @@ function viewTodaysPlan() {
   // Switch to Daily period on the Construction Output page, with today's bucket
   prodState.period = 'day';
   prodState.periodKey = new Date().toISOString().slice(0, 10);
-  prodState.task = '';
+  prodState.task = 'Survey';
   prodState.compare = false;
   // Reflect the active state in the period-btn toggle (Construction Output toolbar)
   document.querySelectorAll('[data-view="production"] .period-btn').forEach(b => {
@@ -5569,17 +6098,46 @@ function renderProduction() {
   populatePeriodSelect();
   renderActiveChips();
   const period = prodState.period;
-  const periodLabel = period === 'year' ? 'year' : period === 'quarter' ? 'quarter' : period === 'month' ? 'month' : 'week';
+  const periodLabel = period === 'day' ? 'day' : period === 'year' ? 'year' : period === 'quarter' ? 'quarter' : period === 'month' ? 'month' : 'week';
+  const isDaily = period === 'day';
   const wellIds = activeContextWellIds();
   const inBucket = state.tasks.filter(t => wellIds.has(t.wellId) && passesFilters(t) && bucketKey(t.date, period) === prodState.periodKey);
   const totalActual   = inBucket.reduce((s, t) => s + t.actual, 0);
   const totalExpected = inBucket.reduce((s, t) => s + t.expected, 0);
   const days = prodState.periodKey ? bucketDays(prodState.periodKey, period) : 1;
-  const avgActual = totalActual / days;
-  const avgExpected = totalExpected / days;
+  // "Average per <period>" — for a single bucket this equals the bucket total
+  // (one week's average per week is that week's total). For daily the cards are hidden anyway.
+  const avgActual = totalActual;
+  const avgExpected = totalExpected;
 
-  document.getElementById('kpi-avg-label').textContent = `Average drilled / day (${periodLabel})`;
-  document.getElementById('kpi-total-label').textContent = `Total drilled (${periodLabel})`;
+  // Task-aware verb: Survey -> "surveyed", else "drilled" (generic fallback).
+  const TASK_VERB = {
+    'Survey': 'surveyed', 'Cellar': 'cellars built', 'Surface Casing': 'cased',
+    'Cement Surface': 'cemented', 'Drill PQ': 'drilled', 'Cement PQ': 'cemented',
+    'RIH LD-80': 'run in', 'Cement LD-80': 'cemented', 'Pressure Test': 'tested',
+    'Well Equipping': 'equipped'
+  };
+  const verb = prodState.task ? (TASK_VERB[prodState.task] || 'completed') : 'completed';
+  // When a specific well is selected, name it in the labels (e.g. "for WR-A-047").
+  const wellSuffix = prodState.well ? ` for ${prodState.well}` : '';
+
+  // KPI cards show on every period including Daily. Labels and figures are
+  // period-aware via `periodLabel` and the `inBucket` daily scope below.
+  const kpiGrid = document.getElementById('prod-kpi-grid');
+  if (kpiGrid) kpiGrid.style.display = '';
+
+  // The "over time" construction-trend BAR chart stays hidden on daily.
+  const trendPanel = document.getElementById('trend-panel');
+  if (trendPanel) trendPanel.style.display = isDaily ? 'none' : '';
+  // The "Headline metric over time" (expected vs actual) chart is hidden on
+  // daily; shown on week/month/quarter/year.
+  const evaoPanel = document.getElementById('evao-panel');
+  if (evaoPanel) evaoPanel.style.display = isDaily ? 'none' : '';
+
+  document.getElementById('kpi-avg-label').textContent = `Average ${verb}${wellSuffix} / ${periodLabel}`;
+  document.getElementById('kpi-total-label').textContent = `Total ${verb}${wellSuffix} (${periodLabel})`;
+  const avgExpLabel = document.getElementById('kpi-avg-exp-label');
+  if (avgExpLabel) avgExpLabel.textContent = `Expected avg${wellSuffix} / ${periodLabel}`;
 
   const fmt = n => isFinite(n) ? n.toFixed(1) : '—';
   document.getElementById('kpi-avg-actual').textContent = fmt(avgActual);
@@ -5588,7 +6146,7 @@ function renderProduction() {
   document.getElementById('kpi-total-actual').textContent = fmt(totalActual);
   document.getElementById('kpi-total-expected').textContent = fmt(totalExpected);
   document.getElementById('kpi-total-expected-2').textContent = fmt(totalExpected);
-  document.getElementById('kpi-avg-expected-foot').textContent = `Sum expected ÷ ${days} days`;
+  document.getElementById('kpi-avg-expected-foot').textContent = `Expected${wellSuffix} per ${periodLabel}`;
   document.getElementById('kpi-total-expected-foot').textContent = `From ${inBucket.length} planned task${inBucket.length === 1 ? '' : 's'}`;
 
   const avgDelta = avgExpected ? ((avgActual - avgExpected) / avgExpected) * 100 : 0;
@@ -5603,23 +6161,31 @@ function renderProduction() {
 
   const subtitle = document.getElementById('prod-subtitle');
   if (subtitle) {
+    const scopeNote = prodState.well ? `well ${prodState.well}` : 'all wells (summed)';
     subtitle.textContent = prodState.periodKey
-      ? `${bucketLabel(prodState.periodKey, period)} · ${inBucket.length} entries`
-      : 'No data';
+      ? `${bucketLabel(prodState.periodKey, period)} · ${scopeNote} · ${inBucket.length} entries`
+      : `No data · ${scopeNote}`;
   }
   // Update phase eyebrow if we have one
   const eyebrow = document.getElementById('prod-eyebrow');
   if (eyebrow && activePhase) {
-    const zoneL = activePhase.startsWith('A-') ? 'Zone A' : 'Zone B';
-    const phaseN = activePhase.split('-P')[1];
-    eyebrow.textContent = `Phase ${phaseN} · ${zoneL}`.toLowerCase();
+    const zoneId  = (activePhase || 'A-P1').split('-P')[0];
+    const phaseId = (activePhase || 'A-P1').split('-P')[1] || '1';
+    eyebrow.textContent = `${phaseName(phaseId)} · ${zoneName(zoneId)}`.toLowerCase();
   }
-  renderTrendChart();
-  if (prodState.compare) {
-    renderProdCompare();
-  } else {
-    renderExpectedVsActual();
+  // Bar trend chart: every period except daily.
+  if (!isDaily) renderTrendChart();
+  // Expected-vs-actual (headline) chart: every period except daily.
+  if (!isDaily) {
+    if (prodState.compare) {
+      renderProdCompare();
+    } else {
+      renderExpectedVsActual();
+    }
   }
+  // On-track progress check: always reflects the current task, shown on every
+  // period including daily.
+  renderOnTrackPanel();
 }
 
 /* ============================================================
@@ -5637,45 +6203,39 @@ function renderExpectedVsActual() {
   // Determine task scope
   const allTasks = TASK_NAMES;
   const scopedTasks = prodState.task ? [prodState.task] : allTasks;
-
-  // Build a date range based on the active period.
-  // For 'day' show last 14 days; for 'week' last 12 weeks; etc.
   const period = prodState.period;
-  const today = new Date();
-  const days = [];
-  let count = 14, stepDays = 1, fmt = (d) => d.toISOString().slice(0,10);
-  if (period === 'week')    { count = 12;  stepDays = 7;  fmt = (d) => `W${weekNumberISO(d)} · ${shortDate(d)}`; }
-  if (period === 'month')   { count = 6;   stepDays = 30; fmt = (d) => d.toLocaleString('en-US', { month: 'short', year: '2-digit' }); }
-  if (period === 'quarter') { count = 4;   stepDays = 90; fmt = (d) => 'Q' + (Math.floor(d.getMonth()/3)+1) + ' ' + d.getFullYear(); }
-  if (period === 'year')    { count = 3;   stepDays = 365; fmt = (d) => '' + d.getFullYear(); }
 
-  for (let i = count - 1; i >= 0; i--) {
-    const d = new Date(today); d.setDate(today.getDate() - i * stepDays);
-    days.push({ date: d, label: fmt(d) });
-  }
+  // Plot the SUB-BUCKETS of the currently selected period (same divisions as
+  // the bar chart): weekly -> each day of the week; monthly -> each week;
+  // quarterly -> each month; yearly -> each quarter. Each point = the per-task
+  // headline metric summed over that sub-bucket's date window, connected by a line.
+  const subs = subBucketsForSelectedPeriod();
+  const days = subs.map(s => ({ start: s.start, end: s.end, label: s.label }));
 
-  // For each task in scope, walk the bucketed date range and sum the daily metric values
-  // Actual = aggregate across all scoped tasks (each task uses its own configured headline metric)
-  // Expected = sum of expected values across scoped tasks (drawn as a flat horizontal line)
-  const actuals = days.map(({date}) => {
-    let total = 0;
-    scopedTasks.forEach(taskName => {
-      const metricKey = window.TASK_HEADLINE_METRIC[taskName] || 'count_week';
-      const metric = HEADLINE_METRICS[metricKey];
-      if (!metric || !metric.computeDaily) return;
-      // For multi-day periods, sum the daily values across the bucket window
-      for (let k = 0; k < stepDays; k++) {
-        const d = new Date(date); d.setDate(date.getDate() - k);
-        const key = d.toISOString().slice(0, 10);
-        total += +metric.computeDaily(taskName, key) || 0;
-      }
+  const ctxWellIds = activeContextWellIds();
+  const matchesScope = (t) => {
+    if (!ctxWellIds.has(t.wellId)) return false;
+    if (prodState.well && t.wellId !== prodState.well) return false;
+    if (!scopedTasks.includes(t.task)) return false;
+    return true;
+  };
+  // Actual per sub-bucket = per-task headline metric over that window
+  const actuals = days.map(({start, end}) => {
+    const byTask = {};
+    state.tasks.forEach(t => {
+      if (t.date >= start && t.date <= end && matchesScope(t)) (byTask[t.task] = byTask[t.task] || []).push(t);
     });
-    return total;
+    return Object.entries(byTask).reduce((s, [taskName, entries]) => s + metricForEntries(taskName, entries), 0);
   });
-  // Expected per period — auto-derived from each task's total target and campaign window.
-  // periodTargetForTask returns the per-period expected based on
-  //   (total_target ÷ campaign_days) × period_length_in_days
-  const expected = scopedTasks.reduce((s, t) => s + periodTargetForTask(t, period), 0);
+
+  // Expected is the per-SUB-BUCKET target (e.g. for a weekly view, the expected
+  // per day), so the dashed line sits at the level each point should reach.
+  // subPeriod maps the parent period to its sub-unit for periodTargetForTask.
+  const subPeriod = period === 'week' || period === 'day' ? 'day'
+                  : period === 'month' ? 'week'
+                  : period === 'quarter' ? 'month'
+                  : 'quarter';
+  const expected = scopedTasks.reduce((s, t) => s + periodTargetForTask(t, subPeriod), 0);
 
   // For the subtitle, also surface the total campaign target so users see the rollup
   const totalAcrossCampaign = scopedTasks.reduce((s, t) => s + (+window.TASK_TOTAL_TARGET[t] || 0), 0);
@@ -5687,13 +6247,13 @@ function renderExpectedVsActual() {
     unitHint = m?.unit || '';
   }
   if (sub) {
-    const periodLabel = period === 'day' ? 'daily' : period === 'week' ? 'weekly' : period === 'month' ? 'monthly' : period === 'quarter' ? 'quarterly' : 'yearly';
+    const subLabel = subPeriod === 'day' ? 'day' : subPeriod;
     if (scopedTasks.length === 1) {
       const t = scopedTasks[0];
       const m = HEADLINE_METRICS[window.TASK_HEADLINE_METRIC[t]] || {};
-      sub.textContent = `${t} · ${m.label || 'headline metric'} · ${periodLabel} target ${expected}${unitHint ? ' ' + unitHint : ''} (of ${totalAcrossCampaign} over campaign)`;
+      sub.textContent = `${t} · ${m.label || 'headline metric'} · expected ${(+expected).toFixed(1)}${unitHint ? ' ' + unitHint : ''} per ${subLabel} (of ${totalAcrossCampaign} over campaign)`;
     } else {
-      sub.textContent = `All tasks · ${periodLabel} expected ${expected.toFixed(1)} (of ${totalAcrossCampaign} over campaign window)`;
+      sub.textContent = `All tasks · expected ${expected.toFixed(1)} per ${subLabel} (of ${totalAcrossCampaign} over campaign window)`;
     }
   }
 
@@ -5706,12 +6266,42 @@ function renderExpectedVsActual() {
   const yOf   = (v) => padT + innerH - (v / yMax) * innerH;
   const xOf   = (i) => padL + i * xStep;
 
-  // Build polyline points for the Actual line
-  const actualPts = actuals.map((v, i) => `${xOf(i)},${yOf(v)}`).join(' ');
+  // Build a SMOOTH curved path through the Actual points (Catmull-Rom converted
+  // to cubic Béziers) so the line flows like a hand-drawn curve rather than
+  // sharp straight segments.
+  const pts = actuals.map((v, i) => ({ x: xOf(i), y: yOf(v) }));
+  function smoothLinePath(p) {
+    if (p.length === 0) return '';
+    if (p.length === 1) return `M ${p[0].x},${p[0].y}`;
+    let d = `M ${p[0].x},${p[0].y}`;
+    const t = 0.5; // tension
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i - 1] || p[i];
+      const p1 = p[i];
+      const p2 = p[i + 1];
+      const p3 = p[i + 2] || p2;
+      const c1x = p1.x + ((p2.x - p0.x) / 6) * t * 2;
+      const c1y = p1.y + ((p2.y - p0.y) / 6) * t * 2;
+      const c2x = p2.x - ((p3.x - p1.x) / 6) * t * 2;
+      const c2y = p2.y - ((p3.y - p1.y) / 6) * t * 2;
+      d += ` C ${c1x},${c1y} ${c2x},${c2y} ${p2.x},${p2.y}`;
+    }
+    return d;
+  }
+  const linePath = smoothLinePath(pts);
   const expectedY = yOf(expected);
+  // Closed area path under the smooth line for the soft fill
+  const areaPath = pts.length
+    ? `${linePath} L ${pts[pts.length - 1].x},${yOf(0)} L ${pts[0].x},${yOf(0)} Z`
+    : '';
 
-  // Number formatter for axis ticks and labels
-  const fmtTick = (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : Math.round(v).toString();
+  // Number formatter for axis ticks and labels. When the whole axis is small
+  // (yMax < 10) keep one decimal so ticks don't all collapse to 0/1.
+  const fmtTick = (v) => {
+    if (v >= 1000) return (v / 1000).toFixed(1) + 'k';
+    if (yMax < 10) return v.toFixed(1);
+    return Math.round(v).toString();
+  };
   const fmtPrecise = (v) => v >= 100 ? Math.round(v).toString() : v.toFixed(1);
 
   // Tick marks — 5 levels
@@ -5740,8 +6330,7 @@ function renderExpectedVsActual() {
      </circle>`
   ).join('') : '';
 
-  // Soft fill under the Actual line for visual heft
-  const areaPath = `M ${xOf(0)},${yOf(0)} L ${actualPts.split(' ').join(' L ')} L ${xOf(actuals.length - 1)},${yOf(0)} Z`;
+  // (areaPath built above from the smooth line)
 
   host.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:340px;" preserveAspectRatio="xMidYMid meet">
@@ -5749,14 +6338,14 @@ function renderExpectedVsActual() {
       <path d="${areaPath}" fill="var(--brand-green)" fill-opacity="0.08" />
       <line x1="${padL}" y1="${expectedY}" x2="${W - padR}" y2="${expectedY}" stroke="var(--gold-dark)" stroke-width="2" stroke-dasharray="6 4" />
       <text x="${W - padR}" y="${expectedY - 6}" text-anchor="end" font-size="10" fill="var(--gold-dark)" font-weight="700">Expected ${fmtPrecise(expected)}${unitHint ? ' ' + unitHint : ''}</text>
-      <polyline points="${actualPts}" fill="none" stroke="var(--brand-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="${linePath}" fill="none" stroke="var(--brand-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
       ${actualDots}
       ${xLabels}
     </svg>
   `;
 
-  // Render the on-track summary panel if a single task is scoped
-  renderOnTrackPanel(scopedTasks);
+  // (On-track panel is rendered directly from renderProduction so it always
+  // reflects the current task, independent of the chart/compare path.)
 }
 
 /* ============================================================
@@ -5772,6 +6361,14 @@ function renderOnTrackPanel(scopedTasks) {
   const panel = document.getElementById('ontrack-panel');
   const body  = document.getElementById('ontrack-body');
   if (!panel || !body) return;
+
+  // Default scope to the currently selected task so the panel always tracks
+  // prodState.task even when called directly from renderProduction.
+  if (!scopedTasks) {
+    scopedTasks = prodState.task ? [prodState.task] : TASK_NAMES;
+  }
+
+  // Progress check is shown on every period, including Daily.
 
   // Only show when a single task is selected
   if (!scopedTasks || scopedTasks.length !== 1) {
@@ -5800,21 +6397,51 @@ function renderOnTrackPanel(scopedTasks) {
   const daysSinceStart = start ? Math.max(1, Math.round((today - start) / 86400000)) : 0;
   const daysLeft       = deadline ? Math.max(0, Math.round((deadline - today) / 86400000)) : 0;
 
-  // Current daily rate (actual pace)
-  const currentRate  = daysSinceStart > 0 ? +(completed / daysSinceStart).toFixed(2) : 0;
+  // ---- Current rate (period- & well-aware) -----------------------------
+  // Current rate = total expected (for the selected period) ÷ total actual
+  // (for the selected period), for this task. Actual is always summed from the
+  // logged entries in the selected period bucket. The EXPECTED source is hybrid:
+  //   • No well filter  → sum of the entries' own `expected` field (all wells).
+  //   • A well selected → the per-well target from Task Expectations
+  //                        (Total target ÷ Wells needed), scaled to the period.
+  const period   = prodState.period;
+  const periodKey = prodState.periodKey;
+  const ctxWellIds = activeContextWellIds();
+  const periodRows = state.tasks.filter(t =>
+    t.task === taskName &&
+    ctxWellIds.has(t.wellId) &&
+    (!prodState.well || t.wellId === prodState.well) &&
+    bucketKey(t.date, period) === periodKey
+  );
+  const periodActual   = +periodRows.reduce((s, t) => s + (t.actual || 0), 0).toFixed(2);
+  const periodExpected = prodState.well
+    ? +periodTargetForTask(taskName, period, true).toFixed(2)          // per-well target
+    : +periodRows.reduce((s, t) => s + (t.expected || 0), 0).toFixed(2); // summed entry expected
+  // Rate = expected ÷ actual (as specified). Guard against divide-by-zero.
+  const currentRate = periodActual > 0
+    ? +(periodExpected / periodActual).toFixed(2)
+    : (periodExpected > 0 ? Infinity : 0);
+  const periodLabelWord = period === 'day' ? 'day' : period;
+  const currentRateScope = prodState.well ? ` (${prodState.well})` : '';
+
   // Required daily rate to hit total by deadline: (total - completed) / days_left
   // Equivalent to the "ideal" rate of total / workWindowDays if perfectly evenly paced
   const requiredRate = daysLeft > 0 ? +(remaining / daysLeft).toFixed(2) : (remaining > 0 ? Infinity : 0);
   // The baseline expected pace per the work window definition (total / duration)
   const baselineRate = +(total / workWindowDays).toFixed(2);
 
-  // Projected completion date at current rate
+  // Actual daily pace (completed ÷ days since start) — used for projection and
+  // the on-track-by-rate check. This is distinct from the displayed Current rate
+  // (expected ÷ actual ratio) above.
+  const pace = daysSinceStart > 0 ? +(completed / daysSinceStart).toFixed(2) : 0;
+
+  // Projected completion date at current pace
   let projectedDate = null;
   let projectionLabel = '—';
   if (remaining === 0) {
     projectionLabel = 'Already complete';
-  } else if (currentRate > 0) {
-    const daysToFinish = remaining / currentRate;
+  } else if (pace > 0) {
+    const daysToFinish = remaining / pace;
     projectedDate = new Date(today);
     projectedDate.setDate(today.getDate() + Math.ceil(daysToFinish));
     projectionLabel = projectedDate.toISOString().slice(0, 10);
@@ -5825,7 +6452,7 @@ function renderOnTrackPanel(scopedTasks) {
   const deadlineLabel = deadline ? deadline.toISOString().slice(0, 10) : '—';
 
   // On-track determinations — compared against the duration-derived deadline
-  const onTrackByRate = remaining === 0 ? true : currentRate >= requiredRate;
+  const onTrackByRate = remaining === 0 ? true : pace >= requiredRate;
   const onTrackByDate = remaining === 0 ? true : (projectedDate && deadline ? projectedDate <= deadline : false);
   const overallOK = onTrackByRate && onTrackByDate;
 
@@ -5872,8 +6499,12 @@ function renderOnTrackPanel(scopedTasks) {
         </div>
         <div class="panel-title" style="font-size:16px;margin-bottom:14px;">Required-rate check</div>
         <div style="display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:8px;font-size:13px;">
-          <span class="text-dim">Current rate</span>
-          <strong class="mono">${currentRate}${unitTag} / day</strong>
+          <span class="text-dim">Current rate${currentRateScope}</span>
+          <strong class="mono">${isFinite(currentRate) ? currentRate : '∞'}</strong>
+          <span class="text-dim">Expected (${periodLabelWord})</span>
+          <strong class="mono">${periodExpected}${unitTag}</strong>
+          <span class="text-dim">Actual (${periodLabelWord})</span>
+          <strong class="mono">${periodActual}${unitTag}</strong>
           <span class="text-dim">Required rate</span>
           <strong class="mono">${isFinite(requiredRate) ? requiredRate : '∞'}${unitTag} / day</strong>
           <span class="text-dim">Baseline pace</span>
@@ -5884,10 +6515,9 @@ function renderOnTrackPanel(scopedTasks) {
           <strong class="mono">${daysLeft}</strong>
         </div>
         <div class="text-dim" style="font-size:11px;margin-top:14px;line-height:1.5;">
-          Work window is <strong>${durLabel}</strong>, so the baseline pace is <strong>${total} ÷ ${workWindowDays.toFixed(1)} = ${baselineRate}</strong> per day.
-          ${onTrackByRate
-            ? ` At <strong>${currentRate}</strong> per day, current pace matches or beats the required <strong>${isFinite(requiredRate) ? requiredRate : '∞'}</strong> per day.`
-            : ` To still hit ${total} by <strong>${deadlineLabel}</strong> we now need <strong>${isFinite(requiredRate) ? requiredRate : '∞'}</strong> per day — currently averaging <strong>${currentRate}</strong>.`}
+          Current rate${currentRateScope} = expected ÷ actual for the ${periodLabelWord}:
+          <strong>${periodExpected} ÷ ${periodActual} = ${isFinite(currentRate) ? currentRate : '∞'}</strong>.
+          A value at or below <strong>1.0</strong> means actual meets or beats expected for the ${periodLabelWord}.
         </div>
       </div>
 
@@ -5914,7 +6544,7 @@ function renderOnTrackPanel(scopedTasks) {
         <div class="text-dim" style="font-size:11px;margin-top:14px;line-height:1.5;">
           ${remaining === 0
             ? `All ${total}${unitTag} have been logged.`
-            : currentRate > 0
+            : pace > 0
               ? (onTrackByDate
                   ? `At current pace we will finish around <strong>${projectionLabel}</strong>, before the deadline of <strong>${deadlineLabel}</strong>.`
                   : `At current pace we will not finish until <strong>${projectionLabel}</strong> — past the deadline of <strong>${deadlineLabel}</strong>.`)
@@ -5954,6 +6584,7 @@ function shortDate(d) {
 const REPORT_TYPES = {
   daily: { label: 'Daily report' },
   weekly: { label: 'Weekly report' },
+  monthly: { label: 'Monthly report' },
   signoff: { label: 'Well sign-off sheet' },
   construction: { label: 'Construction Output snapshot' },
 };
@@ -5974,6 +6605,13 @@ const REPORT_SCHEMA = {
     sections: [
       { key: 'kpis',    label: 'KPI summary (week totals)' },
       { key: 'rollup',  label: 'Task category rollup', columns: ['Task','Entries this week','Completed','Target (campaign total)'] },
+      { key: 'shifts',  label: 'Shift summaries',  columns: ['Date','Shift','Drill','Well','Drilled','Downtime','Reason'] },
+    ],
+  },
+  monthly: {
+    sections: [
+      { key: 'kpis',    label: 'KPI summary (month totals)' },
+      { key: 'rollup',  label: 'Task category rollup', columns: ['Task','Entries this month','Completed','Target (campaign total)'] },
       { key: 'shifts',  label: 'Shift summaries',  columns: ['Date','Shift','Drill','Well','Drilled','Downtime','Reason'] },
     ],
   },
@@ -6090,6 +6728,14 @@ function renderReportScopeInputs() {
         <input type="date" id="rep-date" value="${monday}" />
       </div>
       <div class="field"></div>`;
+  } else if (type === 'monthly') {
+    const m = new Date().toISOString().slice(0, 7); // YYYY-MM
+    host.innerHTML = `
+      <div class="field">
+        <label>Month</label>
+        <input type="month" id="rep-month" value="${m}" />
+      </div>
+      <div class="field"></div>`;
   } else if (type === 'signoff') {
     host.innerHTML = `
       <div class="field">
@@ -6113,6 +6759,7 @@ function renderReportScopeInputs() {
 
 // Triggered when user clicks "Generate PDF"
 function generateReport() {
+  if (state.role === 'viewer') { uiAlert({ title: 'Read-only', message: 'Viewers cannot generate reports.' }); return; }
   const type = document.getElementById('rep-type').value;
   let scope = {};
   let scopeLabel = '';
@@ -6123,6 +6770,11 @@ function generateReport() {
   } else if (type === 'weekly') {
     scope.weekStart = document.getElementById('rep-date').value;
     scopeLabel = `Week of ${scope.weekStart}`;
+  } else if (type === 'monthly') {
+    scope.month = document.getElementById('rep-month').value; // YYYY-MM
+    const [yy, mm] = (scope.month || '').split('-');
+    const mname = (yy && mm) ? new Date(+yy, +mm - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) : scope.month;
+    scopeLabel = `Month: ${mname}`;
   } else if (type === 'signoff') {
     scope.wellId = document.getElementById('rep-well').value;
     scopeLabel = `Well ${scope.wellId}`;
@@ -6164,6 +6816,7 @@ function rePrintReport(reportId) {
 }
 
 async function deleteReport(reportId) {
+  if (!canDelete()) return denyDelete();
   if (!(await uiConfirm({ title: 'Delete report?', message: 'This removes the library entry. The underlying data stays in the system — only this saved report is deleted.', okLabel: 'Delete report', danger: true }))) return;
   state.reports = state.reports.filter(x => x.id !== reportId);
   persistState();
@@ -6198,6 +6851,7 @@ function printReport(type, scope, custom) {
   let html = '';
   if (type === 'daily')             html = buildDailyReport(scope.date, cz);
   else if (type === 'weekly')       html = buildWeeklyReport(scope.weekStart, cz);
+  else if (type === 'monthly')      html = buildMonthlyReport(scope.month, cz);
   else if (type === 'signoff')      html = buildSignoffReport(scope.wellId, cz);
   else if (type === 'construction') html = buildConstructionReport(scope.task, cz);
 
@@ -6392,6 +7046,73 @@ function buildWeeklyReport(weekStart, cz) {
   `;
 }
 
+function buildMonthlyReport(monthStr, cz) {
+  // monthStr is YYYY-MM. Scope to that calendar month.
+  const [yy, mm] = (monthStr || new Date().toISOString().slice(0, 7)).split('-');
+  const start = new Date(+yy, +mm - 1, 1);
+  const end   = new Date(+yy, +mm, 0); // last day of month
+  const startStr = start.toISOString().slice(0, 10);
+  const endStr   = end.toISOString().slice(0, 10);
+  const monthName = start.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+  const tasksInMonth  = state.tasks.filter(t => t.date >= startStr && t.date <= endStr);
+  const shiftsInMonth = state.shiftSummaries.filter(s => s.date >= startStr && s.date <= endStr);
+  const totalDrilled  = tasksInMonth.filter(t => t.task === 'Drill PQ').reduce((s, t) => s + (+t.actual || 0), 0);
+
+  const taskRollup = TASK_NAMES.map(name => {
+    const taskEntries = tasksInMonth.filter(t => t.task === name);
+    const completed = taskEntries.filter(t => t.status === 'Complete').length;
+    return { name, entries: taskEntries.length, completed };
+  });
+
+  const sec = cz.sections, col = cz.columns;
+
+  const kpisBlock = sec.kpis === false ? '' : `
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="lbl">Task entries</div><div class="val">${tasksInMonth.length}</div></div>
+      <div class="kpi-box"><div class="lbl">Wells touched</div><div class="val">${new Set(tasksInMonth.map(t => t.wellId)).size}</div></div>
+      <div class="kpi-box"><div class="lbl">Drill PQ metres</div><div class="val">${totalDrilled.toFixed(1)}</div></div>
+      <div class="kpi-box"><div class="lbl">Shifts logged</div><div class="val">${shiftsInMonth.length}</div></div>
+    </div>
+  `;
+
+  const rollupBlock = sec.rollup === false ? '' : `
+    <div class="print-section">
+      <h3>Task category rollup</h3>
+      ${renderTable([
+        { label: 'Task',                    cell: r => escapeHtml(r.name) },
+        { label: 'Entries this month',      cell: r => r.entries },
+        { label: 'Completed',               cell: r => r.completed },
+        { label: 'Target (campaign total)', cell: r => window.TASK_TOTAL_TARGET[r.name] || 0 },
+      ], col.rollup || {}, taskRollup)}
+    </div>
+  `;
+
+  const shiftsBlock = sec.shifts === false ? '' : `
+    <div class="print-section">
+      <h3>Shift summaries (${shiftsInMonth.length})</h3>
+      ${shiftsInMonth.length === 0 ? '<p style="font-size:11px;color:#777;">No shift summaries this month.</p>'
+        : renderTable([
+            { label: 'Date',     cell: s => escapeHtml(s.date) },
+            { label: 'Shift',    cell: s => escapeHtml(s.shift) },
+            { label: 'Drill',    cell: s => escapeHtml(s.drill) },
+            { label: 'Well',     cell: s => escapeHtml(s.wellId) },
+            { label: 'Drilled',  cell: s => (+s.drilled).toFixed(1) },
+            { label: 'Downtime', cell: s => (+s.downtime).toFixed(1) + 'h' },
+            { label: 'Reason',   cell: s => escapeHtml(s.downtimeReason || '—') },
+          ], col.shifts || {}, shiftsInMonth)}
+    </div>
+  `;
+
+  return `
+    ${reportHeader('Monthly operations report', `${monthName} (${startStr} → ${endStr})`, cz)}
+    ${kpisBlock}
+    ${rollupBlock}
+    ${shiftsBlock}
+    ${reportFooter()}
+  `;
+}
+
 function buildSignoffReport(wellId, cz) {
   const well = state.wells.find(w => w.id === wellId);
   if (!well) return `<p>Well ${wellId} not found.</p>`;
@@ -6566,6 +7287,237 @@ function quickExportConstructionPdf() {
 }
 
 // Render the Reports page library + scope inputs
+/* ============================================================
+   COST CENTRE
+============================================================ */
+let _costSeq = 0;
+function openCostModal() {
+  if (!canOperate()) { uiAlert({ title: 'Not permitted', message: 'Viewers cannot add cost entries.' }); return; }
+  const drillSel = document.getElementById('cost-drill');
+  const mineDrills = (state.drills || []).filter(d => d.mineId === state.activeMine);
+  drillSel.innerHTML = mineDrills.length
+    ? mineDrills.map(d => `<option value="${d.id}">${d.id} · ${d.name}</option>`).join('')
+    : '<option value="">— no drills in this mine —</option>';
+  document.getElementById('cost-shift').value = 'Day';
+  document.getElementById('cost-rate').value = '';
+  document.getElementById('cost-start').value = '';
+  document.getElementById('cost-end').value = '';
+  document.getElementById('cost-date').value = new Date().toISOString().slice(0, 10);
+  openModal('modal-cost');
+}
+function saveCost() {
+  if (!canOperate()) return;
+  const drill = document.getElementById('cost-drill').value;
+  const shift = document.getElementById('cost-shift').value;
+  const rate  = parseFloat(document.getElementById('cost-rate').value);
+  const start = parseFloat(document.getElementById('cost-start').value);
+  const end   = parseFloat(document.getElementById('cost-end').value);
+  const date  = document.getElementById('cost-date').value;
+  if (!drill || isNaN(rate) || isNaN(start) || isNaN(end)) { uiAlert({ title: 'Required', message: 'Drill, cost/depth, starting and ending depth are required.' }); return; }
+  if (end < start) { uiAlert({ title: 'Check depths', message: 'Ending depth must be greater than or equal to starting depth.' }); return; }
+  state.costEntries.unshift({
+    id: 'COST-' + (++_costSeq) + '-' + Date.now(),
+    mineId: state.activeMine,
+    drill, shift, rate, start, end, date,
+  });
+  logAudit('ADD_COST', `Cost entry: ${drill} ${shift} shift, ${start}–${end}m @ $${rate}/m`);
+  closeModal('modal-cost');
+  persistState();
+  renderCostCentre();
+}
+function renderCostCentre() {
+  const tbody = document.getElementById('cost-tbody');
+  if (!tbody) return;
+  const rows = (state.costEntries || []).filter(c => c.mineId === state.activeMine);
+  tbody.innerHTML = rows.map(c => {
+    const interval = +(c.end - c.start).toFixed(1);
+    const cost = +(interval * c.rate).toFixed(2);
+    return `<tr>
+      <td class="mono">${c.drill}</td>
+      <td>${c.shift}</td>
+      <td class="mono">${c.start.toFixed(1)}</td>
+      <td class="mono">${c.end.toFixed(1)}</td>
+      <td class="mono">${interval.toFixed(1)}</td>
+      <td class="mono">$${c.rate.toFixed(2)}</td>
+      <td class="mono"><strong>$${cost.toLocaleString(undefined, { minimumFractionDigits: 2 })}</strong></td>
+      <td style="text-align:right;"><button class="btn btn-ghost btn-sm op-action" onclick="deleteCost('${c.id}')" style="color:var(--danger,#c0392b);">Delete</button></td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="8" class="empty">No cost entries yet</td></tr>`;
+}
+async function deleteCost(id) {
+  if (!canOperate()) return;
+  if (!(await uiConfirm({ title: 'Delete entry?', message: 'Remove this cost entry?', okLabel: 'Delete', danger: true }))) return;
+  state.costEntries = (state.costEntries || []).filter(c => c.id !== id);
+  persistState();
+  renderCostCentre();
+}
+
+/* ============================================================
+   DEVIATION SURVEY (CSV import of collar / survey data)
+============================================================ */
+// Minimal robust CSV parser handling quoted fields and embedded newlines/commas.
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = '', inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else inQuotes = false;
+      } else field += ch;
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { row.push(field); field = ''; }
+      else if (ch === '\r') { /* ignore */ }
+      else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else field += ch;
+    }
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.length && r.some(c => c.trim() !== ''));
+}
+function importDeviationCsv(event) {
+  if (!canOperate()) { uiAlert({ title: 'Not permitted', message: 'Viewers cannot import survey data.' }); return; }
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const rows = parseCsv(String(e.target.result));
+      if (rows.length < 2) { uiAlert({ title: 'Empty file', message: 'No data rows found in the CSV.' }); return; }
+      const header = rows[0].map(h => h.trim());
+      const headerUpper = header.map(h => h.toUpperCase());
+      const idx = (name) => headerUpper.indexOf(name);
+      const get = (r, name) => { const i = idx(name); return i >= 0 ? (r[i] || '').trim() : ''; };
+      let added = 0;
+      // Remember the column headers (for the full-detail view) on the mine's import.
+      state.deviationColumns = header;
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        const hole = get(r, 'HOLE_NUMBER');
+        if (!hole) continue;
+        // Keep EVERY column from the CSV, keyed by its header, plus the
+        // convenience fields used by the table.
+        const all = {};
+        header.forEach((h, ci) => { all[h] = (r[ci] || '').trim(); });
+        state.deviationSurveys.unshift({
+          id: 'DEV-' + Date.now() + '-' + i,
+          mineId: state.activeMine,
+          hole,
+          azimuth: get(r, 'AZIMUTH_DECIMAL'),
+          dip: get(r, 'DIP_DECIMAL'),
+          finalDepth: get(r, 'FINAL_DEPTH'),
+          totalDepth: get(r, 'TOTAL_DEPTH'),
+          surveyMethod: get(r, 'SURVEY_METHOD'),
+          zone: get(r, 'COLLAR_ZONE'),
+          holeType: get(r, 'HOLE_TYPE_CODE'),
+          startDate: get(r, 'START_DATE'),
+          completedDate: get(r, 'COMPLETED_DATE'),
+          all, // full row, every column preserved
+        });
+        added++;
+      }
+      logAudit('IMPORT_DEVIATION', `Imported ${added} deviation survey row(s) from ${file.name}`);
+      persistState();
+      renderDeviationSurvey();
+      uiAlert({ title: 'Import complete', message: `${added} survey row(s) imported.`, eyebrow: 'success' });
+    } catch (err) {
+      uiAlert({ title: 'Import failed', message: 'Could not parse that CSV. Check the format and try again.' });
+    } finally {
+      event.target.value = ''; // allow re-importing the same file
+    }
+  };
+  reader.readAsText(file);
+}
+function renderDeviationSurvey() {
+  const tbody = document.getElementById('dev-tbody');
+  if (!tbody) return;
+  const rows = (state.deviationSurveys || []).filter(d => d.mineId === state.activeMine);
+  tbody.innerHTML = rows.map(d => `<tr>
+      <td class="mono">${d.hole || '—'}</td>
+      <td class="mono">${d.azimuth || '—'}</td>
+      <td class="mono">${d.dip || '—'}</td>
+      <td class="mono">${d.finalDepth || '—'}</td>
+      <td class="mono">${d.totalDepth || '—'}</td>
+      <td>${d.surveyMethod || '—'}</td>
+      <td>${d.zone || '—'}</td>
+      <td>${d.holeType || '—'}</td>
+      <td class="mono" style="white-space:nowrap;">${(d.startDate || '—').split(' ')[0]}</td>
+      <td class="mono" style="white-space:nowrap;">${(d.completedDate || '—').split(' ')[0]}</td>
+      <td style="text-align:right;white-space:nowrap;"><button class="btn btn-ghost btn-sm" onclick="viewDeviationRow('${d.id}')">View all</button></td>
+    </tr>`).join('') || `<tr><td colspan="11" class="empty">No survey rows — import a CSV to begin</td></tr>`;
+}
+async function clearDeviationData() {
+  if (!canOperate()) return;
+  if (!(await uiConfirm({ title: 'Clear all?', message: 'Remove all deviation survey rows for this mine?', okLabel: 'Clear all', danger: true }))) return;
+  state.deviationSurveys = (state.deviationSurveys || []).filter(d => d.mineId !== state.activeMine);
+  persistState();
+  renderDeviationSurvey();
+}
+
+// Manually add a single deviation survey log (no CSV needed).
+function openDeviationModal() {
+  if (!canOperate()) { uiAlert({ title: 'Not permitted', message: 'Viewers cannot add survey logs.' }); return; }
+  document.getElementById('dl-hole').value = '';
+  document.getElementById('dl-zone').innerHTML = '<option value="">— none —</option>' + (state.zones || []).map(z => `<option value="${z.name}">${z.name}</option>`).join('');
+  document.getElementById('dl-method').value = '';
+  document.getElementById('dl-azimuth').value = '';
+  document.getElementById('dl-dip').value = '';
+  document.getElementById('dl-holetype').value = '';
+  document.getElementById('dl-final').value = '';
+  document.getElementById('dl-total').value = '';
+  document.getElementById('dl-start').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('dl-completed').value = '';
+  openModal('modal-dev-log');
+}
+function saveDeviationLog() {
+  if (!canOperate()) return;
+  const hole = (document.getElementById('dl-hole').value || '').trim();
+  if (!hole) { uiAlert({ title: 'Hole required', message: 'Enter the hole / well identifier.' }); return; }
+  const azimuth = (document.getElementById('dl-azimuth').value || '').trim();
+  const dip = (document.getElementById('dl-dip').value || '').trim();
+  const finalDepth = (document.getElementById('dl-final').value || '').trim();
+  const totalDepth = (document.getElementById('dl-total').value || '').trim();
+  const surveyMethod = (document.getElementById('dl-method').value || '').trim();
+  const zone = document.getElementById('dl-zone').value || '';
+  const holeType = (document.getElementById('dl-holetype').value || '').trim();
+  const startDate = document.getElementById('dl-start').value || '';
+  const completedDate = document.getElementById('dl-completed').value || '';
+  // Build an "all" map mirroring the CSV column names so the View-all detail works.
+  const all = {
+    HOLE_NUMBER: hole, AZIMUTH_DECIMAL: azimuth, DIP_DECIMAL: dip,
+    FINAL_DEPTH: finalDepth, TOTAL_DEPTH: totalDepth, SURVEY_METHOD: surveyMethod,
+    COLLAR_ZONE: zone, HOLE_TYPE_CODE: holeType, START_DATE: startDate, COMPLETED_DATE: completedDate,
+  };
+  state.deviationSurveys.unshift({
+    id: 'DEV-' + Date.now(),
+    mineId: state.activeMine,
+    hole, azimuth, dip, finalDepth, totalDepth, surveyMethod, zone, holeType, startDate, completedDate,
+    all,
+  });
+  logAudit('ADD_DEVIATION', `Added deviation survey log for ${hole}`);
+  closeModal('modal-dev-log');
+  persistState();
+  renderDeviationSurvey();
+}
+
+// Show every column of a single imported survey row.
+function viewDeviationRow(id) {
+  const d = (state.deviationSurveys || []).find(x => x.id === id);
+  if (!d) return;
+  const all = d.all || {};
+  const cols = (state.deviationColumns && state.deviationColumns.length)
+    ? state.deviationColumns
+    : Object.keys(all);
+  document.getElementById('dev-row-title').textContent = `Survey row · ${d.hole || ''}`.trim();
+  document.getElementById('dev-row-tbody').innerHTML = cols.map(c => {
+    const v = all[c] != null ? String(all[c]) : '';
+    return `<tr><td style="font-weight:600;white-space:nowrap;vertical-align:top;">${c}</td><td style="white-space:pre-wrap;">${v ? v.replace(/</g,'&lt;') : '—'}</td></tr>`;
+  }).join('') || '<tr><td colspan="2" class="empty">No columns</td></tr>';
+  openModal('modal-dev-row');
+}
+
 function renderReports() {
   renderReportScopeInputs();
   renderReportCustomization();
@@ -6590,7 +7542,7 @@ function renderReports() {
         <td class="text-dim">${r.generatedBy}</td>
         <td>
           <button class="btn btn-ghost btn-sm" onclick="rePrintReport('${r.id}')">Re-print →</button>
-          <button class="btn btn-ghost btn-sm" onclick="deleteReport('${r.id}')" style="color:#c73e1d;">Delete</button>
+          <button class="btn btn-ghost btn-sm not-viewer" onclick="deleteReport('${r.id}')" style="color:#c73e1d;">Delete</button>
         </td>
       </tr>
     `;
@@ -6650,12 +7602,20 @@ function openUserModal(userId) {
 
   const title = document.getElementById('user-modal-title');
   const btn   = document.getElementById('modal-user-save-btn');
+  const codeInput = document.getElementById('u-accesscode');
+  const codeHint  = document.getElementById('u-code-hint');
+  const codeActionHelp = document.getElementById('u-code-action-help');
   if (u) {
     document.getElementById('u-first').value = u.firstName || '';
     document.getElementById('u-last').value  = u.lastName || '';
     document.getElementById('u-email').value = u.email || '';
     document.getElementById('u-jobtitle').value = u.jobTitle || '';
     document.getElementById('u-email').disabled = true; // email is the identity key
+    if (codeInput) codeInput.value = u.accessCode || '';
+    if (codeHint) codeHint.textContent = u.accessCode ? '(edit or reset to issue a new code)' : '(none set — create one)';
+    if (codeActionHelp) codeActionHelp.textContent = u.accessCode
+      ? 'Change this value to reset the code, or click Generate for a new one. The person signs in with it.'
+      : 'No code set yet. Enter one or click Generate, then save to issue it.';
     if (title) title.textContent = 'Edit access';
     if (btn) btn.textContent = 'Save changes';
   } else {
@@ -6664,10 +7624,21 @@ function openUserModal(userId) {
     document.getElementById('u-email').value = '';
     document.getElementById('u-jobtitle').value = '';
     document.getElementById('u-email').disabled = false;
+    if (codeInput) codeInput.value = '';
+    if (codeHint) codeHint.textContent = '(required to sign in)';
+    if (codeActionHelp) codeActionHelp.textContent = 'Create a code or click Generate. The person signs in with their email and this code.';
     if (title) title.textContent = 'Grant platform access';
     if (btn) btn.textContent = 'Grant access';
   }
   openModal('modal-user');
+}
+
+// Generate a readable access code from the entered name (or random) for the user modal.
+function generateAccessCode() {
+  const first = (document.getElementById('u-first').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const base = first || 'USER';
+  const suffix = Math.floor(1000 + Math.random() * 9000); // 4 digits
+  document.getElementById('u-accesscode').value = `${base}-${suffix}`;
 }
 
 function readPermissionCheckboxes() {
@@ -6681,10 +7652,12 @@ function saveUser() {
   const email = (document.getElementById('u-email').value || '').trim().toLowerCase();
   const permissions = readPermissionCheckboxes();
   const jobTitle   = document.getElementById('u-jobtitle').value;
+  const accessCode = (document.getElementById('u-accesscode').value || '').trim();
 
   if (!first || !last) { uiAlert('Enter the first and last name.'); return; }
   if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { uiAlert('Enter a valid work email.'); return; }
   if (!permissions.length) { uiAlert({ title: 'Permission required', message: 'Choose a permission for this user (Admin, Editor, or Viewer).' }); return; }
+  if (!accessCode) { uiAlert({ title: 'Access code required', message: 'Create an access code (or click Generate) so this person can sign in.' }); return; }
 
   const permLabel = permissions[0];
 
@@ -6692,9 +7665,14 @@ function saveUser() {
     const idx = state.users.findIndex(x => x.id === editingUserId);
     if (idx !== -1) {
       const before = state.users[idx];
-      state.users[idx] = { ...before, firstName: first, lastName: last, permissions, jobTitle };
+      const codeChanged = before.accessCode !== accessCode;
+      state.users[idx] = { ...before, firstName: first, lastName: last, permissions, jobTitle, accessCode };
       delete state.users[idx].permission; // drop legacy single field
-      logAudit('UPDATE_ACCESS', `Updated ${email}: ${permLabel}${jobTitle ? ' · ' + jobTitle : ''}`);
+      logAudit('UPDATE_ACCESS', `Updated ${email}: ${permLabel}${jobTitle ? ' · ' + jobTitle : ''}${codeChanged ? ' · access code reset' : ''}`);
+      if (codeChanged) {
+        pushNotification(email, 'Your Denison access code has been updated',
+          `Hi ${first}, your access code has been ${before.accessCode ? 'reset' : 'set'}. Use it with your email to sign in.`);
+      }
     }
     editingUserId = null;
   } else {
@@ -6702,15 +7680,15 @@ function saveUser() {
     state.users.unshift({
       id: 'USR-' + String(++_userSeq).padStart(4, '0'),
       firstName: first, lastName: last, email,
-      permissions, jobTitle,
+      permissions, jobTitle, accessCode,
       status: 'Active',
       grantedBy: currentUserEmail(),
       grantedAt: new Date().toISOString(),
     });
     logAudit('GRANT_ACCESS', `Granted ${permLabel} access to ${email}${jobTitle ? ' (' + jobTitle + ')' : ''}`);
     pushNotification(email, 'You have been granted access to the Denison platform',
-      `Hi ${first}, you've been granted ${permLabel} access${jobTitle ? ' as ' + jobTitle : ''} to the Denison Operations platform. Sign in with this work email address.`);
-    uiAlert({ title: 'Access granted', message: `A notification email has been sent to ${email} (simulated).`, eyebrow: 'success' });
+      `Hi ${first}, you've been granted ${permLabel} access${jobTitle ? ' as ' + jobTitle : ''} to the Denison Operations platform. Sign in with your work email and access code: ${accessCode}`);
+    uiAlert({ title: 'Access granted', message: `A notification email with the access code has been sent to ${email} (simulated).`, eyebrow: 'success' });
   }
   closeModal('modal-user');
   renderUsers();
@@ -6859,8 +7837,151 @@ function renderActivityLog() {
   _renderLogInto('activity-log-tbody', 'activity-log-search', 'field');
 }
 
+// ===== Zones CRUD (admin) =====
+function renderAdminZones() {
+  const tbody = document.getElementById('admin-zones-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = (state.zones || []).map(z => `<tr>
+      <td class="mono">${z.id}</td>
+      <td><strong>${z.name}</strong></td>
+      <td style="text-align:right;white-space:nowrap;">
+        <button class="btn btn-ghost btn-sm" onclick="openZoneModal('${z.id}')">Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteZone('${z.id}')" style="color:var(--danger,#c0392b);">Delete</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="3" class="empty">No zones</td></tr>`;
+}
+function openZoneModal(id) {
+  if (!isAdminTier()) { uiAlert({ title: 'Not permitted', message: 'Only administrators can manage zones.' }); return; }
+  const z = id ? (state.zones || []).find(z => z.id === id) : null;
+  document.getElementById('zone-edit-id').value = z ? z.id : '';
+  document.getElementById('zone-id').value = z ? z.id : '';
+  document.getElementById('zone-name').value = z ? z.name : '';
+  document.getElementById('zone-id').disabled = !!z; // ID is the key; don't rename it
+  document.getElementById('zone-modal-eyebrow').textContent = z ? 'edit zone' : 'new zone';
+  document.getElementById('zone-modal-title').textContent = z ? 'Edit zone' : 'Create a zone';
+  document.getElementById('zone-save-btn').textContent = z ? 'Save changes' : 'Create zone';
+  openModal('modal-zone');
+}
+function saveZone() {
+  if (!isAdminTier()) return;
+  const editId = document.getElementById('zone-edit-id').value;
+  const id = (document.getElementById('zone-id').value || '').trim().toUpperCase();
+  const name = (document.getElementById('zone-name').value || '').trim();
+  if (!id || !name) { uiAlert({ title: 'Required', message: 'Both ID and display name are required.' }); return; }
+  if (editId) {
+    const z = (state.zones || []).find(z => z.id === editId);
+    if (z) { z.name = name; logAudit('EDIT_ZONE', `Renamed zone ${editId} to "${name}"`); }
+  } else {
+    if ((state.zones || []).some(z => z.id === id)) { uiAlert({ title: 'Already exists', message: `Zone "${id}" already exists.` }); return; }
+    state.zones.push({ id, name });
+    logAudit('CREATE_ZONE', `Created zone ${id} ("${name}")`);
+  }
+  closeModal('modal-zone');
+  persistState();
+  renderAdminZones();
+  renderContextBar();
+  renderAll();
+}
+async function deleteZone(id) {
+  if (!isAdminTier()) return;
+  if ((state.zones || []).length <= 1) { uiAlert({ title: 'Cannot delete', message: 'At least one zone must remain.' }); return; }
+  if (!(await uiConfirm({ title: 'Delete zone?', message: `Delete ${zoneName(id)}? Wells and drills already tagged to it keep their tag but the zone won't be selectable.`, okLabel: 'Delete zone', danger: true }))) return;
+  state.zones = (state.zones || []).filter(z => z.id !== id);
+  logAudit('DELETE_ZONE', `Deleted zone ${id}`);
+  // If the active context used this zone, fall back to the first remaining zone.
+  if ((activePhase || '').split('-P')[0] === id) {
+    activePhase = `${state.zones[0].id}-P${(activePhase || 'A-P1').split('-P')[1] || '1'}`;
+  }
+  persistState();
+  renderAdminZones();
+  renderContextBar();
+  renderAll();
+}
+
+// ===== Phases CRUD (admin) =====
+function renderAdminPhases() {
+  const tbody = document.getElementById('admin-phases-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = (state.phases || []).map(p => `<tr>
+      <td class="mono">${p.id}</td>
+      <td><strong>${p.name}</strong></td>
+      <td style="text-align:right;white-space:nowrap;">
+        <button class="btn btn-ghost btn-sm" onclick="openPhaseModal('${p.id}')">Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="deletePhase('${p.id}')" style="color:var(--danger,#c0392b);">Delete</button>
+      </td>
+    </tr>`).join('') || `<tr><td colspan="3" class="empty">No phases</td></tr>`;
+}
+function openPhaseModal(id) {
+  if (!isAdminTier()) { uiAlert({ title: 'Not permitted', message: 'Only administrators can manage phases.' }); return; }
+  const p = id ? (state.phases || []).find(p => p.id === id) : null;
+  document.getElementById('phase-edit-id').value = p ? p.id : '';
+  document.getElementById('phase-id').value = p ? p.id : '';
+  document.getElementById('phase-name').value = p ? p.name : '';
+  document.getElementById('phase-id').disabled = !!p;
+  document.getElementById('phase-modal-eyebrow').textContent = p ? 'edit phase' : 'new phase';
+  document.getElementById('phase-modal-title').textContent = p ? 'Edit phase' : 'Create a phase';
+  document.getElementById('phase-save-btn').textContent = p ? 'Save changes' : 'Create phase';
+  openModal('modal-phase');
+}
+function savePhase() {
+  if (!isAdminTier()) return;
+  const editId = document.getElementById('phase-edit-id').value;
+  const id = (document.getElementById('phase-id').value || '').trim();
+  const name = (document.getElementById('phase-name').value || '').trim();
+  if (!id || !name) { uiAlert({ title: 'Required', message: 'Both ID and display name are required.' }); return; }
+  if (editId) {
+    const p = (state.phases || []).find(p => p.id === editId);
+    if (p) { p.name = name; logAudit('EDIT_PHASE', `Renamed phase ${editId} to "${name}"`); }
+  } else {
+    if ((state.phases || []).some(p => p.id === id)) { uiAlert({ title: 'Already exists', message: `Phase "${id}" already exists.` }); return; }
+    state.phases.push({ id, name });
+    logAudit('CREATE_PHASE', `Created phase ${id} ("${name}")`);
+  }
+  closeModal('modal-phase');
+  persistState();
+  renderAdminPhases();
+  renderContextBar();
+  renderAll();
+}
+async function deletePhase(id) {
+  if (!isAdminTier()) return;
+  if ((state.phases || []).length <= 1) { uiAlert({ title: 'Cannot delete', message: 'At least one phase must remain.' }); return; }
+  if (!(await uiConfirm({ title: 'Delete phase?', message: `Delete ${phaseName(id)}?`, okLabel: 'Delete phase', danger: true }))) return;
+  state.phases = (state.phases || []).filter(p => p.id !== id);
+  logAudit('DELETE_PHASE', `Deleted phase ${id}`);
+  if (((activePhase || '').split('-P')[1] || '1') === id) {
+    activePhase = `${(activePhase || 'A-P1').split('-P')[0]}-P${state.phases[0].id}`;
+  }
+  persistState();
+  renderAdminPhases();
+  renderContextBar();
+  renderAll();
+}
+
+function renderAdminMines() {
+  const tbody = document.getElementById('admin-mines-tbody');
+  if (!tbody) return;
+  tbody.innerHTML = (state.mines || []).map(m => {
+    const wellCount  = (state.wells  || []).filter(w => w.mineId === m.id).length;
+    const drillCount = (state.drills || []).filter(d => d.mineId === m.id).length;
+    const isActive = m.id === state.activeMine;
+    return `<tr>
+      <td><strong>${m.name}</strong>${isActive ? ' <span class="pill pill-green" style="font-size:10px;font-weight:700;margin-left:6px;">Active</span>' : ''}</td>
+      <td>${m.sub || '—'}</td>
+      <td class="mono">${wellCount}</td>
+      <td class="mono">${drillCount}</td>
+      <td style="text-align:right;">
+        ${isActive ? '' : `<button class="btn btn-ghost btn-sm" onclick="switchMine('${m.id}')">Switch to</button>`}
+      </td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="5" class="empty">No mine sites yet</td></tr>`;
+}
+
 function renderAdmin() {
   renderGeologists();
+  renderAdminMines();
+  renderAdminZones();
+  renderAdminPhases();
   renderUsers();
   renderAuditLog();
   const tbody = document.getElementById('admin-expectations-tbody');
@@ -6870,6 +7991,8 @@ function renderAdmin() {
     const exp = window.TASK_EXPECTATIONS[taskName] || { start: '', end: '' };
     const currentMetric = window.TASK_HEADLINE_METRIC[taskName] || 'count_week';
     const totalTarget   = window.TASK_TOTAL_TARGET[taskName] ?? 0;
+    const wellsNeeded   = window.TASK_WELLS_NEEDED[taskName] ?? 0;
+    const perWell       = perWellTarget(taskName);
     const metricUnit    = HEADLINE_METRICS[currentMetric]?.unit || '';
     const metricOpts = Object.entries(HEADLINE_METRICS).map(([k, m]) =>
       `<option value="${k}" ${k === currentMetric ? 'selected' : ''}>${m.label}</option>`
@@ -6912,6 +8035,13 @@ function renderAdmin() {
             <span style="font-size:11px;color:var(--ink-dim);font-family:var(--font-mono);">${unitStr}</span>
           </div>
         </td>
+        <td>
+          <input type="number" data-task="${taskName}" data-field="wellsNeeded" value="${wellsNeeded}" min="0" step="1" style="width:80px;font-family:var(--font-mono);font-size:12px;padding:6px 8px;" />
+        </td>
+        <td>
+          <span class="mono" style="font-size:12px;font-weight:700;">${perWell}</span>
+          <span style="font-size:11px;color:var(--ink-dim);font-family:var(--font-mono);"> ${unitStr}/well</span>
+        </td>
         <td>${ratesHtml}</td>
       </tr>
     `;
@@ -6929,6 +8059,7 @@ function saveAdminExpectations() {
     if (field === 'durUnit')        window.TASK_DURATIONS[task].unit     = el.value;
     if (field === 'headlineMetric') window.TASK_HEADLINE_METRIC[task]    = el.value;
     if (field === 'totalTarget')    window.TASK_TOTAL_TARGET[task]       = +el.value || 0;
+    if (field === 'wellsNeeded')    window.TASK_WELLS_NEEDED[task]       = +el.value || 0;
   });
   renderTaskMetrics();
   renderDashboardTaskHeadline();
@@ -7146,44 +8277,163 @@ function renderTaskMetricCard(s) {
   `;
 }
 
+/* Return the sub-buckets that make up the currently selected period.
+   Each returned item: { label, start, end } covering [start, end] inclusive (date strings).
+   - week    -> 7 days (Mon..Sun) of the selected week
+   - month   -> the weeks of the selected month
+   - quarter -> the 3 months of the selected quarter
+   - year    -> the 4 quarters of the selected year
+   - day     -> the 7 days of the week containing the selected day
+   The over-time bar chart plots one bar per sub-bucket = the metric for that sub-unit. */
+function subBucketsForSelectedPeriod() {
+  const period = prodState.period;
+  const key = prodState.periodKey;
+  const iso = d => d.toISOString().slice(0, 10);
+  const addDays = (d, n) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() + n); return x; };
+  const out = [];
+
+  if (period === 'day' || period === 'week') {
+    // Determine the Monday of the relevant week
+    let ref;
+    if (period === 'day') ref = key ? new Date(key + 'T00:00:00Z') : new Date();
+    else {
+      // weekKey like "2026-W21" -> Monday of that ISO week
+      if (key && /^\d{4}-W\d{2}$/.test(key)) {
+        const [y, w] = key.split('-W').map(Number);
+        const simple = new Date(Date.UTC(y, 0, 1 + (w - 1) * 7));
+        const dow = simple.getUTCDay() || 7;
+        ref = addDays(simple, -dow + 1);
+      } else ref = new Date();
+    }
+    const dow = ref.getUTCDay() || 7;
+    const monday = addDays(ref, -dow + 1);
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(monday, i);
+      out.push({ label: d.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }), start: iso(d), end: iso(d) });
+    }
+    return out;
+  }
+
+  if (period === 'month') {
+    const [y, m] = (key && /^\d{4}-\d{2}$/.test(key)) ? key.split('-').map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1];
+    const daysInMonth = new Date(y, m, 0).getDate();
+    // Group into weeks-of-month: 1-7, 8-14, 15-21, 22-28, 29-end
+    let wk = 1;
+    for (let startDay = 1; startDay <= daysInMonth; startDay += 7, wk++) {
+      const endDay = Math.min(startDay + 6, daysInMonth);
+      const s = new Date(Date.UTC(y, m - 1, startDay));
+      const e = new Date(Date.UTC(y, m - 1, endDay));
+      out.push({ label: 'Wk ' + wk, start: iso(s), end: iso(e) });
+    }
+    return out;
+  }
+
+  if (period === 'quarter') {
+    const [y, q] = (key && /^\d{4}-Q\d$/.test(key)) ? [Number(key.split('-Q')[0]), Number(key.split('-Q')[1])] : [new Date().getFullYear(), Math.floor(new Date().getMonth() / 3) + 1];
+    const startMonth = (q - 1) * 3;
+    for (let i = 0; i < 3; i++) {
+      const mo = startMonth + i;
+      const s = new Date(Date.UTC(y, mo, 1));
+      const e = new Date(Date.UTC(y, mo + 1, 0));
+      out.push({ label: s.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }), start: iso(s), end: iso(e) });
+    }
+    return out;
+  }
+
+  // year -> 4 quarters
+  const y = (key && /^\d{4}$/.test(key)) ? Number(key) : new Date().getFullYear();
+  for (let q = 1; q <= 4; q++) {
+    const startMonth = (q - 1) * 3;
+    const s = new Date(Date.UTC(y, startMonth, 1));
+    const e = new Date(Date.UTC(y, startMonth + 3, 0));
+    out.push({ label: 'Q' + q, start: iso(s), end: iso(e) });
+  }
+  return out;
+}
+
+/* Compute a task's headline metric over an arbitrary list of task entries.
+   This mirrors HEADLINE_METRICS but operates on a pre-scoped subset (already
+   filtered by mine/zone/well/date), so the bar chart and Expected-vs-Actual
+   chart sum the configured per-task metric — e.g. Survey = count of surveys —
+   rather than the raw `actual` field. Falls back to a generic entry count. */
+function metricForEntries(taskName, entries) {
+  const metricKey = window.TASK_HEADLINE_METRIC[taskName] || 'count_total';
+  switch (metricKey) {
+    case 'count_week':
+    case 'count_total':
+      return entries.length; // count of task entries
+    case 'completed_wells':
+    case 'remaining_wells':
+      return new Set(entries.filter(t => t.status === 'Complete').map(t => t.wellId)).size;
+    case 'avg_duration': {
+      const rows = entries.filter(t => t.duration > 0);
+      return rows.length ? +(rows.reduce((s, t) => s + t.duration, 0) / rows.length).toFixed(1) : 0;
+    }
+    case 'total_minutes_today':
+      return +(entries.reduce((s, t) => s + (t.duration || 0), 0)).toFixed(1);
+    case 'total_actual':
+      return +(entries.reduce((s, t) => s + (t.actual || 0), 0)).toFixed(1);
+    default:
+      return entries.length; // generic fallback = count
+  }
+}
+
 function renderTrendChart() {
   const chart = document.getElementById('trend-chart');
   if (!chart) return;
   const period = prodState.period;
-  const N = period === 'year' ? 5 : period === 'quarter' ? 8 : 12;
-  const bucketMap = {};
-  state.tasks.forEach(t => {
-    if (!passesFilters(t)) return;
-    const k = bucketKey(t.date, period);
-    if (!bucketMap[k]) bucketMap[k] = { expected: 0, actual: 0 };
-    bucketMap[k].expected += t.expected;
-    bucketMap[k].actual   += t.actual;
+  const wellIds = activeContextWellIds();
+
+  // Sub-buckets that divide the SELECTED period (e.g. week -> 7 days).
+  const subs = subBucketsForSelectedPeriod();
+
+  // For each sub-bucket, gather scoped task entries within its date range,
+  // grouped by task type, then apply each task's headline metric and sum.
+  const rows = subs.map(sb => {
+    const byTask = {};
+    let expected = 0;
+    state.tasks.forEach(t => {
+      if (!wellIds.has(t.wellId)) return;          // active mine + zone
+      if (!passesFilters(t)) return;               // task + well filters
+      if (t.date < sb.start || t.date > sb.end) return; // within sub-bucket window
+      (byTask[t.task] = byTask[t.task] || []).push(t);
+      expected += (+t.expected || 0);
+    });
+    let metric = 0;
+    Object.entries(byTask).forEach(([taskName, entries]) => { metric += metricForEntries(taskName, entries); });
+    return { label: sb.label, metric, expected };
   });
-  const keys = Object.keys(bucketMap).sort().slice(-N);
-  if (!keys.length) { chart.innerHTML = `<div class="trend-empty">No data for selected filters</div>`; return; }
-  const max = Math.max(...keys.flatMap(k => [bucketMap[k].expected, bucketMap[k].actual])) * 1.15 || 1;
-  chart.innerHTML = keys.map(k => {
-    const v = bucketMap[k];
-    const h = (v.actual / max) * 100;
-    const t = (v.expected / max) * 100;
-    const variance = v.expected ? ((v.actual - v.expected) / v.expected) * 100 : 0;
-    const cls = variance >= 0 ? 'over' : variance < -5 ? 'under' : '';
-    return `
-      <div class="trend-bar">
-        <div class="trend-bar-value">${v.actual.toFixed(0)}</div>
-        <div class="trend-bar-track">
-          <div class="trend-bar-fill ${cls}" style="height:${h}%"></div>
-          <div class="trend-bar-expected" style="bottom:${t}%"></div>
+
+  if (!rows.some(r => r.metric || r.expected)) {
+    chart.innerHTML = `<div class="trend-empty">No data for the selected period</div>`;
+  } else {
+    const max = Math.max(...rows.flatMap(r => [r.expected, r.metric])) * 1.15 || 1;
+    chart.innerHTML = rows.map(r => {
+      const h = (r.metric / max) * 100;
+      const t = (r.expected / max) * 100;
+      const variance = r.expected ? ((r.metric - r.expected) / r.expected) * 100 : 0;
+      const cls = variance >= 0 ? 'over' : variance < -5 ? 'under' : '';
+      return `
+        <div class="trend-bar">
+          <div class="trend-bar-value">${(+r.metric).toFixed(0)}</div>
+          <div class="trend-bar-track">
+            <div class="trend-bar-fill ${cls}" style="height:${h}%"></div>
+            <div class="trend-bar-expected" style="bottom:${t}%"></div>
+          </div>
+          <div class="trend-bar-label">${r.label}</div>
         </div>
-        <div class="trend-bar-label">${bucketShortLabel(k, period)}</div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
+  }
+
+  // Title reflects what each bar represents within the selected period
+  const taskSuffix = prodState.task ? ` · ${prodState.task}` : '';
   document.getElementById('trend-title').textContent =
-    period === 'year'    ? 'Trend — last 5 years'
-  : period === 'quarter' ? 'Trend — last 8 quarters'
-  : period === 'month'   ? 'Trend — last 12 months'
-                         : 'Trend — last 12 weeks';
+    period === 'day'     ? `This week by day${taskSuffix}`
+  : period === 'week'    ? `Selected week by day${taskSuffix}`
+  : period === 'month'   ? `Selected month by week${taskSuffix}`
+  : period === 'quarter' ? `Selected quarter by month${taskSuffix}`
+                         : `Selected year by quarter${taskSuffix}`;
 }
 function renderBreakdowns(rows) {
   const byTask = {};
@@ -7253,6 +8503,24 @@ const COMPARE_B = '#f5b800';
 /* ============================================================
    COMPARISON HELPERS — list of all buckets present in a dataset
 ============================================================ */
+function recentBuckets(period, n) {
+  // Generate the last n period buckets ending at today (newest first), so the
+  // compare dropdowns are always populated even when little/no data exists.
+  n = n || 12;
+  const keys = [];
+  const today = new Date();
+  for (let i = 0; i < n; i++) {
+    const d = new Date(today);
+    if (period === 'day')        d.setDate(today.getDate() - i);
+    else if (period === 'week')  d.setDate(today.getDate() - i * 7);
+    else if (period === 'month') d.setMonth(today.getMonth() - i);
+    else if (period === 'quarter') d.setMonth(today.getMonth() - i * 3);
+    else if (period === 'year')  d.setFullYear(today.getFullYear() - i);
+    keys.push(bucketKey(d.toISOString().slice(0, 10), period));
+  }
+  return Array.from(new Set(keys));
+}
+
 function availableBucketsFor(items, dateField, period, filterFn) {
   const set = new Set();
   items.forEach(it => {
@@ -7290,20 +8558,29 @@ function toggleProdCompare() {
 }
 
 function renderProdCompare() {
-  const buckets = availableBucketsFor(state.tasks, 'date', prodState.period, passesFilters);
-  populateCompareSelects('prod-period-a', 'prod-period-b', buckets, prodState.period, prodState.periodKey, prodState.periodKeyB);
+  const period = prodState.period;
+
+  // Build the option list: any buckets that have data, merged with the last 12
+  // periods, so the dropdowns are always populated. Labels are period-aware
+  // (weeks, months, quarters with month span, years).
+  const dataBuckets = availableBucketsFor(state.tasks, 'date', period, passesFilters);
+  const buckets = Array.from(new Set([...dataBuckets, ...recentBuckets(period, 12)]))
+    .sort().reverse();
+
+  populateCompareSelects('prod-period-a', 'prod-period-b', buckets, period, prodState.periodKey, prodState.periodKeyB);
+
   const a = document.getElementById('prod-period-a').value;
   const b = document.getElementById('prod-period-b').value;
   prodState.periodKey = a;
   prodState.periodKeyB = b;
 
-  const rowsA = state.tasks.filter(t => passesFilters(t) && bucketKey(t.date, prodState.period) === a);
-  const rowsB = state.tasks.filter(t => passesFilters(t) && bucketKey(t.date, prodState.period) === b);
+  const rowsA = state.tasks.filter(t => passesFilters(t) && bucketKey(t.date, period) === a);
+  const rowsB = state.tasks.filter(t => passesFilters(t) && bucketKey(t.date, period) === b);
 
-  document.getElementById('prod-pie-a-title').textContent = a ? bucketLabel(a, prodState.period) : '—';
-  document.getElementById('prod-pie-b-title').textContent = b ? bucketLabel(b, prodState.period) : '—';
-  document.getElementById('prod-scatter-a-title').textContent = a ? bucketLabel(a, prodState.period) : '—';
-  document.getElementById('prod-scatter-b-title').textContent = b ? bucketLabel(b, prodState.period) : '—';
+  document.getElementById('prod-pie-a-title').textContent = a ? bucketLabel(a, period) : '—';
+  document.getElementById('prod-pie-b-title').textContent = b ? bucketLabel(b, period) : '—';
+  document.getElementById('prod-scatter-a-title').textContent = a ? bucketLabel(a, period) : '—';
+  document.getElementById('prod-scatter-b-title').textContent = b ? bucketLabel(b, period) : '—';
 
   // pies: share by task
   const byTaskA = {}; rowsA.forEach(t => { byTaskA[t.task] = (byTaskA[t.task] || 0) + t.actual; });
@@ -7341,8 +8618,10 @@ function renderProdCompare() {
 
 ['prod-period-a', 'prod-period-b'].forEach(id => {
   document.getElementById(id)?.addEventListener('change', (e) => {
-    if (id === 'prod-period-a') prodState.periodKey = e.target.value;
-    else prodState.periodKeyB = e.target.value;
+    // The dropdown value IS the bucket key (e.g. 2026-W21, 2026-05, 2026-Q2, 2026).
+    const key = e.target.value;
+    if (id === 'prod-period-a') prodState.periodKey = key;
+    else prodState.periodKeyB = key;
     renderProdCompare();
   });
 });
@@ -7449,18 +8728,16 @@ document.querySelectorAll('.period-btn').forEach(btn => {
     }
   });
 });
-['prod-period-select','prod-task-filter'].forEach(id => {
-  document.getElementById(id)?.addEventListener('change', (e) => {
-    const v = e.target.value;
-    if (id === 'prod-period-select') prodState.periodKey = v;
-    if (id === 'prod-task-filter')   prodState.task = v;
-    renderProduction();
-  });
+document.getElementById('prod-task-filter')?.addEventListener('change', (e) => {
+  prodState.task = e.target.value;
+  renderProduction();
 });
 
-// Daily date picker — change handler
+// Period date picker — applies to every period; the picked date selects the
+// week / month / quarter / year that contains it.
 document.getElementById('prod-period-date')?.addEventListener('change', (e) => {
-  prodState.periodKey = e.target.value;
+  prodState.periodDate = e.target.value;
+  prodState.periodKey = bucketKey(prodState.periodDate, prodState.period);
   renderProduction();
 });
 
@@ -7728,18 +9005,37 @@ const CSV_FIELDS = [
   { key: 'easting',   label: 'Easting (latitude)',   required: false, aliases: ['easting','east','latitude','lat'] },
   { key: 'collar',    label: 'Collar',         required: false, aliases: ['collar','collar_elev','elevation','rl'] },
   { key: 'geology',   label: 'Geology',        required: false, aliases: ['geology','lithology','litho','comment','notes','remarks'] },
+  { key: 'shift',     label: 'Shift',          required: false, aliases: ['shift'] },
 ];
 
 let csvParsed = null;   // { headers: [...], rows: [{...}] }
 let csvMapping = {};    // { fieldKey: headerName | '' }
+let csvTarget = 'metrics'; // 'metrics' | 'readings'
 
-function openCsvImport() {
+function openCsvImport(target) {
+  csvTarget = (target === 'readings') ? 'readings' : 'metrics';
   csvParsed = null;
   csvMapping = {};
   document.getElementById('csv-file').value = '';
   document.getElementById('csv-mapping').style.display = 'none';
   document.getElementById('csv-preview').style.display = 'none';
   document.getElementById('csv-commit-btn').disabled = true;
+  // Tailor the modal copy to the target
+  const title = document.getElementById('csv-modal-title');
+  const desc  = document.getElementById('csv-modal-desc');
+  if (csvTarget === 'readings') {
+    if (title) title.textContent = 'Import readings from CSV';
+    if (desc) desc.innerHTML = 'Upload a CSV with one row per reading. Expected columns: '
+      + '<code style="font-family:var(--font-mono);font-size:11px;background:var(--surface);padding:2px 6px;border-radius:4px;">well_id, drill_id, date, depth, deviation, azimuth, geology, shift</code>. '
+      + 'Column names are matched loosely (case-insensitive). You can remap any column below after selecting a file.';
+    document.getElementById('csv-commit-btn').textContent = 'Import readings';
+  } else {
+    if (title) title.textContent = 'Import drill metrics from CSV';
+    if (desc) desc.innerHTML = 'Upload a CSV with one row per drill metric. Expected columns: '
+      + '<code style="font-family:var(--font-mono);font-size:11px;background:var(--surface);padding:2px 6px;border-radius:4px;">well_id, drill_id, date, depth, deviation, azimuth, northing, easting, collar, geology</code>. '
+      + 'Column names are matched loosely (case-insensitive). You can remap any column below after selecting a file.';
+    document.getElementById('csv-commit-btn').textContent = 'Import rows';
+  }
   openModal('modal-csv');
 }
 
@@ -7852,26 +9148,50 @@ function commitCsvImport() {
     const drill  = get('drill').trim();
     const date   = get('date').trim();
     if (!wellId || !drill || !date) return; // skip incomplete rows
-    state.drillMetrics.unshift({
-      id: 'M-' + (Math.floor(Math.random() * 900000) + 100000),
-      date, drill, wellId,
-      depth:     +get('depth') || 0,
-      deviation: +get('deviation') || 0,
-      azimuth:   +get('azimuth') || 0,
-      northing:  +get('northing') || 0,
-      easting:   +get('easting') || 0,
-      collar:    +get('collar') || 0,
-      geology:   get('geology') || '',
-      by:        (state.user?.name || 'CSV import') + ' (CSV)',
-      importedAt: new Date().toISOString(),
-    });
+    if (csvTarget === 'readings') {
+      state.readings.unshift({
+        id: 'R-' + (Math.floor(Math.random() * 900000) + 100000),
+        date, drill, wellId,
+        shift:     get('shift') || 'Day',
+        depth:     +get('depth') || 0,
+        delta:     0,
+        deviation: +get('deviation') || 0,
+        azimuth:   +get('azimuth') || 0,
+        geology:   get('geology') || '',
+        by:        (state.user?.name || 'CSV import') + ' (CSV)',
+        importedAt: new Date().toISOString(),
+      });
+    } else {
+      state.drillMetrics.unshift({
+        id: 'M-' + (Math.floor(Math.random() * 900000) + 100000),
+        date, drill, wellId,
+        depth:     +get('depth') || 0,
+        deviation: +get('deviation') || 0,
+        azimuth:   +get('azimuth') || 0,
+        northing:  +get('northing') || 0,
+        easting:   +get('easting') || 0,
+        collar:    +get('collar') || 0,
+        geology:   get('geology') || '',
+        by:        (state.user?.name || 'CSV import') + ' (CSV)',
+        importedAt: new Date().toISOString(),
+      });
+    }
     imported++;
   });
   closeModal('modal-csv');
-  renderMetrics();
-  renderDrillMetrics();
-  persistState();
-  uiAlert(`Imported ${imported} drill metric ${imported === 1 ? 'row' : 'rows'} from CSV.`);
+  if (csvTarget === 'readings') {
+    renderReadings();
+    renderDrillMetrics();
+    logAudit('IMPORT_READINGS', `Imported ${imported} reading row(s) from CSV`);
+    persistState();
+    uiAlert(`Imported ${imported} reading ${imported === 1 ? 'row' : 'rows'} from CSV.`);
+  } else {
+    renderMetrics();
+    renderDrillMetrics();
+    logAudit('IMPORT_METRICS', `Imported ${imported} drill metric row(s) from CSV`);
+    persistState();
+    uiAlert(`Imported ${imported} drill metric ${imported === 1 ? 'row' : 'rows'} from CSV.`);
+  }
 }
 
 function renderMetrics() {
@@ -8258,48 +9578,60 @@ function renderDashboardTaskHeadline() {
     return `<button class="pill pill-chip ${active}" onclick="setHeadlineTask('${t}')">${t}</button>`;
   }).join('');
 
-  // Compute the configured headline metric for the active task
+  // Compute the configured headline metric for the active task.
   const metricKey = window.TASK_HEADLINE_METRIC[activeHeadlineTask] || 'count_week';
   const metric = HEADLINE_METRICS[metricKey];
   if (!metric) return;
-  const value = metric.compute(activeHeadlineTask);
+
+  // Home page anchors to THE DAY BEFORE (yesterday): the big number is that
+  // task's value for yesterday, and we show the date it is for.
+  const today = new Date();
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  const yKey = yesterday.toISOString().slice(0, 10);
+  const value = metric.computeDaily
+    ? metric.computeDaily(activeHeadlineTask, yKey)
+    : state.tasks.filter(t => t.task === activeHeadlineTask && t.date === yKey).length;
 
   // Update hero metric labels + value
   const labelEl = document.getElementById('hero-metric-label');
   const valueEl = document.getElementById('hero-metric-value');
   const unitEl  = document.getElementById('hero-metric-unit');
   const deltaEl = document.getElementById('hero-metric-delta');
-  if (labelEl) labelEl.textContent = `${activeHeadlineTask} · ${metric.label}`;
+  const dateForEl = document.getElementById('hero-date-for');
+  if (dateForEl) {
+    dateForEl.textContent = 'For ' + yesterday.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+  if (labelEl) labelEl.textContent = `${activeHeadlineTask} · ${metric.label} (day before)`;
   if (valueEl) valueEl.textContent = value;
   if (unitEl)  unitEl.textContent  = metric.unit ? ' ' + metric.unit : '';
 
-  // Compute a delta: this-week count vs prior-week count, expressed as percent
-  const today = new Date();
-  const weekAgo = new Date(today); weekAgo.setDate(today.getDate() - 7);
-  const twoWeeksAgo = new Date(today); twoWeeksAgo.setDate(today.getDate() - 14);
-  const thisWeek = state.tasks.filter(t => t.task === activeHeadlineTask && new Date(t.date) >= weekAgo).length;
-  const lastWeek = state.tasks.filter(t => t.task === activeHeadlineTask && new Date(t.date) >= twoWeeksAgo && new Date(t.date) < weekAgo).length;
+  // Delta: yesterday vs the day before yesterday for this task.
+  const dayBefore = new Date(today); dayBefore.setDate(today.getDate() - 2);
+  const dbKey = dayBefore.toISOString().slice(0, 10);
+  const prevValue = metric.computeDaily
+    ? metric.computeDaily(activeHeadlineTask, dbKey)
+    : state.tasks.filter(t => t.task === activeHeadlineTask && t.date === dbKey).length;
   let deltaPct = 0;
-  if (lastWeek > 0) deltaPct = ((thisWeek - lastWeek) / lastWeek) * 100;
-  else if (thisWeek > 0) deltaPct = 100;
+  if (prevValue > 0) deltaPct = ((value - prevValue) / prevValue) * 100;
+  else if (value > 0) deltaPct = 100;
   if (deltaEl) {
     const up = deltaPct >= 0;
     deltaEl.className = 'pill ' + (up ? 'pill-green' : 'pill-pink');
     deltaEl.textContent = `${up ? '▲' : '▼'} ${Math.abs(deltaPct).toFixed(1)}%`;
   }
 
-  // Render the 7-day bars: daily count for the active task over the last 7 days
+  // Render the 7-day bars ending at YESTERDAY (the day before today).
   const chart = document.getElementById('hero-chart');
   const labels = document.getElementById('hero-chart-labels');
   if (chart) {
     const days = [];
-    for (let i = 6; i >= 0; i--) {
+    for (let i = 7; i >= 1; i--) {
       const d = new Date(today); d.setDate(today.getDate() - i);
       const key = d.toISOString().slice(0,10);
-      const value = metric.computeDaily
+      const dv = metric.computeDaily
         ? metric.computeDaily(activeHeadlineTask, key)
         : state.tasks.filter(t => t.task === activeHeadlineTask && t.date === key).length;
-      days.push({ d, value, key });
+      days.push({ d, value: dv, key });
     }
     const max = Math.max(1, ...days.map(x => x.value));
     chart.innerHTML = days.map((x, idx) => {
@@ -8312,11 +9644,10 @@ function renderDashboardTaskHeadline() {
   }
   if (labels) {
     const dayLetters = ['M','T','W','T','F','S','S'];
-    const todayDow = (today.getDay() + 6) % 7; // 0=Mon..6=Sun
-    // Rebuild labels so the leftmost letter is 6 days ago and rightmost is today
+    const yDow = ((yesterday.getDay() + 6) % 7); // 0=Mon..6=Sun for yesterday
     const rotated = [];
     for (let i = 6; i >= 0; i--) {
-      const idx = ((todayDow - i) % 7 + 7) % 7;
+      const idx = ((yDow - i) % 7 + 7) % 7;
       rotated.push(dayLetters[idx]);
     }
     labels.innerHTML = rotated.map(l => `<span>${l}</span>`).join('');
@@ -8432,6 +9763,9 @@ function renderAll() {
 document.querySelectorAll('.modal-overlay').forEach(o => {
   o.addEventListener('click', (e) => { if (e.target === o) o.classList.remove('active'); });
 });
+
+// Initialize the login screen on the Employee tab (shows the access-code field).
+setLoginRole('employee');
 </script>
 
 <!-- PDF print target. Hidden by default; only visible during window.print() -->
