@@ -2067,22 +2067,6 @@
         </div>
       </div>
 
-      <div class="panel" id="trend-panel">
-        <div class="panel-head">
-          <div>
-            <span class="page-script">over time</span>
-            <div class="panel-title" id="trend-title">Construction trend</div>
-          </div>
-          <div style="font-size:12px;color:var(--ink-dim);display:flex;gap:18px;font-weight:500;">
-            <div><span style="display:inline-block;width:12px;height:12px;background:var(--orange);vertical-align:middle;margin-right:6px;border-radius:4px;"></span> Actual</div>
-            <div><span style="display:inline-block;width:14px;height:0;vertical-align:middle;margin-right:6px;border-top:2px dashed var(--ink-2);"></span> Expected</div>
-          </div>
-        </div>
-        <div class="panel-body">
-          <div class="trend-chart" id="trend-chart"></div>
-        </div>
-      </div>
-
       <!-- SINGLE PERIOD VIEW (hidden when comparing) -->
       <div id="prod-single-view">
         <div class="panel" id="evao-panel">
@@ -2093,12 +2077,30 @@
               <div class="panel-sub" id="evao-sub">Target is set in Admin · series is the configured headline metric per day</div>
             </div>
             <div style="display:flex;gap:14px;align-items:center;font-size:11px;color:var(--ink-dim);font-weight:600;">
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:14px;height:3px;background:var(--brand-green);border-radius:2px;"></span>Actual</span>
-              <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:14px;height:0;border-top:2px dashed var(--gold-dark);"></span>Expected</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:16px;height:2px;background:var(--ink, #2b2b2b);"></span>Actual</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:16px;height:3px;background:var(--brand-green);border-radius:2px;"></span><span style="width:9px;height:9px;background:var(--gold-dark);border-radius:50%;"></span>Expected</span>
             </div>
           </div>
           <div class="panel-body">
             <div id="evao-chart-host" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <!-- Current rate vs Required rate over the period's sub-buckets -->
+        <div class="panel" id="rate-chart-panel" style="margin-top:14px;">
+          <div class="panel-head">
+            <div>
+              <span class="page-script">current vs required</span>
+              <div class="panel-title" id="rate-chart-title">Current rate vs required rate</div>
+              <div class="panel-sub" id="rate-chart-sub">Per sub-period · actual logged vs the pace needed to finish on time</div>
+            </div>
+            <div style="font-size:12px;color:var(--ink-dim);display:flex;gap:18px;font-weight:500;">
+              <div><span style="display:inline-block;width:16px;height:0;vertical-align:middle;margin-right:6px;border-top:2px solid var(--ink, #2b2b2b);"></span> Current</div>
+              <div><span style="display:inline-block;width:16px;height:0;vertical-align:middle;margin-right:4px;border-top:3px solid var(--brand-green, #3e8642);"></span><span style="display:inline-block;width:9px;height:9px;background:var(--gold-dark);vertical-align:middle;margin-right:6px;border-radius:50%;"></span> Required</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="rate-chart-host" style="width:100%;"></div>
           </div>
         </div>
 
@@ -2352,133 +2354,45 @@
 
       <div class="panel" style="margin-bottom:18px;">
         <div class="panel-body" style="padding:18px 24px;">
+          <div class="period-toggle" id="dm-period-toggle" style="margin-bottom:16px;">
+            <button class="period-btn" data-dmperiod="day">Daily</button>
+            <button class="period-btn active" data-dmperiod="week">Weekly</button>
+            <button class="period-btn" data-dmperiod="month">Monthly</button>
+            <button class="period-btn" data-dmperiod="quarter">Quarterly</button>
+            <button class="period-btn" data-dmperiod="year">Yearly</button>
+          </div>
           <div class="filters" style="margin:0;">
             <div class="filter-group">
-              <label class="filter-label">View by</label>
-              <select id="dm-view-by">
-                <option value="drill">Drill</option>
-                <option value="well">Well</option>
-              </select>
+              <label class="filter-label">Drill</label>
+              <select id="dm-drill"><option value="">All drills</option></select>
             </div>
             <div class="filter-group">
-              <label class="filter-label" id="dm-target-label">Drill</label>
-              <select id="dm-target"></select>
+              <label class="filter-label">Well</label>
+              <select id="dm-well"><option value="">All wells</option></select>
+            </div>
+          </div>
+          <!-- COMPARISON BAR (under the filters) -->
+          <div class="compare-bar" style="margin-top:16px;">
+            <div class="compare-toggle" id="dm-compare-toggle" onclick="toggleDmCompare()">
+              <div class="compare-switch"></div>
+              <span>Compare two periods</span>
+            </div>
+            <div class="compare-period-pair" id="dm-compare-pair">
+              <span class="compare-label-a">A</span>
+              <select id="dm-period-a"></select>
+              <span style="color:var(--ink-mute);font-weight:600;">vs</span>
+              <span class="compare-label-b">B</span>
+              <select id="dm-period-b"></select>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Rolling-window cards + logger rollup, one continuous grid -->
       <div class="kpi-grid" id="dm-windows"></div>
 
-      <div class="grid-2">
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <span class="page-script">lifetime</span>
-              <div class="panel-title">Totals</div>
-              <div class="panel-sub" id="dm-lifetime-sub">Across all readings</div>
-            </div>
-          </div>
-          <div class="panel-body">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
-              <div>
-                <div class="kpi-label">Total depth</div>
-                <div class="kpi-value" style="font-size:28px;"><span id="dm-total-depth">—</span><span class="kpi-unit">m</span></div>
-              </div>
-              <div>
-                <div class="kpi-label">Avg daily</div>
-                <div class="kpi-value" style="font-size:28px;"><span id="dm-avg-depth">—</span><span class="kpi-unit">m/d</span></div>
-              </div>
-              <div>
-                <div class="kpi-label">Avg deviation</div>
-                <div class="kpi-value" style="font-size:28px;"><span id="dm-avg-dev">—</span><span class="kpi-unit">°</span></div>
-              </div>
-              <div>
-                <div class="kpi-label">Avg azimuth</div>
-                <div class="kpi-value" style="font-size:28px;"><span id="dm-avg-azi">—</span><span class="kpi-unit">°</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <span class="page-script green">field notes</span>
-              <div class="panel-title">Recent geology</div>
-            </div>
-          </div>
-          <div class="panel-body no-pad">
-            <div id="dm-geology-feed"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Logger submissions roll-up (supervisor view) -->
-      <div class="kpi-grid" id="dm-logger-kpis" style="margin-top:8px;"></div>
-
-      <div class="grid-2">
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <span class="page-script">from the field</span>
-              <div class="panel-title">Recent drill metrics</div>
-              <div class="panel-sub">Submitted by loggers · most recent first</div>
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="goto('readings'); document.querySelector('.entry-tab[data-tab=metrics]')?.click();">View all →</button>
-          </div>
-          <div class="panel-body no-pad">
-            <table class="tbl" id="dm-metrics-table">
-              <thead><tr><th>Date</th><th>Drill</th><th>Well</th><th class="text-right">Depth</th><th class="text-right">Dev</th><th>By</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <span class="page-script green">end of shift</span>
-              <div class="panel-title">Recent shift summaries</div>
-              <div class="panel-sub">Drilled vs planned · downtime reasons</div>
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="goto('readings'); document.querySelector('.entry-tab[data-tab=shifts]')?.click();">View all →</button>
-          </div>
-          <div class="panel-body no-pad">
-            <table class="tbl" id="dm-shifts-table">
-              <thead><tr><th>Date</th><th>Shift</th><th>Drill</th><th class="text-right">Drilled</th><th class="text-right">Down</th><th>Reason</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- DRILL METRICS PERIOD TOGGLE -->
-      <div class="period-toggle" style="margin-top:12px;">
-        <button class="period-btn dm-period-btn" data-period="day">Daily</button>
-        <button class="period-btn dm-period-btn active" data-period="week">Weekly</button>
-        <button class="period-btn dm-period-btn" data-period="month">Monthly</button>
-        <button class="period-btn dm-period-btn" data-period="quarter">Quarterly</button>
-        <button class="period-btn dm-period-btn" data-period="year">Yearly</button>
-      </div>
-
-      <!-- COMPARISON BAR -->
-      <div class="compare-bar">
-        <div class="compare-toggle" id="dm-compare-toggle" onclick="toggleDmCompare()">
-          <div class="compare-switch"></div>
-          <span>Compare two periods</span>
-        </div>
-        <div class="compare-period-pair" id="dm-compare-pair">
-          <span class="compare-label-a">A</span>
-          <select id="dm-period-a"></select>
-          <span style="color:var(--ink-mute);font-weight:600;">vs</span>
-          <span class="compare-label-b">B</span>
-          <select id="dm-period-b"></select>
-        </div>
-      </div>
-
-      <!-- DEPTH TREND CHART (always shown) -->
-      <div class="panel">
+      <!-- DEPTH TREND CHART (hidden on Daily) -->
+      <div class="panel" id="dm-trend-panel">
         <div class="panel-head">
           <div>
             <span class="page-script">over time</span>
@@ -2639,13 +2553,12 @@
           <div>
             <span class="page-script">from readings</span>
             <div class="panel-title">Total deviation by drill</div>
-            <div class="panel-sub" id="dev-chart-sub">Sum of reading deviation (°) per drill · filter by period, well and drill</div>
+            <div class="panel-sub" id="dev-chart-sub">Total deviation (°) over time · filter by period, well and drill</div>
           </div>
         </div>
         <div class="panel-body">
           <div class="period-toggle" id="dev-period-toggle" style="margin-bottom:14px;">
-            <button class="period-btn active" data-devperiod="day">Daily</button>
-            <button class="period-btn" data-devperiod="week">Weekly</button>
+            <button class="period-btn active" data-devperiod="week">Weekly</button>
             <button class="period-btn" data-devperiod="month">Monthly</button>
             <button class="period-btn" data-devperiod="quarter">Quarterly</button>
             <button class="period-btn" data-devperiod="year">Yearly</button>
@@ -3435,7 +3348,8 @@
         <div class="field"><label>Date</label><input type="date" id="m-date" /></div>
         <div class="field"><label>Drill</label><select id="m-drill"></select></div>
         <div class="field"><label>Well</label><select id="m-well"></select></div>
-        <div class="field"><label>Depth (m)</label><input type="number" id="m-depth" placeholder="0.0" step="0.1" /></div>
+        <div class="field"><label>Start depth (m)</label><input type="number" id="m-depth-start" placeholder="0.0" step="0.1" /></div>
+        <div class="field"><label>End depth (m)</label><input type="number" id="m-depth-end" placeholder="0.0" step="0.1" /></div>
         <div class="field"><label>Deviation (°)</label><input type="number" id="m-dev" placeholder="0.0" step="0.01" /></div>
         <div class="field"><label>Azimuth (°)</label><input type="number" id="m-azi" placeholder="0.0" step="0.1" /></div>
         <div class="field"><label>Northing (longitude)</label><input type="number" id="m-northing" placeholder="0.000000" step="0.000001" /></div>
@@ -3745,9 +3659,9 @@ window.TASK_WELLS_NEEDED = {
 };
 // Expected per single well = total target ÷ wells needed.
 function perWellTarget(taskName) {
-  const total = +window.TASK_TOTAL_TARGET[taskName] || 0;
-  const wells = +window.TASK_WELLS_NEEDED[taskName] || 0;
-  return wells > 0 ? +(total / wells).toFixed(2) : 0;
+  // Model: each well has exactly ONE of each task, so the per-well target is
+  // always 1. (Kept as a function so callers/period-scaling stay unchanged.)
+  return 1;
 }
 
 // Per-task expected target value for the headline metric (single-number snapshot).
@@ -3796,21 +3710,35 @@ function taskDeadline(taskName) {
 //   daily_rate     = total_target / work_window
 //   period_rate    = daily_rate × period_length_in_days
 // Returns 0 if the start date or duration is missing.
-function periodTargetForTask(taskName, period, perWell) {
-  // When perWell is true, use the per-well target (total ÷ wells needed) so the
-  // expected reflects a single well rather than the whole campaign.
-  const total = perWell ? perWellTarget(taskName) : (+window.TASK_TOTAL_TARGET[taskName] || 0);
+function periodTargetForTask(taskName, period, perWell, periodKey) {
+  // Model B: each well has exactly ONE of each task. So the all-wells total for
+  // a task = Wells needed (1 per well × N wells), and the per-well target = 1.
+  // This makes "1 task per well" the single source of truth — no separate
+  // total-target field that could drift out of sync.
+  const total = perWell ? 1 : (+window.TASK_WELLS_NEEDED[taskName] || 0);
   const exp = window.TASK_EXPECTATIONS[taskName] || {};
   if (!exp.start || total === 0) return 0;
   const workWindow = Math.max(1, taskDurationInDays(taskName));
   const dailyRate = total / workWindow;
-  const periodDays = period === 'day' ? 1
-                   : period === 'week' ? 7
-                   : period === 'month' ? 30
-                   : period === 'quarter' ? 91
-                   : period === 'year' ? 365
-                   : 1;
-  return +(dailyRate * periodDays).toFixed(2);
+  // Day count for the period. When a concrete periodKey is supplied, use the
+  // REAL calendar length of that bucket (same source the projection uses), so
+  // Expected and the actual-daily-rate share an identical day basis across
+  // day/week/month/quarter/year. Without a key, fall back to nominal constants.
+  const periodDays = periodKey
+    ? bucketDays(periodKey, period)
+    : (period === 'day' ? 1
+       : period === 'week' ? 7
+       : period === 'month' ? 30
+       : period === 'quarter' ? 91
+       : period === 'year' ? 365
+       : 1);
+  // The campaign only spans `workWindow` days, so a period longer than the
+  // campaign can't expect more work than the campaign holds. Cap the effective
+  // days at the campaign window, and cap the result at the total target — you
+  // can never plan more than the whole-campaign total (e.g. a 5-day Survey
+  // campaign viewed yearly expects 66, not 13.2 × 365).
+  const effectiveDays = Math.min(periodDays, workWindow);
+  return +Math.min(total, dailyRate * effectiveDays).toFixed(2);
 }
 const DRILLS = ['PHX-A1','PHX-A2','PHX-B1','PHX-B2','PHX-C1','PHX-C2'];
 
@@ -6198,14 +6126,6 @@ function renderProduction() {
   const kpiGrid = document.getElementById('prod-kpi-grid');
   if (kpiGrid) kpiGrid.style.display = '';
 
-  // The "over time" construction-trend BAR chart stays hidden on daily.
-  const trendPanel = document.getElementById('trend-panel');
-  if (trendPanel) trendPanel.style.display = isDaily ? 'none' : '';
-  // The "Headline metric over time" (expected vs actual) chart is hidden on
-  // daily; shown on week/month/quarter/year.
-  const evaoPanel = document.getElementById('evao-panel');
-  if (evaoPanel) evaoPanel.style.display = isDaily ? 'none' : '';
-
   document.getElementById('kpi-avg-label').textContent = `Average ${verb}${wellSuffix} / ${periodLabel}`;
   document.getElementById('kpi-total-label').textContent = `Total ${verb}${wellSuffix} (${periodLabel})`;
   const avgExpLabel = document.getElementById('kpi-avg-exp-label');
@@ -6245,19 +6165,19 @@ function renderProduction() {
     const phaseId = (activePhase || 'A-P1').split('-P')[1] || '1';
     eyebrow.textContent = `${phaseName(phaseId)} · ${zoneName(zoneId)}`.toLowerCase();
   }
-  // Bar trend chart: every period except daily.
-  if (!isDaily) renderTrendChart();
-  // Expected-vs-actual (headline) chart: every period except daily.
-  if (!isDaily) {
-    if (prodState.compare) {
-      renderProdCompare();
-    } else {
-      renderExpectedVsActual();
-    }
-  }
+  // Compare view (when comparing two periods) still uses its own renderer.
+  if (!isDaily && prodState.compare) renderProdCompare();
   // On-track progress check: always reflects the current task, shown on every
   // period including daily.
   renderOnTrackPanel();
+  // Headline metric over time (Expected vs actual) chart: week/month/quarter/year.
+  const evaoPanel = document.getElementById('evao-panel');
+  if (evaoPanel) evaoPanel.style.display = (isDaily || prodState.compare) ? 'none' : '';
+  if (!isDaily && !prodState.compare) renderExpectedVsActual();
+  // Current-rate-vs-required-rate chart: only on week/month/quarter/year, single-period view.
+  const rateChartPanel = document.getElementById('rate-chart-panel');
+  if (rateChartPanel) rateChartPanel.style.display = (isDaily || prodState.compare) ? 'none' : '';
+  if (!isDaily && !prodState.compare) renderRateChart();
 }
 
 /* ============================================================
@@ -6309,8 +6229,9 @@ function renderExpectedVsActual() {
                   : 'quarter';
   const expected = scopedTasks.reduce((s, t) => s + periodTargetForTask(t, subPeriod), 0);
 
-  // For the subtitle, also surface the total campaign target so users see the rollup
-  const totalAcrossCampaign = scopedTasks.reduce((s, t) => s + (+window.TASK_TOTAL_TARGET[t] || 0), 0);
+  // For the subtitle, also surface the total campaign target so users see the
+  // rollup. Model B: task total = Wells needed (1 task per well).
+  const totalAcrossCampaign = scopedTasks.reduce((s, t) => s + (+window.TASK_WELLS_NEEDED[t] || 0), 0);
 
   // Determine unit: if scoped to one task, show its metric unit; else blank
   let unitHint = '';
@@ -6404,14 +6325,32 @@ function renderExpectedVsActual() {
 
   // (areaPath built above from the smooth line)
 
+  // Expected gold dots + value labels at each sub-bucket (the expected level is
+  // flat, so the dots sit along the horizontal line — matching the rate chart).
+  const GOLD = 'var(--gold-dark, #c89400)';
+  const expDots = days.map((d, i) =>
+    `<circle cx="${xOf(i)}" cy="${expectedY}" r="5" fill="${GOLD}" stroke="white" stroke-width="1.5">
+       <title>${d.label}: expected ${fmtPrecise(expected)}</title>
+     </circle>`).join('');
+  const expLabels = days.map((d, i) =>
+    `<text x="${xOf(i)}" y="${expectedY - 12}" text-anchor="middle" font-size="11" fill="${GOLD}" font-weight="700" font-family="var(--font-mono)">${fmtPrecise(expected)}</text>`).join('');
+  // Current (Actual) value labels in dark red, like the reference.
+  const RED = '#c0392b';
+  const actualLabels = showDots ? actuals.map((v, i) => {
+    const y = yOf(v);
+    const ly = y > padT + 18 ? y - 9 : y + 17;
+    return `<text x="${xOf(i)}" y="${ly}" text-anchor="middle" font-size="11" fill="${RED}" font-weight="700" font-family="var(--font-mono)">${fmtPrecise(v)}</text>`;
+  }).join('') : '';
+
   host.innerHTML = `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:340px;" preserveAspectRatio="xMidYMid meet">
       ${ticks.join('')}
-      <path d="${areaPath}" fill="var(--brand-green)" fill-opacity="0.08" />
-      <line x1="${padL}" y1="${expectedY}" x2="${W - padR}" y2="${expectedY}" stroke="var(--gold-dark)" stroke-width="2" stroke-dasharray="6 4" />
-      <text x="${W - padR}" y="${expectedY - 6}" text-anchor="end" font-size="10" fill="var(--gold-dark)" font-weight="700">Expected ${fmtPrecise(expected)}${unitHint ? ' ' + unitHint : ''}</text>
-      <path d="${linePath}" fill="none" stroke="var(--brand-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      ${actualDots}
+      <line x1="${xOf(0)}" y1="${expectedY}" x2="${xOf(days.length - 1)}" y2="${expectedY}" stroke="var(--brand-green)" stroke-width="3" stroke-linecap="round" />
+      <text x="${W - padR}" y="${expectedY - 22}" text-anchor="end" font-size="10" fill="${GOLD}" font-weight="700">Expected ${fmtPrecise(expected)}${unitHint ? ' ' + unitHint : ''}</text>
+      <path d="${linePath}" fill="none" stroke="var(--ink, #2b2b2b)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${actualLabels}
+      ${expDots}
+      ${expLabels}
       ${xLabels}
     </svg>
   `;
@@ -6450,35 +6389,59 @@ function renderOnTrackPanel(scopedTasks) {
   panel.style.display = '';
 
   const taskName = scopedTasks[0];
-  const total    = +window.TASK_TOTAL_TARGET[taskName] || 0;
+  // Model B: each well has exactly ONE of each task. When a well is filtered the
+  // whole panel scopes to that well (target = 1). All-wells target = Wells needed
+  // (1 per well × N wells), so "1 task per well" is the single source of truth.
+  const perWell  = !!prodState.well;
+  const total    = perWell
+    ? 1
+    : (+window.TASK_WELLS_NEEDED[taskName] || 0);
   const exp      = window.TASK_EXPECTATIONS[taskName] || {};
   const dur      = window.TASK_DURATIONS[taskName] || { value: 0, unit: 'days' };
   const start    = exp.start ? new Date(exp.start) : null;
-  const deadline = taskDeadline(taskName); // start + duration_in_days
+  // Deadline = the End date from Task Expectations for this task (all wells).
+  const deadline = exp.end ? new Date(exp.end) : null;
   const today    = new Date();
 
   // The work window IS the duration. Required rate = total / duration_days.
   const workWindowDays = Math.max(1, taskDurationInDays(taskName));
 
-  // Completed count
-  const completed = state.tasks.filter(t => t.task === taskName && t.status === 'Complete').length;
+  // Wells in the active context (mine + zone) — scopes all counts below.
+  const ctxWellIds = activeContextWellIds();
+
+  // Completed = entries for THIS task marked Complete. Scoped to the selected
+  // well when one is filtered, else across all context wells.
+  const completed = state.tasks.filter(t =>
+    t.task === taskName &&
+    t.status === 'Complete' &&
+    ctxWellIds.has(t.wellId) &&
+    (!prodState.well || t.wellId === prodState.well)
+  ).length;
+  // Remaining = target (per-well or campaign) − completed.
   const remaining = Math.max(0, total - completed);
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
 
-  // Days elapsed since work started, days remaining until deadline
-  const daysSinceStart = start ? Math.max(1, Math.round((today - start) / 86400000)) : 0;
+  // Days since start = days since the FIRST logged entry for this task (in the
+  // selected well when filtered, else across all context wells). 0 until logged.
+  const taskLogDates = state.tasks
+    .filter(t =>
+      t.task === taskName &&
+      ctxWellIds.has(t.wellId) &&
+      (!prodState.well || t.wellId === prodState.well) &&
+      t.date
+    )
+    .map(t => t.date)
+    .sort();
+  const firstLogDate = taskLogDates.length ? new Date(taskLogDates[0]) : null;
+  const daysSinceStart = firstLogDate ? Math.max(1, Math.round((today - firstLogDate) / 86400000)) : 0;
+  // Days until deadline = days from today until the task's End date (all wells).
   const daysLeft       = deadline ? Math.max(0, Math.round((deadline - today) / 86400000)) : 0;
 
   // ---- Current rate (period- & well-aware) -----------------------------
-  // Current rate = total expected (for the selected period) ÷ total actual
-  // (for the selected period), for this task. Actual is always summed from the
-  // logged entries in the selected period bucket. The EXPECTED source is hybrid:
-  //   • No well filter  → sum of the entries' own `expected` field (all wells).
-  //   • A well selected → the per-well target from Task Expectations
-  //                        (Total target ÷ Wells needed), scaled to the period.
+  // Current rate = Expected (for the selected period) ÷ Actual (for the period).
+  // When a well is filtered, both are per-well; otherwise both are campaign-wide.
   const period   = prodState.period;
   const periodKey = prodState.periodKey;
-  const ctxWellIds = activeContextWellIds();
   const periodRows = state.tasks.filter(t =>
     t.task === taskName &&
     ctxWellIds.has(t.wellId) &&
@@ -6486,55 +6449,80 @@ function renderOnTrackPanel(scopedTasks) {
     bucketKey(t.date, period) === periodKey
   );
   const periodActual   = +periodRows.reduce((s, t) => s + (t.actual || 0), 0).toFixed(2);
-  const periodExpected = prodState.well
-    ? +periodTargetForTask(taskName, period, true).toFixed(2)          // per-well target
-    : +periodRows.reduce((s, t) => s + (t.expected || 0), 0).toFixed(2); // summed entry expected
-  // Rate = expected ÷ actual (as specified). Guard against divide-by-zero.
+  // Expected for the period from the target: per-well when a well is filtered,
+  // else the whole-campaign total scaled to the period.
+  const periodExpected = +periodTargetForTask(taskName, period, perWell, periodKey).toFixed(2);
+  // Current rate = Expected ÷ Actual. Show 0 when Actual is 0 (per spec).
   const currentRate = periodActual > 0
     ? +(periodExpected / periodActual).toFixed(2)
-    : (periodExpected > 0 ? Infinity : 0);
+    : 0;
   const periodLabelWord = period === 'day' ? 'day' : period;
   const currentRateScope = prodState.well ? ` (${prodState.well})` : '';
 
-  // Required daily rate to hit total by deadline: (total - completed) / days_left
-  // Equivalent to the "ideal" rate of total / workWindowDays if perfectly evenly paced
-  const requiredRate = daysLeft > 0 ? +(remaining / daysLeft).toFixed(2) : (remaining > 0 ? Infinity : 0);
-  // The baseline expected pace per the work window definition (total / duration)
-  const baselineRate = +(total / workWindowDays).toFixed(2);
+  // Required rate = total target FOR THE PERIOD (e.g. the weekly target slice)
+  // ÷ campaign duration in days ("Duration / campaign"). Period-aware via
+  // periodExpected, and per-well when a well is filtered.
+  const requiredRate = workWindowDays > 0 ? +(periodExpected / workWindowDays).toFixed(2) : 0;
+  // Baseline pace = (target for the period − actual done in the period)
+  // ÷ days until deadline. Period- & well-aware via periodExpected/periodActual.
+  const baselineRate = daysLeft > 0 ? +((periodExpected - periodActual) / daysLeft).toFixed(2) : ((periodExpected - periodActual) > 0 ? Infinity : 0);
 
-  // Actual daily pace (completed ÷ days since start) — used for projection and
-  // the on-track-by-rate check. This is distinct from the displayed Current rate
-  // (expected ÷ actual ratio) above.
-  const pace = daysSinceStart > 0 ? +(completed / daysSinceStart).toFixed(2) : 0;
+  // ---- Projection: forecast the finish date from the REAL actual rate -------
+  // Actual daily throughput = Actual logged this period ÷ days in the period.
+  // We forecast remaining work at that real rate. If NOTHING has been logged
+  // (Actual = 0) we deliberately do NOT invent a forecast — there is no pace to
+  // measure, so the panel reports "Not started" rather than guessing a date.
+  const periodDays = prodState.periodKey ? bucketDays(prodState.periodKey, period) : 1;
+  const actualDailyRate  = periodDays > 0 ? periodActual / periodDays : 0;
+  const hasActivity = periodActual > 0;            // any work logged this period?
+  const forecastRate = actualDailyRate;            // forecast strictly from actuals
+  // `pace` retained for display = the real actual daily rate.
+  const pace = +forecastRate.toFixed(2);
 
-  // Projected completion date at current pace
+  // Projected completion date: today + (remaining ÷ actual rate). Only computed
+  // when there is real throughput to project from.
   let projectedDate = null;
   let projectionLabel = '—';
   if (remaining === 0) {
     projectionLabel = 'Already complete';
-  } else if (pace > 0) {
-    const daysToFinish = remaining / pace;
+  } else if (forecastRate > 0) {
+    const daysToFinish = remaining / forecastRate;
     projectedDate = new Date(today);
     projectedDate.setDate(today.getDate() + Math.ceil(daysToFinish));
     projectionLabel = projectedDate.toISOString().slice(0, 10);
   } else {
-    projectionLabel = 'No pace yet';
+    projectionLabel = 'Not started';  // no actual logged → no pace to project
   }
 
   const deadlineLabel = deadline ? deadline.toISOString().slice(0, 10) : '—';
 
-  // On-track determinations — compared against the duration-derived deadline
-  const onTrackByRate = remaining === 0 ? true : pace >= requiredRate;
-  const onTrackByDate = remaining === 0 ? true : (projectedDate && deadline ? projectedDate <= deadline : false);
-  const overallOK = onTrackByRate && onTrackByDate;
+  // On-track determinations. Three states:
+  //   • complete     → all done.
+  //   • not started  → nothing logged this period; we can't judge a rate yet
+  //                     (neutral — NOT "at risk").
+  //   • on track / at risk → we have a real actual rate: is the projected finish
+  //                          on or before the deadline?
+  const isComplete  = remaining === 0;
+  const notStarted  = !isComplete && !hasActivity;        // no actual logged yet
+  const finishesOnTime = isComplete
+    ? true
+    : (hasActivity && projectedDate && deadline ? projectedDate <= deadline : false);
+  // Rate / date checks only mean something once there's activity.
+  const onTrackByRate = isComplete ? true : (hasActivity ? finishesOnTime : null);
+  const onTrackByDate = onTrackByRate;
+  const overallOK = finishesOnTime;
 
   const unit    = HEADLINE_METRICS[window.TASK_HEADLINE_METRIC[taskName]]?.unit || '';
   const unitTag = unit ? ` ${unit}` : '';
   const durLabel = `${dur.value} ${dur.unit}`;
 
-  const statusPill = overallOK
-    ? `<span class="pill" style="background:var(--brand-green);color:white;font-weight:700;">✓ On track</span>`
-    : `<span class="pill" style="background:#e76f51;color:white;font-weight:700;">⚠ Behind</span>`;
+  const statusPill = isComplete
+    ? `<span class="pill" style="background:var(--brand-green);color:white;font-weight:700;">✓ Complete</span>`
+    : notStarted
+      ? `<span class="pill pill-cream" style="font-weight:700;">Not started</span>`
+      : overallOK
+        ? `<span class="pill" style="background:var(--brand-green);color:white;font-weight:700;">✓ On track</span>`
+        : `<span class="pill" style="background:#e76f51;color:white;font-weight:700;">⚠ Behind</span>`;
 
   body.innerHTML = `
     <div style="padding:24px 28px;border-bottom:1px solid var(--border);">
@@ -6543,8 +6531,8 @@ function renderOnTrackPanel(scopedTasks) {
           <span class="page-script">progress check</span>
           <div class="panel-title" style="font-size:22px;margin-top:4px;">${taskName}</div>
           <div class="text-dim" style="font-size:13px;margin-top:4px;">
-            Target ${total}${unitTag} within ${durLabel}
-            ${start ? ` · started ${exp.start} → deadline ${deadlineLabel}` : ' · start date not set'}
+            ${perWell ? `${prodState.well} · ` : ''}Target ${total}${unitTag}${perWell ? ' (per well)' : ''} within ${durLabel}
+            ${firstLogDate ? ` · first logged ${taskLogDates[0]} → deadline ${deadlineLabel}` : (exp.end ? ` · deadline ${deadlineLabel}` : ' · not started')}
           </div>
         </div>
         ${statusPill}
@@ -6553,7 +6541,7 @@ function renderOnTrackPanel(scopedTasks) {
       <!-- Overall progress bar -->
       <div style="margin-top:18px;display:flex;align-items:center;gap:14px;">
         <div class="progress" style="flex:1;height:12px;">
-          <div class="progress-fill ${overallOK ? 'good' : 'amber'}" style="width:${pct}%;"></div>
+          <div class="progress-fill ${isComplete || overallOK ? 'good' : notStarted ? '' : 'amber'}" style="width:${pct}%;"></div>
         </div>
         <span class="mono" style="font-size:14px;font-weight:700;">${completed} / ${total}</span>
         <span class="mono" style="font-size:12px;color:var(--ink-dim);min-width:42px;text-align:right;">${pct}%</span>
@@ -6565,9 +6553,11 @@ function renderOnTrackPanel(scopedTasks) {
       <div style="padding:22px 28px;border-right:1px solid var(--border);">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
           <span class="page-script" style="margin:0;">calculation a</span>
-          ${onTrackByRate
-            ? `<span class="pill pill-green" style="font-weight:700;">Rate OK</span>`
-            : `<span class="pill" style="background:#fde8de;color:#c73e1d;font-weight:700;">Rate too slow</span>`}
+          ${onTrackByRate === null
+            ? `<span class="pill pill-cream" style="font-weight:700;">Pending · no data yet</span>`
+            : onTrackByRate
+              ? `<span class="pill pill-green" style="font-weight:700;">Rate OK</span>`
+              : `<span class="pill" style="background:#fde8de;color:#c73e1d;font-weight:700;">At risk · Rate too slow</span>`}
         </div>
         <div class="panel-title" style="font-size:16px;margin-bottom:14px;">Required-rate check</div>
         <div style="display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:8px;font-size:13px;">
@@ -6578,7 +6568,7 @@ function renderOnTrackPanel(scopedTasks) {
           <span class="text-dim">Actual (${periodLabelWord})</span>
           <strong class="mono">${periodActual}${unitTag}</strong>
           <span class="text-dim">Required rate</span>
-          <strong class="mono">${isFinite(requiredRate) ? requiredRate : '∞'}${unitTag} / day</strong>
+          <strong class="mono">${isFinite(requiredRate) ? requiredRate : '∞'}${unitTag}</strong>
           <span class="text-dim">Baseline pace</span>
           <strong class="mono">${baselineRate}${unitTag} / day</strong>
           <span class="text-dim">Days since start</span>
@@ -6587,18 +6577,23 @@ function renderOnTrackPanel(scopedTasks) {
           <strong class="mono">${daysLeft}</strong>
         </div>
         <div class="text-dim" style="font-size:11px;margin-top:14px;line-height:1.5;">
-          Current rate${currentRateScope} = expected ÷ actual for the ${periodLabelWord}:
-          <strong>${periodExpected} ÷ ${periodActual} = ${isFinite(currentRate) ? currentRate : '∞'}</strong>.
-          A value at or below <strong>1.0</strong> means actual meets or beats expected for the ${periodLabelWord}.
+          ${notStarted
+            ? `No actual logged for this ${periodLabelWord} yet, so there is no pace to assess — the check stays <strong>pending</strong> until work is logged. Expected this ${periodLabelWord} is <strong>${periodExpected}${unitTag}</strong>.`
+            : `Current rate${currentRateScope} = expected ÷ actual for the ${periodLabelWord}:
+               <strong>${periodExpected} ÷ ${periodActual} = ${isFinite(currentRate) ? currentRate : '∞'}</strong>.
+               A value at or below <strong>1.0</strong> means actual meets or beats expected for the ${periodLabelWord}.
+               The badge reads <strong>Rate OK</strong> when the projected finish (${projectionLabel}) lands on or before the deadline (${deadlineLabel}); otherwise the rate is too slow and the task is <strong>at risk</strong>.`}
         </div>
       </div>
 
       <div style="padding:22px 28px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
           <span class="page-script" style="margin:0;">calculation b</span>
-          ${onTrackByDate
-            ? `<span class="pill pill-green" style="font-weight:700;">Date OK</span>`
-            : `<span class="pill" style="background:#fde8de;color:#c73e1d;font-weight:700;">Date slipping</span>`}
+          ${onTrackByDate === null
+            ? `<span class="pill pill-cream" style="font-weight:700;">Pending · no data yet</span>`
+            : onTrackByDate
+              ? `<span class="pill pill-green" style="font-weight:700;">Date OK</span>`
+              : `<span class="pill" style="background:#fde8de;color:#c73e1d;font-weight:700;">Date slipping</span>`}
         </div>
         <div class="panel-title" style="font-size:16px;margin-bottom:14px;">Projection check</div>
         <div style="display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:8px;font-size:13px;">
@@ -6610,8 +6605,6 @@ function renderOnTrackPanel(scopedTasks) {
           <strong class="mono">${projectionLabel}</strong>
           <span class="text-dim">Deadline</span>
           <strong class="mono">${deadlineLabel}</strong>
-          <span class="text-dim">Admin end date</span>
-          <strong class="mono">${exp.end || '—'}</strong>
         </div>
         <div class="text-dim" style="font-size:11px;margin-top:14px;line-height:1.5;">
           ${remaining === 0
@@ -6625,6 +6618,152 @@ function renderOnTrackPanel(scopedTasks) {
       </div>
     </div>
   `;
+}
+
+/* ============================================================
+   RATE CHART — Current rate vs Required rate over the selected
+   period's sub-buckets.
+     weekly    → 7 days        (x = days,    y = that day's sum)
+     monthly   → weeks of month (x = weeks,   y = that week's sum)
+     quarterly → 3 months      (x = months,  y = that month's sum)
+     yearly    → 4 quarters    (x = quarters, y = that quarter's sum)
+   Current  = actual logged for the task in each sub-bucket (well-scoped
+              when a well is filtered).
+   Required = the target pace for ONE sub-bucket from Task Expectations
+              (periodTargetForTask at the sub-period granularity), i.e. the
+              per-sub-bucket pace needed to stay on plan.
+============================================================ */
+function renderRateChart() {
+  const host = document.getElementById('rate-chart-host');
+  const titleEl = document.getElementById('rate-chart-title');
+  const subEl   = document.getElementById('rate-chart-sub');
+  if (!host) return;
+
+  const period = prodState.period;
+  if (period === 'day') { host.innerHTML = ''; return; } // not shown on daily
+
+  const taskName = prodState.task || TASK_NAMES[0];
+  const perWell  = !!prodState.well;
+  const ctxWellIds = activeContextWellIds();
+
+  // The sub-period each bar represents, and a friendly axis caption.
+  const subPeriod = period === 'week' ? 'day'
+                  : period === 'month' ? 'week'
+                  : period === 'quarter' ? 'month'
+                  : 'quarter';            // year → quarters
+  const xCaption = period === 'week' ? 'Days of the week'
+                 : period === 'month' ? 'Weeks of the month'
+                 : period === 'quarter' ? 'Months of the quarter'
+                 : 'Quarters of the year';
+
+  // Sub-buckets (x-axis): each { label, start, end }.
+  const subs = subBucketsForSelectedPeriod();
+
+  // For Required, we need a representative bucket KEY for each sub-bucket so the
+  // target uses real calendar lengths. Build it from the sub-bucket start date.
+  const rows = subs.map(sb => {
+    // Current = sum of logged actual for the task within [start, end].
+    const actual = state.tasks.reduce((s, t) => {
+      if (t.task !== taskName) return s;
+      if (!ctxWellIds.has(t.wellId)) return s;
+      if (perWell && t.wellId !== prodState.well) return s;
+      if (!t.date || t.date < sb.start || t.date > sb.end) return s;
+      return s + (t.actual || 0);
+    }, 0);
+    // Required = target pace for one sub-bucket (per-well aware), using the
+    // sub-bucket's own key so month/quarter lengths are real.
+    const subKey = bucketKey(sb.start, subPeriod);
+    const required = periodTargetForTask(taskName, subPeriod, perWell, subKey);
+    return { label: sb.label, actual: +actual.toFixed(2), required: +(+required).toFixed(2) };
+  });
+
+  if (titleEl) titleEl.textContent = `Current rate vs required rate · ${taskName}`;
+  if (subEl) {
+    const scope = perWell ? `well ${prodState.well}` : 'all wells (summed)';
+    subEl.textContent = `${xCaption} · ${scope} · current (logged) vs required pace per ${subPeriod}`;
+  }
+
+  const hasAny = rows.some(r => r.actual || r.required);
+  if (!hasAny) {
+    host.innerHTML = `<div class="trend-empty" style="height:240px;display:grid;place-items:center;color:var(--ink-mute);">No data for the selected period</div>`;
+    return;
+  }
+
+  // ----- SVG grouped chart: bars = Current, dashed line = Required -----
+  const W = 900, H = 280, padL = 48, padR = 20, padT = 18, padB = 40;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const n = rows.length;
+  const yMax = Math.max(1, ...rows.map(r => Math.max(r.actual, r.required))) * 1.15;
+  const yOf = v => padT + innerH - (v / yMax) * innerH;
+  const slot = innerW / n;
+  const barW = Math.min(46, slot * 0.5);
+  const xCenter = i => padL + slot * i + slot / 2;
+
+  const GREEN = 'var(--brand-green, #3e8642)';
+  const GOLD  = 'var(--gold-dark, #c89400)';
+
+  // Y gridlines + ticks
+  const yTicks = 5;
+  let grid = '';
+  for (let i = 0; i <= yTicks; i++) {
+    const v = (yMax / yTicks) * i;
+    const y = padT + innerH - (i / yTicks) * innerH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${i === 0 ? '0' : '3 4'}" />`;
+    grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--ink-dim)" font-family="var(--font-mono)">${yMax < 10 ? v.toFixed(1) : Math.round(v)}</text>`;
+  }
+
+  // Current as a smooth SPLINE curve (Catmull-Rom → cubic Bézier).
+  const pts = rows.map((r, i) => [xCenter(i), yOf(r.actual)]);
+  const splinePath = (p) => {
+    if (p.length < 2) return '';
+    let d = `M ${p[0][0]} ${p[0][1]}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i === 0 ? 0 : i - 1];
+      const p1 = p[i];
+      const p2 = p[i + 1];
+      const p3 = p[i + 2 < p.length ? i + 2 : i + 1];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2[0]} ${p2[1]}`;
+    }
+    return d;
+  };
+  const curve = `<path d="${splinePath(pts)}" fill="none" stroke="var(--ink, #2b2b2b)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />`;
+  // Current value labels (dark red, like the reference), nudged above each point.
+  const RED = '#c0392b';
+  const valLabels = rows.map((r, i) => {
+    const y = yOf(r.actual);
+    const ly = y > padT + 18 ? y - 9 : y + 17;
+    return `<text x="${xCenter(i)}" y="${ly}" text-anchor="middle" font-size="11" fill="${RED}" font-weight="700" font-family="var(--font-mono)">${r.actual || 0}</text>`;
+  }).join('');
+
+  // Required as a single flat HORIZONTAL line (the pace level) + gold dots + labels.
+  const reqAvg = rows.reduce((s, r) => s + r.required, 0) / rows.length;
+  const reqY = yOf(reqAvg);
+  const reqLine = `<line x1="${xCenter(0)}" y1="${reqY}" x2="${xCenter(rows.length - 1)}" y2="${reqY}" stroke="${GREEN}" stroke-width="3" stroke-linecap="round" />`;
+  const reqDots = rows.map((r, i) =>
+    `<circle cx="${xCenter(i)}" cy="${yOf(r.required)}" r="5" fill="${GOLD}" stroke="white" stroke-width="1.5">
+       <title>${r.label} · required ${r.required}</title>
+     </circle>`).join('');
+  const reqLabels = rows.map((r, i) =>
+    `<text x="${xCenter(i)}" y="${yOf(r.required) - 12}" text-anchor="middle" font-size="11" fill="${GOLD}" font-weight="700" font-family="var(--font-mono)">${r.required}</text>`).join('');
+
+  // X labels
+  const xLabels = rows.map((r, i) =>
+    `<text x="${xCenter(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-2)" font-weight="600">${r.label}</text>`).join('');
+
+  host.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:320px;" preserveAspectRatio="xMidYMid meet">
+      ${grid}
+      ${reqLine}
+      ${curve}
+      ${valLabels}
+      ${reqDots}
+      ${reqLabels}
+      ${xLabels}
+    </svg>`;
 }
 
 function weekNumberISO(d) {
@@ -7248,7 +7387,8 @@ function buildSignoffReport(wellId, cz) {
 }
 
 function buildConstructionReport(taskName, cz) {
-  const total = +window.TASK_TOTAL_TARGET[taskName] || 0;
+  // Model B: 1 task per well, so the task's total target = Wells needed.
+  const total = +window.TASK_WELLS_NEEDED[taskName] || 0;
   const exp   = window.TASK_EXPECTATIONS[taskName] || {};
   const dur   = window.TASK_DURATIONS[taskName] || { value: 0, unit: 'days' };
   const completed = state.tasks.filter(t => t.task === taskName && t.status === 'Complete').length;
@@ -7528,7 +7668,7 @@ function renderDeviationSurvey() {
    Y = total deviation (°), X = drill. Filters: period, well, drill.
    Selecting a well limits the drill dropdown to that well's drills.
 ============================================================ */
-const devChartState = { period: 'day', well: '', drill: '' };
+const devChartState = { period: 'week', well: '', drill: '' };
 
 // Readings scoped to the active mine (the Deviation Survey page is mine-wide).
 function devChartReadings() {
@@ -7575,6 +7715,54 @@ function onDevChartWellChange() {
   populateDevChartDrills();
   renderDeviationChart();
 }
+// Sub-buckets for the deviation chart, driven by devChartState.period and
+// today's date. weekly→7 days, monthly→weeks of month, quarterly→3 months,
+// yearly→4 quarters. (Daily is handled separately — the chart is hidden.)
+function devSubBuckets() {
+  const period = devChartState.period;
+  const iso = d => d.toISOString().slice(0, 10);
+  const now = new Date();
+  const out = [];
+
+  if (period === 'week') {
+    const ref = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    const dow = ref.getUTCDay() || 7;
+    const monday = new Date(ref); monday.setUTCDate(ref.getUTCDate() - dow + 1);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday); d.setUTCDate(monday.getUTCDate() + i);
+      out.push({ label: d.toLocaleDateString(undefined, { weekday: 'short', timeZone: 'UTC' }), start: iso(d), end: iso(d) });
+    }
+    return out;
+  }
+  if (period === 'month') {
+    const y = now.getFullYear(), m = now.getMonth() + 1;
+    const daysInMonth = new Date(y, m, 0).getDate();
+    let wk = 1;
+    for (let startDay = 1; startDay <= daysInMonth; startDay += 7, wk++) {
+      const endDay = Math.min(startDay + 6, daysInMonth);
+      out.push({ label: 'Wk ' + wk, start: iso(new Date(Date.UTC(y, m - 1, startDay))), end: iso(new Date(Date.UTC(y, m - 1, endDay))) });
+    }
+    return out;
+  }
+  if (period === 'quarter') {
+    const y = now.getFullYear(), q = Math.floor(now.getMonth() / 3) + 1;
+    const startMonth = (q - 1) * 3;
+    for (let i = 0; i < 3; i++) {
+      const mo = startMonth + i;
+      const s = new Date(Date.UTC(y, mo, 1)), e = new Date(Date.UTC(y, mo + 1, 0));
+      out.push({ label: s.toLocaleDateString(undefined, { month: 'short', timeZone: 'UTC' }), start: iso(s), end: iso(e) });
+    }
+    return out;
+  }
+  // year → 4 quarters
+  const y = now.getFullYear();
+  for (let q = 1; q <= 4; q++) {
+    const startMonth = (q - 1) * 3;
+    out.push({ label: 'Q' + q, start: iso(new Date(Date.UTC(y, startMonth, 1))), end: iso(new Date(Date.UTC(y, startMonth + 3, 0))) });
+  }
+  return out;
+}
+
 function renderDeviationChart() {
   const chart = document.getElementById('dev-chart');
   const sub = document.getElementById('dev-chart-sub');
@@ -7584,73 +7772,95 @@ function renderDeviationChart() {
   if (drillSel) devChartState.drill = drillSel.value || '';
 
   const period = devChartState.period;
-  const todayKey = bucketKey(new Date().toISOString().slice(0, 10), period);
+  const scope = [devChartState.well ? `well ${devChartState.well}` : 'all wells', devChartState.drill ? `drill ${devChartState.drill}` : 'all drills'].join(' · ');
 
-  // Sum deviation per drill within the CURRENT period bucket, applying filters.
-  const totals = {};
-  devChartReadings().forEach(r => {
-    if (devChartState.well && r.wellId !== devChartState.well) return;
-    if (devChartState.drill && r.drill !== devChartState.drill) return;
-    if (!r.date) return;
-    if (bucketKey(r.date, period) !== todayKey) return; // current period only
-    totals[r.drill] = (totals[r.drill] || 0) + (+r.deviation || 0);
-  });
-
-  const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
-  const periodNote = { day: 'today', week: 'this week', month: 'this month', quarter: 'this quarter', year: 'this year' }[period];
-  if (sub) {
-    const scope = [devChartState.well ? `well ${devChartState.well}` : 'all wells', devChartState.drill ? `drill ${devChartState.drill}` : 'all drills'].join(' · ');
-    sub.textContent = `Total deviation (°) per drill · ${periodNote} · ${scope}`;
+  // Chart is not shown on the Daily view.
+  if (period === 'day') {
+    if (sub) sub.textContent = `Total deviation (°) over time · switch to Weekly/Monthly/Quarterly/Yearly to view · ${scope}`;
+    chart.innerHTML = `<div class="trend-empty" style="margin:auto;color:var(--ink-dim);font-size:13px;">Select Weekly, Monthly, Quarterly or Yearly to see the deviation trend</div>`;
+    return;
   }
 
-  if (!entries.length) {
+  // X-axis = sub-buckets of the selected period; Y = SUM of reading deviation
+  // in each sub-bucket (across all wells/drills, or the filtered well/drill).
+  const subs = devSubBuckets();
+  const xCaption = period === 'week' ? 'by day'
+                 : period === 'month' ? 'by week'
+                 : period === 'quarter' ? 'by month'
+                 : 'by quarter';
+
+  const rows = subs.map(sb => {
+    const total = devChartReadings().reduce((s, r) => {
+      if (devChartState.well && r.wellId !== devChartState.well) return s;
+      if (devChartState.drill && r.drill !== devChartState.drill) return s;
+      if (!r.date || r.date < sb.start || r.date > sb.end) return s;
+      return s + (+r.deviation || 0);
+    }, 0);
+    return { label: sb.label, value: +total.toFixed(2) };
+  });
+
+  if (sub) sub.textContent = `Total deviation (°) ${xCaption} · ${{ week:'this week', month:'this month', quarter:'this quarter', year:'this year' }[period]} · ${scope}`;
+
+  const hasAny = rows.some(r => r.value > 0);
+  if (!hasAny) {
     chart.innerHTML = `<div class="trend-empty" style="margin:auto;color:var(--ink-dim);font-size:13px;">No reading deviation for the selected period / filters</div>`;
     return;
   }
 
-  // ---- Point graph (scatter): X = drills, Y = total deviation (°) ----
-  const W = Math.max(420, entries.length * 110 + 80);
-  const H = 240;
-  const padL = 48, padR = 20, padT = 16, padB = 46;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const maxV = Math.max(...entries.map(e => e[1])) * 1.15 || 1;
-  const n = entries.length;
-  const xOf = i => padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1));
-  const yOf = v => padT + plotH - (v / maxV) * plotH;
+  // ---- Smooth time-series line: X = sub-buckets, Y = summed deviation (°) ----
+  const W = 900, H = 280, padL = 50, padR = 24, padT = 20, padB = 40;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const n = rows.length;
+  const yMax = Math.max(1, ...rows.map(r => r.value)) * 1.18;
+  const yOf = v => padT + innerH - (v / yMax) * innerH;
+  const xOf = i => padL + (n === 1 ? innerW / 2 : (innerW * i) / (n - 1));
 
-  // Y gridlines / ticks (5 steps)
-  const ticks = 4;
+  const GREEN = 'var(--brand-green, #3e8642)';
+
+  // Y gridlines + ticks
+  const yTicks = 5;
   let grid = '';
-  for (let t = 0; t <= ticks; t++) {
-    const val = (maxV / ticks) * t;
-    const y = yOf(val);
-    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
-    grid += `<text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--ink-dim)">${val.toFixed(maxV < 10 ? 1 : 0)}</text>`;
+  for (let i = 0; i <= yTicks; i++) {
+    const v = (yMax / yTicks) * i;
+    const y = padT + innerH - (i / yTicks) * innerH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" stroke-dasharray="${i === 0 ? '0' : '3 4'}" />`;
+    grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--ink-dim)" font-family="var(--font-mono)">${yMax < 10 ? v.toFixed(1) : Math.round(v)}</text>`;
   }
 
-  // Points + x labels + value labels
-  const pts = entries.map(([drill, total], i) => {
-    const cx = xOf(i), cy = yOf(total);
-    const color = CHART_PALETTE[i % CHART_PALETTE.length];
-    return `
-      <g>
-        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${padT + plotH}" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45" />
-        <circle cx="${cx}" cy="${cy}" r="6.5" fill="${color}" stroke="white" stroke-width="2">
-          <title>${drill}: ${total.toFixed(2)}°</title>
-        </circle>
-        <text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">${total.toFixed(1)}°</text>
-        <text x="${cx}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink-2)">${drill}</text>
-      </g>`;
+  // Smooth spline (Catmull-Rom → cubic Bézier) through the deviation points.
+  const pts = rows.map((r, i) => [xOf(i), yOf(r.value)]);
+  const splinePath = (p) => {
+    if (p.length < 2) return p.length ? `M ${p[0][0]} ${p[0][1]}` : '';
+    let d = `M ${p[0][0]} ${p[0][1]}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i === 0 ? 0 : i - 1], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2 < p.length ? i + 2 : i + 1];
+      const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2[0]} ${p2[1]}`;
+    }
+    return d;
+  };
+  const curve = `<path d="${splinePath(pts)}" fill="none" stroke="${GREEN}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />`;
+  const dots = rows.map((r, i) =>
+    `<circle cx="${xOf(i)}" cy="${yOf(r.value)}" r="4" fill="${GREEN}" stroke="white" stroke-width="1.5">
+       <title>${r.label}: ${r.value.toFixed(2)}°</title>
+     </circle>`).join('');
+  const valLabels = rows.map((r, i) => {
+    const y = yOf(r.value);
+    const ly = y > padT + 18 ? y - 10 : y + 18;
+    return `<text x="${xOf(i)}" y="${ly}" text-anchor="middle" font-size="11" fill="var(--ink)" font-weight="700" font-family="var(--font-mono)">${r.value ? r.value.toFixed(1) + '°' : ''}</text>`;
   }).join('');
+  const xLabels = rows.map((r, i) =>
+    `<text x="${xOf(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-2)" font-weight="600">${r.label}</text>`).join('');
 
   chart.innerHTML = `
-    <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="xMinYMid meet" style="overflow:visible;">
-      <text x="12" y="${padT + plotH / 2}" transform="rotate(-90 12 ${padT + plotH / 2})" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-dim)">Total deviation (°)</text>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:320px;" preserveAspectRatio="xMidYMid meet">
+      <text x="14" y="${padT + innerH / 2}" transform="rotate(-90 14 ${padT + innerH / 2})" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink-dim)">Total deviation (°)</text>
       ${grid}
-      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--ink-2)" stroke-width="1.5" />
-      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--ink-2)" stroke-width="1.5" />
-      ${pts}
+      ${curve}
+      ${dots}
+      ${valLabels}
+      ${xLabels}
     </svg>`;
 }
 // Period toggle for the deviation-by-drill chart (scoped to data-devperiod so it
@@ -9206,7 +9416,10 @@ function openMetricModal(metricId) {
     document.getElementById('m-date').value  = m.date;
     document.getElementById('m-drill').value = m.drill;
     document.getElementById('m-well').value  = m.wellId;
-    document.getElementById('m-depth').value = m.depth;
+    // Back-fill start/end for legacy rows that only stored `depth`: treat the
+    // old single depth as the end depth from a 0 start.
+    document.getElementById('m-depth-start').value = m.depthStart ?? 0;
+    document.getElementById('m-depth-end').value   = m.depthEnd ?? (m.depth ?? '');
     document.getElementById('m-dev').value   = m.deviation;
     document.getElementById('m-azi').value   = m.azimuth;
     document.getElementById('m-northing').value = m.northing ?? '';
@@ -9218,7 +9431,7 @@ function openMetricModal(metricId) {
     document.getElementById('m-last').value  = parts.slice(1).join(' ') || '';
   } else {
     document.getElementById('m-date').value = new Date().toISOString().slice(0,10);
-    ['m-depth','m-dev','m-azi','m-northing','m-easting','m-collar','m-geo'].forEach(id => { document.getElementById(id).value = ''; });
+    ['m-depth-start','m-depth-end','m-dev','m-azi','m-northing','m-easting','m-collar','m-geo'].forEach(id => { document.getElementById(id).value = ''; });
     document.getElementById('m-first').value = state.user?.firstName || '';
     document.getElementById('m-last').value  = state.user?.lastName  || '';
   }
@@ -9236,9 +9449,13 @@ function saveMetric() {
   const by    = [first, last].filter(Boolean).join(' ');
   if (!date || !drill || !wellId) { uiAlert('Date, drill, and well are required.'); return; }
   if (!first || !last) { uiAlert('Enter your first and last name to submit this metric.'); return; }
+  const depthStart = +document.getElementById('m-depth-start').value || 0;
+  const depthEnd   = +document.getElementById('m-depth-end').value || 0;
   const payload = {
     date, drill, wellId,
-    depth:     +document.getElementById('m-depth').value || 0,
+    depthStart,
+    depthEnd,
+    depth:     +(depthEnd - depthStart).toFixed(2),
     deviation: +document.getElementById('m-dev').value || 0,
     azimuth:   +document.getElementById('m-azi').value || 0,
     northing:  +document.getElementById('m-northing').value || 0,
@@ -9672,24 +9889,50 @@ function renderShifts() {
   document.getElementById(id)?.addEventListener('change', renderShifts);
 });
 
-let dmState = { viewBy: 'drill', target: '', period: 'week', compare: false, periodKeyB: null };
+let dmState = { viewBy: 'drill', target: '', drill: '', well: '', period: 'week', compare: false, periodKeyB: null };
 function renderDrillMetrics() {
-  const viewSel = document.getElementById('dm-view-by');
-  const targetSel = document.getElementById('dm-target');
-  const targetLabel = document.getElementById('dm-target-label');
-  if (!viewSel || !targetSel) return;
-  dmState.viewBy = viewSel.value;
-  targetLabel.textContent = dmState.viewBy === 'drill' ? 'Drill' : 'Well';
-  const items = dmState.viewBy === 'drill' ? DRILLS : state.wells.map(w => w.id);
-  const prev = targetSel.value;
-  targetSel.innerHTML = '<option value="">All ' + (dmState.viewBy === 'drill' ? 'drills' : 'wells') + '</option>'
-    + items.map(i => `<option value="${i}">${i}</option>`).join('');
-  if (items.includes(prev)) targetSel.value = prev;
-  dmState.target = targetSel.value;
+  const drillSel = document.getElementById('dm-drill');
+  const wellSel  = document.getElementById('dm-well');
+  if (!drillSel || !wellSel) return;
 
+  // Populate Drill dropdown (all drills) preserving the current choice.
+  const prevDrill = drillSel.value;
+  drillSel.innerHTML = '<option value="">All drills</option>'
+    + DRILLS.map(d => `<option value="${d}">${d}</option>`).join('');
+  if (DRILLS.includes(prevDrill)) drillSel.value = prevDrill;
+  dmState.drill = drillSel.value;
+
+  // Populate Well dropdown (all wells) preserving the current choice.
+  const prevWell = wellSel.value;
+  const wellIds = state.wells.map(w => w.id);
+  wellSel.innerHTML = '<option value="">All wells</option>'
+    + wellIds.map(w => `<option value="${w}">${w}</option>`).join('');
+  if (wellIds.includes(prevWell)) wellSel.value = prevWell;
+  dmState.well = wellSel.value;
+
+  // viewBy drives how the charts group/colour their series: by whichever
+  // dimension is NOT pinned. If a drill is chosen, group by well; otherwise
+  // group by drill (the default).
+  dmState.viewBy = dmState.drill ? 'well' : 'drill';
+  dmState.target = ''; // legacy single-target no longer used
+
+  // Filter readings by BOTH dimensions independently:
+  //   • neither set → all drills, all wells
+  //   • drill only  → that drill across every well that used it
+  //   • well only   → that well across all drills
+  //   • both        → that specific well + that specific drill
   const readings = state.readings.filter(r => {
-    if (!dmState.target) return true;
-    return dmState.viewBy === 'drill' ? r.drill === dmState.target : r.wellId === dmState.target;
+    if (dmState.drill && r.drill !== dmState.drill) return false;
+    if (dmState.well && r.wellId !== dmState.well) return false;
+    return true;
+  });
+
+  // Period scope (Daily/Weekly/Monthly/Quarterly/Yearly): restrict to the
+  // current bucket of the selected period (today / this week / this month /…).
+  const periodReadings = readings.filter(r => {
+    if (dmState.period === 'day') return true; // rolling windows already span days
+    if (!r.date) return false;
+    return bucketKey(r.date, dmState.period) === bucketKey(new Date().toISOString().slice(0,10), dmState.period);
   });
 
   const windows = [
@@ -9699,49 +9942,42 @@ function renderDrillMetrics() {
     { key: 'D365', label: 'D365', days: 365, sub: 'Last 365 days', color: 'green'  },
   ];
   const today = new Date();
-  const totalCumulative = readings.reduce((s, r) => s + r.delta, 0);
+  // Source for the cards = period-scoped on non-daily, else the full filtered set.
+  const cardSource = dmState.period === 'day' ? readings : periodReadings;
+  const totalCumulative = cardSource.reduce((s, r) => s + r.delta, 0);
   const cardsHtml = windows.map(w => {
     const cutoff = new Date(today); cutoff.setDate(today.getDate() - w.days);
     const cutoffStr = cutoff.toISOString().slice(0,10);
-    const inWindow = readings.filter(r => r.date >= cutoffStr);
+    const inWindow = cardSource.filter(r => r.date >= cutoffStr);
     const drilled = inWindow.reduce((s, r) => s + r.delta, 0);
     const avgPerDay = drilled / w.days;
+    const totalDepth = inWindow.reduce((s, r) => s + (+r.depth || 0), 0);
+    const avgDevW = inWindow.length ? inWindow.reduce((s, r) => s + (+r.deviation || 0), 0) / inWindow.length : 0;
     return `
       <div class="kpi ${w.color}">
         <div class="kpi-label">${w.label} <span style="opacity:0.85;font-weight:500;">· ${w.sub}</span></div>
         <div class="kpi-value">${drilled.toFixed(0)}<span class="kpi-unit">m</span></div>
         <div class="kpi-foot">Avg ${avgPerDay.toFixed(1)} m/day · cumulative <strong>${totalCumulative.toFixed(0)} m</strong></div>
+        <div class="kpi-foot" style="margin-top:2px;">Total depth <strong>${totalDepth.toFixed(0)} m</strong> · avg dev <strong>${avgDevW.toFixed(2)}°</strong></div>
       </div>
     `;
   }).join('');
-  document.getElementById('dm-windows').innerHTML = cardsHtml;
+  // All 8 cards (4 rolling windows + 4 logger rollup) in one continuous grid.
+  document.getElementById('dm-windows').innerHTML = cardsHtml + renderDmLoggerInputs();
 
-  const lifetimeSub = document.getElementById('dm-lifetime-sub');
-  if (lifetimeSub) lifetimeSub.textContent = dmState.target ? `Filtered to ${dmState.target}` : `Across all ${dmState.viewBy === 'drill' ? 'drills' : 'wells'}`;
+  // On Daily, the trend / share-of-depth / trajectory charts aren't meaningful —
+  // hide them. They show on Weekly / Monthly / Quarterly / Yearly.
+  const isDaily = dmState.period === 'day';
+  const trendPanel  = document.getElementById('dm-trend-panel');
+  const singleView  = document.getElementById('dm-single-view');
+  const compareView = document.getElementById('dm-compare-view');
+  const compareBar  = document.getElementById('dm-compare-toggle')?.closest('.compare-bar');
+  if (trendPanel) trendPanel.style.display = isDaily ? 'none' : '';
+  if (singleView) singleView.style.display = (isDaily || dmState.compare) ? 'none' : '';
+  if (compareView) compareView.style.display = (!isDaily && dmState.compare) ? '' : 'none';
+  if (compareBar) compareBar.style.display = isDaily ? 'none' : '';
 
-  const avgDev = readings.length ? readings.reduce((s, r) => s + r.deviation, 0) / readings.length : 0;
-  const avgAzi = readings.length ? readings.reduce((s, r) => s + r.azimuth, 0) / readings.length : 0;
-  const uniqueDays = new Set(readings.map(r => r.date)).size || 1;
-  const avgPerDay = totalCumulative / uniqueDays;
-  document.getElementById('dm-total-depth').textContent = totalCumulative.toFixed(0);
-  document.getElementById('dm-avg-depth').textContent  = avgPerDay.toFixed(1);
-  document.getElementById('dm-avg-dev').textContent    = avgDev.toFixed(2);
-  document.getElementById('dm-avg-azi').textContent    = avgAzi.toFixed(0);
-
-  const feedEl = document.getElementById('dm-geology-feed');
-  const recent = readings.filter(r => r.geology).slice(0, 10);
-  feedEl.innerHTML = recent.length ? recent.map(r => `
-    <div class="geo-feed-item">
-      <div class="geo-feed-head">
-        <span class="who">${r.by}</span>
-        <span class="when">${r.date} · ${r.shift}</span>
-      </div>
-      <div class="geo-feed-body">${r.geology}</div>
-      <div class="geo-feed-meta">
-        <strong>${r.drill}</strong> · ${r.wellId} · depth <strong>${r.depth.toFixed(1)}m</strong> · dev ${r.deviation.toFixed(2)}° · az ${r.azimuth.toFixed(0)}°
-      </div>
-    </div>
-  `).join('') : `<div class="empty">No geology comments</div>`;
+  if (isDaily) return; // skip chart rendering entirely on Daily
 
   // pie + scatter (single view) or comparison view
   if (dmState.compare) {
@@ -9751,15 +9987,13 @@ function renderDrillMetrics() {
   } else {
     renderDmCharts(readings);
   }
-
-  // Logger submissions rollup
-  renderDmLoggerInputs();
 }
 
 function renderDmLoggerInputs() {
-  // filter by current dm target (drill or well)
-  const t = dmState.target;
-  const matchesTarget = (m) => !t || (dmState.viewBy === 'drill' ? m.drill === t : m.wellId === t);
+  // Filter by the current drill + well dropdowns (independent filters).
+  const matchesTarget = (m) =>
+    (!dmState.drill || m.drill === dmState.drill) &&
+    (!dmState.well  || m.wellId === dmState.well);
 
   const metrics = state.drillMetrics.filter(matchesTarget);
   const shifts  = state.shiftSummaries.filter(matchesTarget);
@@ -9779,9 +10013,9 @@ function renderDmLoggerInputs() {
   const utilization = (runtime7 + downtime7) > 0 ? (runtime7 / (runtime7 + downtime7)) * 100 : 0;
   const variance = planned7 ? ((drilled7 - planned7) / planned7) * 100 : 0;
 
-  const kpiEl = document.getElementById('dm-logger-kpis');
-  if (kpiEl) {
-    kpiEl.innerHTML = `
+  // Return the four logger cards as HTML so they can be appended into the same
+  // grid as the rolling-window cards (one continuous block).
+  return `
       <div class="kpi cream">
         <div class="kpi-label">Logger submissions (7d)</div>
         <div class="kpi-value">${recentMetrics.length + recentShifts.length}</div>
@@ -9803,39 +10037,6 @@ function renderDmLoggerInputs() {
         <div class="kpi-foot">${topDowntimeReason(recentShifts) || 'No downtime logged'}</div>
       </div>
     `;
-  }
-
-  // metrics mini table
-  const mTbody = document.querySelector('#dm-metrics-table tbody');
-  if (mTbody) {
-    const recent = metrics.slice(0, 6);
-    mTbody.innerHTML = recent.length ? recent.map(m => `
-      <tr>
-        <td class="mono">${m.date}</td>
-        <td class="mono">${m.drill}</td>
-        <td class="mono" style="color:var(--orange);">${m.wellId}</td>
-        <td class="num text-right">${m.depth.toFixed(1)}</td>
-        <td class="num text-right">${m.deviation.toFixed(2)}°</td>
-        <td class="text-dim" style="font-size:12px;">${m.by}</td>
-      </tr>
-    `).join('') : `<tr><td colspan="6" class="empty">No drill metrics submitted yet</td></tr>`;
-  }
-
-  // shifts mini table
-  const sTbody = document.querySelector('#dm-shifts-table tbody');
-  if (sTbody) {
-    const recent = shifts.slice(0, 6);
-    sTbody.innerHTML = recent.length ? recent.map(s => `
-      <tr>
-        <td class="mono">${s.date}</td>
-        <td><span class="pill ${s.shift === 'Day' ? 'pill-yellow' : 'pill-purple'}">${s.shift}</span></td>
-        <td class="mono">${s.drill}</td>
-        <td class="num text-right"><strong>${s.drilled.toFixed(1)}</strong> <span class="text-dim" style="font-size:11px;">/ ${s.planned.toFixed(0)}</span></td>
-        <td class="num text-right">${s.downtime.toFixed(1)}h</td>
-        <td style="font-size:12px;">${s.downtimeReason || '<span class="text-mute">—</span>'}</td>
-      </tr>
-    `).join('') : `<tr><td colspan="6" class="empty">No shift summaries submitted yet</td></tr>`;
-  }
 }
 
 function topDowntimeReason(shifts) {
@@ -9845,8 +10046,15 @@ function topDowntimeReason(shifts) {
   return top ? `Top reason: ${top[0]} (${top[1].toFixed(1)}h)` : '';
 }
 
-document.getElementById('dm-view-by')?.addEventListener('change', renderDrillMetrics);
-document.getElementById('dm-target')?.addEventListener('change', renderDrillMetrics);
+document.getElementById('dm-drill')?.addEventListener('change', renderDrillMetrics);
+document.getElementById('dm-well')?.addEventListener('change', renderDrillMetrics);
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('#dm-period-toggle .period-btn');
+  if (!btn) return;
+  dmState.period = btn.dataset.dmperiod || 'day';
+  document.querySelectorAll('#dm-period-toggle .period-btn').forEach(b => b.classList.toggle('active', b === btn));
+  renderDrillMetrics();
+});
 
 /* ============================================================
    DASHBOARD CHART + STAGES
